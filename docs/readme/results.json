@@ -1,0 +1,29 @@
+{
+  "study": "examples/reference_experiment/study.json",
+  "seed": 17,
+  "draws": 2000,
+  "questions": 4,
+  "families": 3,
+  "hit_rate_by_family": {
+    "latest": {
+      "a": 0.5,
+      "b": 0.0,
+      "c": 1.0
+    },
+    "temporal": {
+      "a": 1.0,
+      "b": 1.0,
+      "c": 1.0
+    }
+  },
+  "hit_rate": {
+    "latest": 0.5,
+    "temporal": 1.0
+  },
+  "difference": 0.5,
+  "bootstrap95": [
+    0.0,
+    1.0
+  ],
+  "better": null
+}
