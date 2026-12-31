@@ -18,3 +18,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-012](ADR-012-results-and-reviews.md) | Results and reviews | accepted |
 | [ADR-013](ADR-013-schema-export-and-import.md) | Schema export and import of bundles | accepted |
 | [ADR-014](ADR-014-approved-strategies.md) | Approved strategies | accepted |
+| [ADR-015](ADR-015-offline-runner.md) | Offline runner | proposed |

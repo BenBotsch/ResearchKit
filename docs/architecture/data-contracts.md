@@ -144,4 +144,4 @@ stateDiagram-v2
     Rejected --> [*]
 ```
 
-A retry is a new attempt with `parent_run_id` and its own artifact paths. Resuming requires matching inputs, checkpoint version and random generator states. Expensive jobs use a lease with expiry and heartbeat.
+A retry is a new attempt with `parent_run_id` and its own artifact paths. `RunRecord` in `bb_bench` checks the transitions, and [ADR-015](../adr/ADR-015-offline-runner.md) describes the files of a run. Resuming requires matching inputs, checkpoint version and random generator states. Expensive jobs use a lease with expiry and heartbeat.

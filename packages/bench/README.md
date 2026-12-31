@@ -2,7 +2,7 @@
 
 Intervals and paired comparisons for AI benchmarks.
 
-The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies. The offline runner, the split check and the resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
+The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. The isolated scorer and the resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
 
 ```python
 from bb_bench import Score, paired_difference, wilson_interval
@@ -28,5 +28,33 @@ factory = load_strategies(approved, [component])[component.ref]
 ```
 
 Here, `component` is the `ComponentSpec` of the strategy. The caller creates the object from the returned class or factory.
+
+`execute` runs one `RunSpec` of a resolved study. A strategy gets the input of a case and a seed, and never a label or a group.
+
+```python
+from bb_bench import Answer, Case, RunRecord, execute
+
+
+class Latest:
+    def predict(self, data, *, seed):
+        return Answer(max(data["versions"]))
+
+
+cases = [
+    Case.from_record(record, id_field="key", group_field="family", inputs=["versions"])
+    for record in records
+]
+record = execute(
+    RunRecord.draft(run, "test", at),
+    Latest,
+    cases,
+    configuration=configuration,
+    split=split,
+    environment=environment,
+    root=Path("runs"),
+)
+```
+
+A failed case stays in `predictions.jsonl` with a reason code. The network is blocked for Python sockets unless the study enables it. Native libraries and child processes are not covered, so untrusted methods need a container.
 
 Versions below 1.0 may change an interface with each minor version.

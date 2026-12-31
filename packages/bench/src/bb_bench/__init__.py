@@ -1,6 +1,19 @@
 """Deterministic benchmark runner and paired statistics."""
 
 from bb_bench.catalogue import STRATEGY_GROUP, ApprovedStrategy, load_strategies
+from bb_bench.environment import current_environment, digest_files
+from bb_bench.isolation import NetworkBlockedError
+from bb_bench.runner import (
+    Abstention,
+    Answer,
+    Case,
+    Example,
+    FailureReason,
+    Strategy,
+    Trainable,
+    execute,
+)
+from bb_bench.runs import RunRecord, RunState
 from bb_bench.statistics import (
     PairedDifference,
     Score,
@@ -11,10 +24,23 @@ from bb_bench.statistics import (
 
 __all__ = [
     "STRATEGY_GROUP",
+    "Abstention",
+    "Answer",
     "ApprovedStrategy",
+    "Case",
+    "Example",
+    "FailureReason",
+    "NetworkBlockedError",
     "PairedDifference",
+    "RunRecord",
+    "RunState",
     "Score",
+    "Strategy",
+    "Trainable",
     "Weighting",
+    "current_environment",
+    "digest_files",
+    "execute",
     "load_strategies",
     "paired_difference",
     "wilson_interval",

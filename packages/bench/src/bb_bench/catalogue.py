@@ -5,13 +5,14 @@ code of the package, so every check takes place before the first import.
 """
 
 import re
-import sys
 from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from importlib.metadata import EntryPoint, distributions
+from importlib.metadata import EntryPoint
 
 from bb_contracts import ComponentSpec, Reference
+
+from bb_bench._packages import installed_packages, normalized
 
 STRATEGY_GROUP = "bb_research.strategies.v1"
 
@@ -49,7 +50,7 @@ class ApprovedStrategy:
                 raise ValueError(f"invalid {field}: {value!r}")
         if not isinstance(self.component, ComponentSpec):
             raise TypeError("component has to be a ComponentSpec")
-        object.__setattr__(self, "distribution", _normalized(self.distribution))
+        object.__setattr__(self, "distribution", normalized(self.distribution))
 
     @property
     def _entry(self) -> _Entry:
@@ -118,19 +119,10 @@ def load_strategies(
 
 
 def _installed() -> list[tuple[_Entry, EntryPoint]]:
-    """Return every announced strategy.
-
-    `importlib.metadata.entry_points` hides a second copy of a package, so the packages are
-    read one by one. A folder that is listed twice in `sys.path` counts once.
-    """
+    """Return every announced strategy, also from a second copy of a package."""
     return [
-        ((_normalized(str(package.name)), package.version, entry.name, entry.value), entry)
-        for package in distributions(path=list(dict.fromkeys(sys.path)))
+        ((name, package.version, entry.name, entry.value), entry)
+        for name, package in installed_packages()
         for entry in package.entry_points
         if entry.group == STRATEGY_GROUP
     ]
-
-
-def _normalized(name: str) -> str:
-    """Return the normalized form of a package name as defined by PyPA."""
-    return re.sub(r"[-_.]+", "-", name).lower()
