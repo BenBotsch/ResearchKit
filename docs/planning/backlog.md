@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The current feature is [RK-01-02](features/RK-01-02-identity-and-digest.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. [RK-01-02](features/RK-01-02-identity-and-digest.md) waits for the review of ADR-007. The next feature is [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -11,7 +11,7 @@ Every lab describes data, splits, runs, predictions and scores with the same ver
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [RK-01-01](features/RK-01-01-workspace-scaffold.md) | uv workspace with the first three packages | done | p0 | none |
-| [RK-01-02](features/RK-01-02-identity-and-digest.md) | Identifiers, time values and canonical digests | in_progress | p0 | RK-01-01 |
+| [RK-01-02](features/RK-01-02-identity-and-digest.md) | Identifiers, time values and canonical digests | review | p0 | RK-01-01 |
 | [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | planned | p0 | RK-01-02 |
 | [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | planned | p0 | RK-01-03 |
 | [RK-01-05](features/RK-01-05-prediction-evidence-score-review.md) | Prediction, Evidence, Score, Artifact and Review | planned | p0 | RK-01-04 |

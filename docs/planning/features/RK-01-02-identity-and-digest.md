@@ -2,7 +2,7 @@
 id: RK-01-02
 title: "Identifiers, time values and canonical digests"
 epic: RK-01
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [RK-01-01]
@@ -31,9 +31,9 @@ The limits of the epic apply.
 
 ## Acceptance
 
-- [ ] Equal content yields equal digests on Windows and Linux
-- [ ] NaN and infinity are rejected
-- [ ] A naive timestamp and a value without a unit are rejected
+- [x] Equal content yields equal digests on Windows and Linux
+- [x] NaN and infinity are rejected
+- [x] A naive timestamp and a value without a unit are rejected
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -59,3 +59,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Identifiers, references, canonical JSON, digests and the value types were added in commit `e0b98dc`. The open details of the guide are decided in [ADR-007](../../adr/ADR-007-canonical-json-and-values.md), which has the status `proposed`.
+- 2026-12-31: The checks were run in fresh clones of this commit on Windows with Python 3.12.7 and 3.13.14 and in the container `python:3.12-slim` on Linux with Python 3.12.16. Lock check, ruff, mypy, the planning check, the reference experiment and pip-audit succeeded in all three environments, and pytest reported 112 passed tests in each.
+- 2026-12-31: The example in the README of the package printed the digest `173de5059eefedbc1b5f7c3d607de4f0fac175e4d3daffe5d5b5f1d04eb031df` in all three environments. The tests also contain fixed bytes and a fixed digest.
+- 2026-12-31: The workflow has not run on GitHub, because the billing of the account is not settled and the commit has not been pushed. The feature stays in `review` until the maintainer has looked at ADR-007. The points of the definition of done about baselines, results, data and models do not apply, because the feature runs no experiment.
