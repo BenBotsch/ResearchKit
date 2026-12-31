@@ -1,6 +1,6 @@
 # ADR-007 Canonical JSON, identifiers and values
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ A change to one of these rules changes digests and needs a new major version wit
 
 ## Origin
 
-The requirements come from chapter 3 of the guide. The details were chosen during RK-01-02. The maintainer has not confirmed them yet.
+The requirements come from chapter 3 of the guide. The details were chosen during RK-01-02. The maintainer accepted them on 2026-12-31.

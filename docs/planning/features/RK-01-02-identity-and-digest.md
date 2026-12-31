@@ -2,7 +2,7 @@
 id: RK-01-02
 title: "Identifiers, time values and canonical digests"
 epic: RK-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-01]
@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: The checks were run in fresh clones of this commit on Windows with Python 3.12.7 and 3.13.14 and in the container `python:3.12-slim` on Linux with Python 3.12.16. Lock check, ruff, mypy, the planning check, the reference experiment and pip-audit succeeded in all three environments, and pytest reported 112 passed tests in each.
 - 2026-12-31: The example in the README of the package printed the digest `173de5059eefedbc1b5f7c3d607de4f0fac175e4d3daffe5d5b5f1d04eb031df` in all three environments. The tests also contain fixed bytes and a fixed digest.
 - 2026-12-31: The workflow has not run on GitHub, because the billing of the account is not settled and the commit has not been pushed. The feature stays in `review` until the maintainer has looked at ADR-007. The points of the definition of done about baselines, results, data and models do not apply, because the feature runs no experiment.
+- 2026-12-31: The maintainer accepted ADR-007, and the feature was closed.

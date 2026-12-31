@@ -2,7 +2,7 @@
 id: RK-01-03
 title: "DatasetManifest and SplitManifest"
 epic: RK-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [RK-01-02]
