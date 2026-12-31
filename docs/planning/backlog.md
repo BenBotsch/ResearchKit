@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-01-06](features/RK-01-06-schema-export-and-compatibility.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-02-01](features/RK-02-01-strategy-catalogue.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -15,7 +15,7 @@ Every lab describes data, splits, runs, predictions and scores with the same ver
 | [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | done | p0 | RK-01-02 |
 | [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | done | p0 | RK-01-03 |
 | [RK-01-05](features/RK-01-05-prediction-evidence-score-review.md) | Prediction, Evidence, Score, Artifact and Review | done | p0 | RK-01-04 |
-| [RK-01-06](features/RK-01-06-schema-export-and-compatibility.md) | Schema export with valid, invalid and older examples | review | p0 | RK-01-05 |
+| [RK-01-06](features/RK-01-06-schema-export-and-compatibility.md) | Schema export with valid, invalid and older examples | done | p0 | RK-01-05 |
 
 ## [RK-02](epics/RK-02-offline-runner.md) Offline runner and paired comparison
 
@@ -23,7 +23,7 @@ Run a baseline and a candidate on identical cases without network access and com
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-02-01](features/RK-02-01-strategy-catalogue.md) | Strategy discovery against an approved catalogue | planned | p0 | RK-01-06 |
+| [RK-02-01](features/RK-02-01-strategy-catalogue.md) | Strategy discovery against an approved catalogue | in_progress | p0 | RK-01-06 |
 | [RK-02-02](features/RK-02-02-deterministic-runner.md) | Deterministic offline runner | planned | p0 | RK-02-01 |
 | [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | planned | p0 | RK-02-02 |
 | [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | planned | p0 | RK-02-03, RK-02-07 |

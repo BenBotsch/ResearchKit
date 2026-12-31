@@ -2,7 +2,7 @@
 id: RK-02-01
 title: "Strategy discovery against an approved catalogue"
 epic: RK-02
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]

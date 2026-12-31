@@ -1,6 +1,6 @@
 # ADR-013 Schema export and import of bundles
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -33,4 +33,4 @@ No older version was published, so the package contains no adapter. The conversi
 
 ## Origin
 
-The choices were made during RK-01-06 and need the confirmation of the maintainer.
+The choices were made during RK-01-06. The maintainer accepted them on 2026-12-31.

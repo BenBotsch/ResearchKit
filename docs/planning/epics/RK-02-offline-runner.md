@@ -1,7 +1,7 @@
 ---
 id: RK-02
 title: "Offline runner and paired comparison"
-status: planned
+status: in_progress
 priority: p0
 depends_on: [RK-01]
 created_at: 2026-12-31
