@@ -27,4 +27,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-021](ADR-021-wheel-archive.md) | Wheel archive | accepted |
 | [ADR-022](ADR-022-artifact-store.md) | Local artifact store | accepted |
 | [ADR-023](ADR-023-interview-log.md) | Interview log and projection | accepted |
-| [ADR-024](ADR-024-interview-policy.md) | Policy port of the interview | proposed |
+| [ADR-024](ADR-024-interview-policy.md) | Policy port of the interview | accepted |

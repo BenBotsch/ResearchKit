@@ -1,6 +1,6 @@
 # ADR-024 Policy port of the interview
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -37,4 +37,4 @@ The package cannot check whether the rules of a lab are correct or complete.
 
 ## Origin
 
-The choices were made during RK-04-02 and need the confirmation of the maintainer.
+The choices were made during RK-04-02. The maintainer accepted them on 2026-12-31.
