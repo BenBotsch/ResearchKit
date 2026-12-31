@@ -2,7 +2,7 @@
 id: RK-01-02
 title: "Identifiers, time values and canonical digests"
 epic: RK-01
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-01-01]
