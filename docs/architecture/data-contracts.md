@@ -32,6 +32,22 @@ The diagram shows the primary component of a run. Further models, prompt version
 
 Timestamps are in UTC and follow RFC 3339. Local legal data uses calendar days with a jurisdiction, and physical values always carry a unit. A confidence is called a probability only when event, reference population and calibration are defined. Money is stored in minor units or as decimal, and a rounded display value is never an input. Raw data, derived tables and publishable summaries are stored separately.
 
+## Implemented values
+
+`bb_contracts` contains the values that all records are built from. The details and the rejected alternatives are described in [ADR-007](../adr/ADR-007-canonical-json-and-values.md).
+
+| Name | JSON form | Rejected |
+|---|---|---|
+| `RunId`, `CaseId` and seven other identifiers | `"lex-time-001"` | Capital letters, spaces, path separators |
+| `Reference` | `"rrf@1"` | Missing version, version 0, leading zeros |
+| `Digest` | 64 lowercase hexadecimal digits | Every other length or notation |
+| `Timestamp` | `"2024-01-01T00:00:00Z"` | Missing offset, leap second, more than six fractional digits |
+| `CalendarDay` | `{"day": "2024-01-01", "jurisdiction": "DE"}` | Missing jurisdiction, date with a time |
+| `Quantity` | `{"unit": "kW.h", "value": 5.0}` | Missing unit, NaN, infinity |
+| `Money` | `{"amount": "12.34", "currency": "EUR"}` | Float, more than 18 digits on one side of the point |
+
+`digest_of` computes the fingerprint of any JSON value, and `canonical_json` returns the bytes behind it.
+
 ## Files
 
 - [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.

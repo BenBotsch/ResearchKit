@@ -10,3 +10,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-004](ADR-004-versioned-contracts.md) | Versioned JSON Schema contracts and an approved strategy catalogue | proposed |
 | [ADR-005](ADR-005-paired-group-statistics.md) | Paired comparison of independent groups | proposed |
 | [ADR-006](ADR-006-clinical-fixtures-first.md) | Clinical fixtures before the interview engine | proposed |
+| [ADR-007](ADR-007-canonical-json-and-values.md) | Canonical JSON, identifiers and values | proposed |
