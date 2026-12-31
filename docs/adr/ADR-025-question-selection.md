@@ -1,6 +1,6 @@
 # ADR-025 Question selection
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -37,4 +37,4 @@ The ranking looks one question ahead. It does not find two questions that help o
 
 ## Origin
 
-The choices were made during RK-04-03 and need the confirmation of the maintainer.
+The choices were made during RK-04-03. The maintainer accepted them on 2026-12-31.
