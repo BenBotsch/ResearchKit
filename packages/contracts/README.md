@@ -2,7 +2,7 @@
 
 Versioned data contracts for reproducible AI experiments.
 
-The package contains typed identifiers, versioned references, canonical JSON with SHA-256 digests, UTC timestamps, calendar days with a jurisdiction, quantities with a unit and amounts of money. Manifests, run specifications and result records will follow. It depends on the standard library only and imports no other package of ResearchKit.
+The package contains typed identifiers, versioned references, canonical JSON with SHA-256 digests, UTC timestamps, calendar days with a jurisdiction, quantities with a unit, amounts of money and the manifests of datasets and splits. Run specifications and result records will follow. It depends on the standard library only and imports no other package of ResearchKit.
 
 ```python
 from bb_contracts import Quantity, Timestamp, digest_of
@@ -14,4 +14,8 @@ record = {
 print(digest_of(record))
 ```
 
-Equal content yields the same digest on Windows and Linux. The package has not been published.
+Equal content yields the same digest on Windows and Linux.
+
+`DatasetManifest.from_json` and `SplitManifest.from_json` raise a `ValueError` when the origin, the permitted use or the data class is unclear, or when a group is assigned to two partitions.
+
+The package has not been published.

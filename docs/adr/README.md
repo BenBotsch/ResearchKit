@@ -11,3 +11,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-005](ADR-005-paired-group-statistics.md) | Paired comparison of independent groups | proposed |
 | [ADR-006](ADR-006-clinical-fixtures-first.md) | Clinical fixtures before the interview engine | proposed |
 | [ADR-007](ADR-007-canonical-json-and-values.md) | Canonical JSON, identifiers and values | accepted |
+| [ADR-008](ADR-008-dataset-and-split-manifests.md) | Form of the dataset and split manifests | proposed |

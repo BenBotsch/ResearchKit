@@ -12,6 +12,7 @@ dev = [
     "bb-research-bench",
     "bb-research-contracts",
     "bb-research-testkit",
+    "jsonschema",
     "mypy",
     "pytest",
     "ruff",

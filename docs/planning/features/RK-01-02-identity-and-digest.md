@@ -64,3 +64,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: The example in the README of the package printed the digest `173de5059eefedbc1b5f7c3d607de4f0fac175e4d3daffe5d5b5f1d04eb031df` in all three environments. The tests also contain fixed bytes and a fixed digest.
 - 2026-12-31: The workflow has not run on GitHub, because the billing of the account is not settled and the commit has not been pushed. The feature stays in `review` until the maintainer has looked at ADR-007. The points of the definition of done about baselines, results, data and models do not apply, because the feature runs no experiment.
 - 2026-12-31: The maintainer accepted ADR-007, and the feature was closed.
+- 2026-12-31: The workflow succeeded on Ubuntu and Windows for commit `68c62db` in [run 52987294889](https://github.com/BenBotsch/ResearchKit/actions/runs/52987294889). It was started manually.

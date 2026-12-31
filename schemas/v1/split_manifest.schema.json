@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Assignment of whole groups to partitions. The contract layer also checks that no group is assigned twice and that the digest matches.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "dataset_digest",
+    "method",
+    "seed",
+    "partitions",
+    "exclusions",
+    "digest"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/name"
+    },
+    "dataset_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "method": {
+      "$ref": "#/$defs/reference"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "partitions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group",
+          "reason"
+        ],
+        "properties": {
+          "group": {
+            "$ref": "#/$defs/name"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^\\S(?:.*\\S)?$"
+          }
+        }
+      }
+    },
+    "digest": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of all fields except id and digest."
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(?=[^@]{1,128}@)[a-z0-9]+(?:[._-][a-z0-9]+)*@[1-9][0-9]*$"
+    }
+  }
+}

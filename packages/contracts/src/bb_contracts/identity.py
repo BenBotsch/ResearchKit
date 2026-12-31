@@ -77,6 +77,12 @@ class CaseId(_Text):
     __slots__ = ()
 
 
+class GroupId(_Text):
+    """Identifies a group of dependent cases. It must not reveal a person."""
+
+    __slots__ = ()
+
+
 class EvidenceId(_Text):
     """Identifies a piece of evidence."""
 

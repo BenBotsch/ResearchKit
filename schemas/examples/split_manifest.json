@@ -1,0 +1,22 @@
+{
+  "id": "paired-families",
+  "dataset_digest": "81055afba5228ac3919275b902988f0e9184a8c664c03cec9a5742fec03c7c6c",
+  "method": "grouped-holdout@1",
+  "seed": 17,
+  "partitions": {
+    "development": [
+      "family-a"
+    ],
+    "test": [
+      "family-b",
+      "family-c"
+    ]
+  },
+  "exclusions": [
+    {
+      "group": "family-d",
+      "reason": "The reference answer is disputed."
+    }
+  ],
+  "digest": "4f11f3ad12a1820af61fc770f8fe684400feacde2ac817a988263fb8f2b54d69"
+}

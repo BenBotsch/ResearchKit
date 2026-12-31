@@ -2,7 +2,7 @@
 id: RK-01-03
 title: "DatasetManifest and SplitManifest"
 epic: RK-01
-status: ready
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-01-02]
@@ -58,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Both manifests, their schemas, examples and tests were added. The tests replace every field with more than 50 values and compare the verdict of the schema with that of the Python code. The details that the guide leaves open are described in [ADR-008](../../adr/ADR-008-dataset-and-split-manifests.md), which has the status `proposed`. `jsonschema` was added as a development dependency.

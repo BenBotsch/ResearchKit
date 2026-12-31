@@ -65,3 +65,4 @@ This feature has no dependencies.
 - 2026-12-31: The workflow has not run on GitHub. Earlier runs were not started because of the billing settings of the account, and this commit has not been pushed. Python 3.13 is permitted by the metadata but has not been tested. The feature stays in `review` until the workflow succeeds on Ubuntu and Windows.
 - 2026-12-31: The points of the definition of done about baselines, results, data and models do not apply, because the packages contain no functions yet. Migration and rollback do not apply before the first release.
 - 2026-12-31: The maintainer accepted the local runs on Windows and Linux in place of the CI run and closed the feature. The first run on GitHub remains open until the billing of the account is settled.
+- 2026-12-31: The workflow succeeded on Ubuntu and Windows for commit `68c62db` in [run 52987294889](https://github.com/BenBotsch/ResearchKit/actions/runs/52987294889). It was started manually.

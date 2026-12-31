@@ -4,7 +4,7 @@
 
 ResearchKit is the common foundation of five separate labs. It provides versioned data contracts, a deterministic benchmark runner, paired statistics and consumer tests. The labs install it as published packages. No central service runs, and no lab needs a checkout of another repository.
 
-> **Status.** This repository contains the plan, the first schema and the reference experiment. The package `bb-research-contracts` contains identifiers, digests and basic values. The packages `bb-research-bench` and `bb-research-testkit` are still empty scaffolds. None of them has been published. Names, versions, commands and thresholds are proposals until a release confirms them.
+> **Status.** This repository contains the plan, the first schemas and the reference experiment. The package `bb-research-contracts` contains identifiers, digests, basic values and the manifests of datasets and splits. The packages `bb-research-bench` and `bb-research-testkit` are still empty scaffolds. None of them has been published. Names, versions, commands and thresholds are proposals until a release confirms them.
 
 ## Try the reference experiment
 
