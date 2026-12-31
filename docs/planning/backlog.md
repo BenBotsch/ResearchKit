@@ -59,7 +59,7 @@ Store results safely on a local disk and make external tracking optional.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-05-01](features/RK-05-01-local-store.md) | Local artifact store with atomic publication | in_progress | p2 | RK-02-06 |
+| [RK-05-01](features/RK-05-01-local-store.md) | Local artifact store with atomic publication | review | p2 | RK-02-06 |
 | [RK-05-02](features/RK-05-02-mlflow-adapter.md) | Optional MLflow adapter | planned | p2 | RK-05-01 |
 | [RK-05-03](features/RK-05-03-tracing-allowlist.md) | Tracing with a field allowlist | planned | p2 | RK-05-01 |
 | [RK-05-04](features/RK-05-04-restore-exercise.md) | Restore exercise with a mini study | planned | p2 | RK-05-01 |

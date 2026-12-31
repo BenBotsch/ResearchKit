@@ -25,3 +25,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-019](ADR-019-local-command-line.md) | Local command line | accepted |
 | [ADR-020](ADR-020-testkit.md) | Testkit for consumers | accepted |
 | [ADR-021](ADR-021-wheel-archive.md) | Wheel archive | accepted |
+| [ADR-022](ADR-022-artifact-store.md) | Local artifact store | proposed |

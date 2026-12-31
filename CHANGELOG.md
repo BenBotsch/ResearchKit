@@ -20,6 +20,7 @@
 - `bb-research-bench` adds the command `research` with `validate`, `run` and `compare`, the class `Lab` and the SQLite index `open_store` and `add_run`.
 - `bb-research-contracts` adds `parse_json`, which refuses duplicate names and numbers outside JSON.
 - `bb-research-testkit` adds `StrategyContract`, `LabContract`, `Faulty`, `damage_file`, `with_version`, `FakeClock` and two mini datasets. It has its own version and is not part of the release yet.
+- `bb-research-artifacts` adds `ArtifactStore`, `NewArtifact` and `CacheKey`. It has its own version and is not part of the release yet.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
 ## 0.1.0 (2026-12-31)

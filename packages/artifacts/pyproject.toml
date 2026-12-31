@@ -1,0 +1,19 @@
+[project]
+name = "bb-research-artifacts"
+version = "0.1.0.dev0"
+description = "Local artifact store with atomic publication"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dependencies = ["bb-research-contracts>=0.2.0.dev0,<0.3"]
+
+[project.urls]
+Repository = "https://github.com/BenBotsch/ResearchKit"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bb_artifacts"]

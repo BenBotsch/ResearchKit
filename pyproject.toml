@@ -3,6 +3,7 @@
 members = ["packages/*"]
 
 [tool.uv.sources]
+bb-research-artifacts = { workspace = true }
 bb-research-bench = { workspace = true }
 bb-research-contracts = { workspace = true }
 bb-research-testkit = { workspace = true }
@@ -11,6 +12,7 @@ bb-research-testkit = { workspace = true }
 # The build backend of the packages, locked for the wheel archive.
 build = ["hatchling>=1.27,<2"]
 dev = [
+    "bb-research-artifacts",
     "bb-research-bench",
     "bb-research-contracts",
     "bb-research-testkit",
@@ -38,7 +40,13 @@ convention = "google"
 
 [tool.mypy]
 strict = true
-files = ["packages/contracts/src", "packages/bench/src", "packages/testkit/src", "scripts"]
+files = [
+    "packages/artifacts/src",
+    "packages/bench/src",
+    "packages/contracts/src",
+    "packages/testkit/src",
+    "scripts",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "packages"]
