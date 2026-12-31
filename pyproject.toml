@@ -6,6 +6,7 @@ members = ["packages/*"]
 bb-research-artifacts = { workspace = true }
 bb-research-bench = { workspace = true }
 bb-research-contracts = { workspace = true }
+bb-research-interview = { workspace = true }
 bb-research-testkit = { workspace = true }
 
 [dependency-groups]
@@ -15,6 +16,7 @@ dev = [
     "bb-research-artifacts",
     "bb-research-bench",
     "bb-research-contracts",
+    "bb-research-interview",
     "bb-research-testkit",
     "jsonschema",
     "mypy",
@@ -44,6 +46,7 @@ files = [
     "packages/artifacts/src",
     "packages/bench/src",
     "packages/contracts/src",
+    "packages/interview/src",
     "packages/testkit/src",
     "scripts",
 ]

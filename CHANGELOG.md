@@ -21,6 +21,7 @@
 - `bb-research-contracts` adds `parse_json`, which refuses duplicate names and numbers outside JSON.
 - `bb-research-testkit` adds `StrategyContract`, `LabContract`, `Faulty`, `damage_file`, `with_version`, `FakeClock` and two mini datasets. It has its own version and is not part of the release yet.
 - `bb-research-artifacts` adds `ArtifactStore`, `NewArtifact` and `CacheKey`. It has its own version and is not part of the release yet.
+- `bb-research-interview` adds `InterviewLog`, `Entry`, `State` and `project`. A contradiction keeps the older statement, and the version of the projection is fixed. It has its own version and is not part of the release yet.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
 ## 0.1.0 (2026-12-31)

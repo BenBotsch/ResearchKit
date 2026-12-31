@@ -2,6 +2,8 @@
 
 LexReason and ClinicalReasoningLab both keep an immutable log of question, answer, time, origin and corrections. A new contradiction does not silently replace the old statement. The current state is a versioned projection of the log. Answers have several states, for example reported, denied, unknown, declined, not collected or contradictory.
 
+The log and the projection are implemented in [`bb-research-interview`](../../packages/interview/README.md) and described in [ADR-023](../adr/ADR-023-interview-log.md). The rules, the ranking and the simulator below are planned.
+
 For existing evidence $E$, target variable $Y$, question $q$ and answers $a$, the information gain is
 
 $$

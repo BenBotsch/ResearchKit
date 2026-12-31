@@ -10,7 +10,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-# The testkit and the artifact store have their own versions and are not published yet.
+# The other packages have their own versions and are not published yet.
 RELEASED = ("contracts", "bench")
 TAG_PATTERN = re.compile(r"v([0-9]+\.[0-9]+\.[0-9]+)")
 

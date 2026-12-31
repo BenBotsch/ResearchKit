@@ -30,7 +30,7 @@ build-backend = "hatchling.build"
 # Every module is imported, because a missing dependency may appear in only one of them.
 IMPORT_ALL = """
 import importlib, pkgutil
-for name in ("bb_contracts", "bb_bench", "bb_artifacts", "bb_testkit"):
+for name in ("bb_contracts", "bb_bench", "bb_artifacts", "bb_interview", "bb_testkit"):
     package = importlib.import_module(name)
     print(package.__file__)
     for module in pkgutil.walk_packages(package.__path__, f"{name}."):
@@ -155,7 +155,7 @@ def test_archive_is_complete(archive: Path) -> None:
     sbom = json.loads((archive / SBOM).read_bytes())
     names = {item["name"] for item in sbom["components"]}
     ours = {"bb-research-artifacts", "bb-research-bench", "bb-research-contracts"}
-    assert ours | {"bb-research-testkit"} < names
+    assert ours | {"bb-research-interview", "bb-research-testkit"} < names
     assert "hatchling" in names
     assert "pytest" not in names
     assert len(names) == len(list(archive.glob("*.whl")))

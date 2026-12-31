@@ -34,6 +34,7 @@ ResearchKit/
     bench/{pyproject.toml,src/bb_bench/,tests/}
     testkit/{pyproject.toml,src/bb_testkit/,tests/}
     artifacts/{pyproject.toml,src/bb_artifacts/,tests/}
+    interview/{pyproject.toml,src/bb_interview/,tests/}
   schemas/{v1/,examples/,invalid/}
   compatibility/{consumers.toml,fixtures/}
   docs/{adr/,migration/,api/}

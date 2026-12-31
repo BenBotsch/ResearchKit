@@ -1,0 +1,19 @@
+[project]
+name = "bb-research-interview"
+version = "0.1.0.dev0"
+description = "Immutable interview log and versioned projection of its state"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dependencies = ["bb-research-contracts>=0.2.0.dev0,<0.3"]
+
+[project.urls]
+Repository = "https://github.com/BenBotsch/ResearchKit"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bb_interview"]

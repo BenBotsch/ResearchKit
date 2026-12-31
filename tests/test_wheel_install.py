@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-NAMES = ("contracts", "bench", "artifacts", "testkit")
+NAMES = ("contracts", "bench", "artifacts", "interview", "testkit")
 
 
 def run(*command: str | Path, cwd: Path) -> str:

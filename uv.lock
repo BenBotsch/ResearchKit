@@ -7,6 +7,7 @@ members = [
     "bb-research-artifacts",
     "bb-research-bench",
     "bb-research-contracts",
+    "bb-research-interview",
     "bb-research-testkit",
 ]
 
@@ -16,6 +17,7 @@ dev = [
     { name = "bb-research-artifacts", editable = "packages/artifacts" },
     { name = "bb-research-bench", editable = "packages/bench" },
     { name = "bb-research-contracts", editable = "packages/contracts" },
+    { name = "bb-research-interview", editable = "packages/interview" },
     { name = "bb-research-testkit", editable = "packages/testkit" },
     { name = "jsonschema" },
     { name = "mypy" },
@@ -102,6 +104,17 @@ requires-dist = [{ name = "bb-research-contracts", editable = "packages/contract
 name = "bb-research-contracts"
 version = "0.2.0.dev0"
 source = { editable = "packages/contracts" }
+
+[[package]]
+name = "bb-research-interview"
+version = "0.1.0.dev0"
+source = { editable = "packages/interview" }
+dependencies = [
+    { name = "bb-research-contracts" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "bb-research-contracts", editable = "packages/contracts" }]
 
 [[package]]
 name = "bb-research-testkit"
