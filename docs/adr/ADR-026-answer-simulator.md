@@ -1,6 +1,6 @@
 # ADR-026 Answer simulator
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -35,4 +35,4 @@ A result covers the simulator only. It says nothing about real conversations.
 
 ## Origin
 
-The choices were made during RK-04-04 and need the confirmation of the maintainer.
+The choices were made during RK-04-04 and were accepted by the maintainer on 2026-12-31.
