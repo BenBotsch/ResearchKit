@@ -1,7 +1,7 @@
 ---
 id: RK-01
 title: "Contracts and schema export"
-status: planned
+status: in_progress
 priority: p0
 depends_on: []
 created_at: 2026-12-31
