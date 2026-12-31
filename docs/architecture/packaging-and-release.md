@@ -58,6 +58,24 @@ Every release then follows the same steps.
 
 A published version cannot be replaced. A faulty version is yanked on PyPI, which keeps it available for lockfiles that already name it. The correction gets a new version, and consumers return to their previous lockfile until then.
 
+## Archive for an installation without PyPI
+
+The script builds a folder with all wheels, their hashes and an SBOM. It needs the registry once and refuses a file whose hash differs from `uv.lock`.
+
+```sh
+uv run python scripts/wheel_archive.py build dist/archive
+uv run python scripts/wheel_archive.py verify dist/archive
+```
+
+A lab installs and builds from this folder without a registry. The hashes in `requirements.txt` reject a package with the same name from another supplier.
+
+```sh
+uv pip install --offline --no-index --find-links archive -c archive/requirements.txt bb-research-bench
+uv build --offline --no-index --find-links archive --build-constraints archive/requirements.txt --require-hashes
+```
+
+The folder is not committed and not uploaded by CI, because it can be built again from the commit. [ADR-021](../adr/ADR-021-wheel-archive.md) explains the choices and limits.
+
 ## Files that are copied and not packaged
 
 Some files are copied from a template, because a package would not fit them. `scripts/template_drift.toml` lists them with their template and their consumers. The report shows which copies differ.

@@ -35,16 +35,8 @@ def uv() -> str:
     return path
 
 
-@pytest.fixture(scope="session")
-def wheels(uv: str, tmp_path_factory: pytest.TempPathFactory) -> Path:
-    target = tmp_path_factory.mktemp("wheels")
-    run(uv, "build", "--all-packages", "--wheel", "--out-dir", target, cwd=ROOT)
-    assert len(list(target.glob("*.whl"))) == len(NAMES)
-    return target
-
-
 @pytest.mark.parametrize("name", NAMES)
-def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -> None:
+def test_wheel_install_smoke(name: str, uv: str, archive: Path, tmp_path: Path) -> None:
     venv = tmp_path / "venv"
     run(uv, "venv", "--no-project", "--python", "3.12", venv, cwd=tmp_path)
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -57,7 +49,7 @@ def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -
         "--no-cache",
         "--no-index",
         "--find-links",
-        wheels,
+        archive,
         "--prerelease",
         "allow",
         "--python",
@@ -77,9 +69,9 @@ def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -
         assert (tmp_path / "runs/research.sqlite3").is_file()
 
 
-def test_testkit_contains_only_code(wheels: Path) -> None:
+def test_testkit_contains_only_code(archive: Path) -> None:
     """Test cases in a data file could be protected, and nobody would see them in a review."""
-    (wheel,) = wheels.glob("bb_research_testkit-*.whl")
+    (wheel,) = archive.glob("bb_research_testkit-*.whl")
     names = zipfile.ZipFile(wheel).namelist()
     data = [name for name in names if ".dist-info/" not in name and not name.endswith(".py")]
     assert data == ["bb_testkit/py.typed"]

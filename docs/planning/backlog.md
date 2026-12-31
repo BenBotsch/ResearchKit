@@ -38,7 +38,7 @@ Prove that labs use published packages and not a neighbouring checkout.
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [RK-03-01](features/RK-03-01-testkit.md) | Test kit for consumers | done | p1 | RK-02-06 |
-| [RK-03-02](features/RK-03-02-wheel-build-and-archive.md) | Wheel build, verification and archive | in_progress | p1 | RK-03-01 |
+| [RK-03-02](features/RK-03-02-wheel-build-and-archive.md) | Wheel build, verification and archive | review | p1 | RK-03-01 |
 | [RK-03-03](features/RK-03-03-consumer-suites.md) | Mini suites of LexReason and SyntheticDataLab | planned | p1 | RK-03-02, LX-01-05, SY-01-04 |
 | [RK-03-04](features/RK-03-04-release-and-rollback.md) | Release process with rollback | planned | p1 | RK-03-03 |
 

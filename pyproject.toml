@@ -8,6 +8,8 @@ bb-research-contracts = { workspace = true }
 bb-research-testkit = { workspace = true }
 
 [dependency-groups]
+# The build backend of the packages, locked for the wheel archive.
+build = ["hatchling>=1.27,<2"]
 dev = [
     "bb-research-bench",
     "bb-research-contracts",

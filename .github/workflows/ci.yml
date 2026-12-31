@@ -35,5 +35,32 @@ jobs:
       - run: uv run --frozen python scripts/validate_planning.py
       - run: uv run --frozen python examples/reference_experiment/demo.py
       - run: uv run --frozen research run examples/reference_experiment/study.json --lab examples.reference_experiment.lab:LAB --offline
-      - run: uv export --frozen --no-emit-workspace -o requirements.txt
+      - run: uv export --frozen --all-groups --no-emit-workspace -o requirements.txt
       - run: uvx pip-audit -r requirements.txt --disable-pip
+
+  # This job never installs the workspace, so a local import cannot hide a missing wheel.
+  # The archive is discarded with the runner and uses no storage.
+  wheels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv run --no-project --python 3.12 python scripts/wheel_archive.py build "$RUNNER_TEMP/archive"
+      - run: uv run --no-project --python 3.12 python scripts/wheel_archive.py verify "$RUNNER_TEMP/archive"
+      - name: Install from the archive without the registry
+        env:
+          UV_OFFLINE: "1"
+        run: |
+          uv venv --no-project --python 3.12 "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv" --no-cache --no-index --find-links "$RUNNER_TEMP/archive" -r "$RUNNER_TEMP/archive/requirements.txt"
+      - name: Run the reference lab outside the checkout
+        run: |
+          mkdir "$RUNNER_TEMP/lab"
+          cp -r examples uv.lock "$RUNNER_TEMP/lab"
+          cd "$RUNNER_TEMP/lab"
+          "$RUNNER_TEMP/venv/bin/research" run examples/reference_experiment/study.json --lab examples.reference_experiment.lab:LAB --offline
