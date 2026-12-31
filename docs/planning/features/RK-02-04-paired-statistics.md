@@ -5,7 +5,7 @@ epic: RK-02
 status: planned
 priority: p0
 owner: unassigned
-depends_on: [RK-02-03]
+depends_on: [RK-02-03, RK-02-07]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -20,7 +20,7 @@ Compare two runs on independent units instead of individual rows.
 
 ## Scope
 
-- Group bootstrap with the same drawn groups for both variants
+- Comparison of two stored runs with the group bootstrap of RK-02-07
 - Full recomputation of non-additive metrics such as PR-AUC on each draw
 - Block bootstrap for time dependence, McNemar for independent binary pairs and Holm correction for several confirmatory comparisons
 - Estimate, interval, effect size and number of groups in each result
@@ -52,6 +52,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [RK-02-03](RK-02-03-isolated-scorer.md) Scorer isolated from the model process
+- [RK-02-07](RK-02-07-shared-intervals.md) Wilson interval and paired comparison of groups
 
 ## Source
 
@@ -60,3 +61,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: The group bootstrap moved to RK-02-07, so that existing repositories can use it before the runner exists. All acceptance criteria stay here, because they concern stored runs. The reason is described in [ADR-009](../../adr/ADR-009-reuse-across-the-portfolio.md).

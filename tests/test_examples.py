@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "examples" / "reference_experiment"))
 
 import demo  # noqa: E402
+from bb_contracts import Reference, digest_of  # noqa: E402
 
 
 class ReferenceExperimentTest(unittest.TestCase):
@@ -26,12 +27,16 @@ class ReferenceExperimentTest(unittest.TestCase):
         self.assertEqual(first, demo.compare(left, right))
         self.assertEqual(first["macro_delta"], 0.5)
 
+    def test_contract_digest_matches_the_reference_experiment(self) -> None:
+        rows = [{"id": "a1", "group": "a", "status": "abstain", "value": None, "hit": 0}]
+        self.assertEqual(str(digest_of(rows)), demo.digest(rows))
+
 
 class FilesTest(unittest.TestCase):
     def test_study_plan_uses_versioned_references(self) -> None:
         plan = json.loads((ROOT / "schemas/examples/study-plan.json").read_text(encoding="utf-8"))
         for key in ("protocol", "dataset", "split", "primary"):
-            self.assertRegex(plan[key], r"@[1-9][0-9]*$")
+            self.assertEqual(str(Reference.parse(plan[key])), plan[key])
 
     def test_metric_pattern_still_rejects_digits(self) -> None:
         """Documents the open point of RK-01-06 until it is decided."""
@@ -46,7 +51,9 @@ class LocalStoreTest(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
         self.db.execute("PRAGMA foreign_keys = ON")
-        self.db.executescript((ROOT / "docs/architecture/local-store.sql").read_text(encoding="utf-8"))
+        self.db.executescript(
+            (ROOT / "docs/architecture/local-store.sql").read_text(encoding="utf-8")
+        )
         self.db.execute("INSERT INTO runs VALUES ('r1','s','p','d','c',17,1,'Running')")
 
     def insert(self, *values: object) -> None:

@@ -13,6 +13,7 @@
 | [Roadmap](planning/roadmap.md) | Order across all six repositories |
 | [Ideas](planning/ideas.md) | Follow-up projects that are not planned |
 | [Research register](research/register.md) | Papers and sources with their review state |
+| [Findings](research/findings.md) | Results of all repositories, including negative ones |
 | [Report template](research/report-template.md) | Form of a release report |
 | [Backlog](planning/backlog.md) | Epics and features with status |
 | [Definition of done](planning/definition-of-done.md) | Common completion criteria |

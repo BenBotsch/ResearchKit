@@ -4,7 +4,7 @@
 
 ResearchKit is the common foundation of five separate labs. It provides versioned data contracts, a deterministic benchmark runner, paired statistics and consumer tests. The labs install it as published packages. No central service runs, and no lab needs a checkout of another repository.
 
-> **Status.** This repository contains the plan, the first schema and the reference experiment. The packages do not exist yet. Names, versions, commands and thresholds are proposals until a release confirms them.
+> **Status.** This repository contains the plan, the first schemas and the reference experiment. The package `bb-research-contracts` contains identifiers, digests, basic values and the manifests of datasets and splits. The package `bb-research-bench` contains the Wilson interval and the paired comparison of groups. The package `bb-research-testkit` is still an empty scaffold. None of them has been published. Names, versions, commands and thresholds are proposals until a release confirms them.
 
 ## Try the reference experiment
 
@@ -51,8 +51,8 @@ A visitor can compare a baseline with a candidate after a fresh clone, trace an 
 
 - [Architecture](docs/architecture/overview.md)
 - [Data contracts](docs/architecture/data-contracts.md), [benchmarks](docs/architecture/benchmarking.md) and [operations](docs/architecture/operations-and-security.md)
-- [Research register](docs/research/register.md)
-- [Backlog](docs/planning/backlog.md) with 6 epics and 27 features
+- [Research register](docs/research/register.md) and [findings of all repositories](docs/research/findings.md)
+- [Backlog](docs/planning/backlog.md) with 7 epics and 33 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

@@ -32,6 +32,33 @@ The diagram shows the primary component of a run. Further models, prompt version
 
 Timestamps are in UTC and follow RFC 3339. Local legal data uses calendar days with a jurisdiction, and physical values always carry a unit. A confidence is called a probability only when event, reference population and calibration are defined. Money is stored in minor units or as decimal, and a rounded display value is never an input. Raw data, derived tables and publishable summaries are stored separately.
 
+## Implemented values
+
+`bb_contracts` contains the values that all records are built from. The details and the rejected alternatives are described in [ADR-007](../adr/ADR-007-canonical-json-and-values.md).
+
+| Name | JSON form | Rejected |
+|---|---|---|
+| `RunId`, `CaseId` and eight other identifiers | `"lex-time-001"` | Capital letters, spaces, path separators |
+| `Reference` | `"rrf@1"` | Missing version, version 0, leading zeros |
+| `Digest` | 64 lowercase hexadecimal digits | Every other length or notation |
+| `Timestamp` | `"2024-01-01T00:00:00Z"` | Missing offset, leap second, more than six fractional digits |
+| `CalendarDay` | `{"day": "2024-01-01", "jurisdiction": "DE"}` | Missing jurisdiction, date with a time |
+| `Quantity` | `{"unit": "kW.h", "value": 5.0}` | Missing unit, NaN, infinity |
+| `Money` | `{"amount": "12.34", "currency": "EUR"}` | Float, more than 18 digits on one side of the point |
+
+`digest_of` computes the fingerprint of any JSON value, and `canonical_json` returns the bytes behind it.
+
+## Implemented manifests
+
+`DatasetManifest` and `SplitManifest` can only be created when they satisfy the invariants above. The details are described in [ADR-008](../adr/ADR-008-dataset-and-split-manifests.md). This is the first version of both formats, so there is nothing to migrate.
+
+| Contract | Schema | Valid example | Rejected examples |
+|---|---|---|---|
+| `DatasetManifest` | [dataset_manifest.schema.json](../../schemas/v1/dataset_manifest.schema.json) | [dataset_manifest.json](../../schemas/examples/dataset_manifest.json) | Unknown origin, missing use, unknown data class |
+| `SplitManifest` | [split_manifest.schema.json](../../schemas/v1/split_manifest.schema.json) | [split_manifest.json](../../schemas/examples/split_manifest.json) | Group in two partitions, changed content |
+
+The rejected examples are stored in `schemas/invalid/`. The example dataset is fictional, and no data belong to its digest.
+
 ## Files
 
 - [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.

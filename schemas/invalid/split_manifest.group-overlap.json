@@ -1,0 +1,18 @@
+{
+  "id": "paired-families",
+  "dataset_digest": "81055afba5228ac3919275b902988f0e9184a8c664c03cec9a5742fec03c7c6c",
+  "method": "grouped-holdout@1",
+  "seed": 17,
+  "partitions": {
+    "development": [
+      "family-a",
+      "family-b"
+    ],
+    "test": [
+      "family-b",
+      "family-c"
+    ]
+  },
+  "exclusions": [],
+  "digest": "8b16fa5b24f89a8fb38f5d609643dcdd7d62d46c32a12dc4d2d015947e2cb357"
+}

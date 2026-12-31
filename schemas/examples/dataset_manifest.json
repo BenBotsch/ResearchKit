@@ -1,0 +1,13 @@
+{
+  "id": "fictional-sales",
+  "revision": "1",
+  "sha256": "81055afba5228ac3919275b902988f0e9184a8c664c03cec9a5742fec03c7c6c",
+  "source_uri": "urn:example:fictional-sales",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "evaluation"
+  ],
+  "sensitivity": "synthetic-reviewed",
+  "group_key": "case_family",
+  "schema_rev": "temporal-case@1"
+}
