@@ -1,6 +1,6 @@
 # ADR-021 Wheel archive
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -35,4 +35,4 @@ The CycloneDX export of uv is experimental, so a new version of uv may change `s
 
 ## Origin
 
-The choices were made during RK-03-02. They need the confirmation of the maintainer.
+The choices were made during RK-03-02. The maintainer accepted them on 2026-12-31.

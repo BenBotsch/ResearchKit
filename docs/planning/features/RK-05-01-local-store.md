@@ -2,7 +2,7 @@
 id: RK-05-01
 title: "Local artifact store with atomic publication"
 epic: RK-05
-status: planned
+status: in_progress
 priority: p2
 owner: unassigned
 depends_on: [RK-02-06]
