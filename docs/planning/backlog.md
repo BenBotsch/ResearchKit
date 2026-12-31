@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next feature is [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-02-07](features/RK-02-07-shared-intervals.md) and [RK-01-04](features/RK-01-04-protocol-component-run.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -12,8 +12,8 @@ Every lab describes data, splits, runs, predictions and scores with the same ver
 |---|---|---|---|---|
 | [RK-01-01](features/RK-01-01-workspace-scaffold.md) | uv workspace with the first three packages | done | p0 | none |
 | [RK-01-02](features/RK-01-02-identity-and-digest.md) | Identifiers, time values and canonical digests | done | p0 | RK-01-01 |
-| [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | review | p0 | RK-01-02 |
-| [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | planned | p0 | RK-01-03 |
+| [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | done | p0 | RK-01-02 |
+| [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | ready | p0 | RK-01-03 |
 | [RK-01-05](features/RK-01-05-prediction-evidence-score-review.md) | Prediction, Evidence, Score, Artifact and Review | planned | p0 | RK-01-04 |
 | [RK-01-06](features/RK-01-06-schema-export-and-compatibility.md) | Schema export with valid, invalid and older examples | planned | p0 | RK-01-05 |
 
@@ -26,9 +26,10 @@ Run a baseline and a candidate on identical cases without network access and com
 | [RK-02-01](features/RK-02-01-strategy-catalogue.md) | Strategy discovery against an approved catalogue | planned | p0 | RK-01-06 |
 | [RK-02-02](features/RK-02-02-deterministic-runner.md) | Deterministic offline runner | planned | p0 | RK-02-01 |
 | [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | planned | p0 | RK-02-02 |
-| [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | planned | p0 | RK-02-03 |
+| [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | planned | p0 | RK-02-03, RK-02-07 |
 | [RK-02-05](features/RK-02-05-resource-protocol.md) | Resource and latency protocol | planned | p0 | RK-02-02 |
 | [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | planned | p0 | RK-02-04, RK-02-05 |
+| [RK-02-07](features/RK-02-07-shared-intervals.md) | Wilson interval and paired comparison of groups | ready | p0 | RK-01-01 |
 
 ## [RK-03](epics/RK-03-consumer-matrix.md) Wheels and consumer matrix
 
@@ -72,6 +73,18 @@ Show study results so that invalid comparisons cannot be presented as a win.
 | [RK-06-01](features/RK-06-01-http-api.md) | HTTP API for studies, runs and reviews | planned | p2 | RK-03-04 |
 | [RK-06-02](features/RK-06-02-comparison-view.md) | Study list and A/B comparison | planned | p2 | RK-06-01 |
 | [RK-06-03](features/RK-06-03-mcp-server.md) | Read-only MCP server | planned | p2 | RK-06-01 |
+
+## [RK-07](epics/RK-07-portfolio-reuse.md) Reuse across the portfolio
+
+Let the existing repositories and the new labs share code, rules and findings without depending on each other's checkout.
+
+| Feature | Title | Status | Priority | Depends on |
+|---|---|---|---|---|
+| [RK-07-01](features/RK-07-01-findings-register.md) | Findings register of the portfolio | review | p1 | none |
+| [RK-07-02](features/RK-07-02-first-release.md) | First release of contracts and bench | planned | p1 | RK-01-03, RK-02-07 |
+| [RK-07-03](features/RK-07-03-voicedesk-pilot.md) | VoiceDesk as the first consumer | planned | p1 | RK-07-02 |
+| [RK-07-04](features/RK-07-04-further-consumers.md) | Further consumers of the shared statistics | planned | p2 | RK-07-03 |
+| [RK-07-05](features/RK-07-05-template-drift.md) | Drift report for template files | planned | p2 | none |
 
 ## Dependencies on other repositories
 

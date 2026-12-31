@@ -32,6 +32,7 @@ A folder is created by the feature that fills it.
 | Reference experiment | `examples/reference_experiment/` |
 | Planning | `docs/planning/` |
 | Decisions | `docs/adr/` |
+| Findings of all repositories | `docs/research/findings.md` |
 | Original German guide, unchanged | `docs/source/` |
 
 ## Language

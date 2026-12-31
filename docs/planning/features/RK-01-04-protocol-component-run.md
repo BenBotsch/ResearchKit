@@ -2,7 +2,7 @@
 id: RK-01-04
 title: "Protocol, ComponentSpec, MetricSpec and RunSpec"
 epic: RK-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [RK-01-03]

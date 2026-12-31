@@ -51,8 +51,8 @@ A visitor can compare a baseline with a candidate after a fresh clone, trace an 
 
 - [Architecture](docs/architecture/overview.md)
 - [Data contracts](docs/architecture/data-contracts.md), [benchmarks](docs/architecture/benchmarking.md) and [operations](docs/architecture/operations-and-security.md)
-- [Research register](docs/research/register.md)
-- [Backlog](docs/planning/backlog.md) with 6 epics and 27 features
+- [Research register](docs/research/register.md) and [findings of all repositories](docs/research/findings.md)
+- [Backlog](docs/planning/backlog.md) with 7 epics and 33 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

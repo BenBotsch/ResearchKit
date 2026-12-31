@@ -5,10 +5,11 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | Record | Title | Status |
 |---|---|---|
 | [ADR-001](ADR-001-published-wheels.md) | Published packages instead of a shared service or checkout | proposed |
-| [ADR-002](ADR-002-extraction-rule.md) | Shared code needs two real users | proposed |
+| [ADR-002](ADR-002-extraction-rule.md) | Shared code needs two real users | accepted |
 | [ADR-003](ADR-003-modular-monoliths.md) | Modular monoliths with ports and adapters | proposed |
 | [ADR-004](ADR-004-versioned-contracts.md) | Versioned JSON Schema contracts and an approved strategy catalogue | proposed |
 | [ADR-005](ADR-005-paired-group-statistics.md) | Paired comparison of independent groups | proposed |
 | [ADR-006](ADR-006-clinical-fixtures-first.md) | Clinical fixtures before the interview engine | proposed |
 | [ADR-007](ADR-007-canonical-json-and-values.md) | Canonical JSON, identifiers and values | accepted |
-| [ADR-008](ADR-008-dataset-and-split-manifests.md) | Form of the dataset and split manifests | proposed |
+| [ADR-008](ADR-008-dataset-and-split-manifests.md) | Form of the dataset and split manifests | accepted |
+| [ADR-009](ADR-009-reuse-across-the-portfolio.md) | Reuse across the portfolio | accepted |

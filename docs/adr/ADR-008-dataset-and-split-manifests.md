@@ -1,6 +1,6 @@
 # ADR-008 Form of the dataset and split manifests
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -33,4 +33,4 @@ JSON Schema cannot compare the groups of two partitions or verify a digest. A fi
 
 ## Origin
 
-The fields, the data classes and the invariants come from chapters 3 and 11 of the guide. The details were chosen during RK-01-03, and the maintainer has not confirmed them yet.
+The fields, the data classes and the invariants come from chapters 3 and 11 of the guide. The details were chosen during RK-01-03. The maintainer accepted them on 2026-12-31.

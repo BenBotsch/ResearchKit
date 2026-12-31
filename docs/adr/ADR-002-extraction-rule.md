@@ -1,6 +1,6 @@
 # ADR-002 Shared code needs two real users
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ Some code exists twice for a while. The shared packages stay small, and a class 
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.
