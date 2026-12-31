@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "ResearchKit"
+abstract: "Shared contracts, offline benchmark runner and consumer test kit for five applied AI research labs."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/ResearchKit"
+license: MIT

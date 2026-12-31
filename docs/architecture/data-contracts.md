@@ -1,0 +1,84 @@
+# Data contracts and interfaces
+
+```mermaid
+erDiagram
+    DATASET ||--o{ SPLIT : defines
+    SPLIT ||--o{ RUN : supplies
+    PROTOCOL ||--o{ RUN : governs
+    COMPONENT ||--o{ RUN : implements
+    RUN ||--o{ PREDICTION : produces
+    RUN ||--o{ ARTIFACT : writes
+    PREDICTION ||--o{ EVIDENCE : cites
+    RUN ||--o{ SCORE : measures
+    SCORE }o--|| METRIC : uses
+    RUN ||--o{ REVIEW : receives
+```
+
+The diagram shows the primary component of a run. Further models, prompt versions, indexes and simulators are stored in `run_components(run_id, role, component_id, digest)`. A prediction can cite several pieces of evidence, and shared evidence is linked through an association table.
+
+| Object | Required fields | Invariants |
+|---|---|---|
+| DatasetManifest | id, revision, sha256, source_uri, license_ref, allowed_uses[], sensitivity, group_key, schema_rev | Origin and permitted use must be clear |
+| SplitManifest | id, dataset_digest, method, seed, partitions, exclusions, digest | No group appears in different partitions |
+| ComponentSpec | id, version, kind, entrypoint, digest, params, capabilities[], license_ref | The resolved configuration is archived |
+| Protocol | id, version, task, input_schema, label_schema, metric_specs[], budget, stop_rules | No later change while results are compared |
+| RunSpec | id, study_id, protocol_ref, components[], seed, split_ref, environment_ref, config_digest | The ID names the execution, the fingerprint names the content |
+| Prediction | run_id, case_id, status, value, confidence, evidence_ids[], reason_code | Abstention has an empty value and a reason, success has a well-defined value |
+| Evidence | id, source_snapshot, locator, extracted_at, valid_from, valid_to, relation | The locator points to a concrete passage, region or time span |
+| MetricSpec | name, version, unit, direction, population, aggregation, missing_policy | Edge cases and denominator are documented |
+| Score | run_id, metric_ref, stratum, estimate, n, lower, upper, method | A missing value has a reason and is never a silent zero |
+| Artifact | id, uri, media_type, size_bytes, digest, access_class, retention | The confidentiality of the source material is inherited |
+| Review | artifact_digest, reviewer_role, decision, rationale, reviewed_at | A change to the document cancels the approval |
+
+Timestamps are in UTC and follow RFC 3339. Local legal data uses calendar days with a jurisdiction, and physical values always carry a unit. A confidence is called a probability only when event, reference population and calibration are defined. Money is stored in minor units or as decimal, and a rounded display value is never an input. Raw data, derived tables and publishable summaries are stored separately.
+
+## Files
+
+- [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.
+- [metric_result.schema.json](../../schemas/v1/metric_result.schema.json) is the minimal format for metrics. The full family also needs value ranges per metric, strata, interval method and error reasons. `undefined` means that a value has no definition, for example without positive cases, and `failed` means a technical error.
+- [local-store.sql](local-store.sql) is the database core for a local experiment. `component_digest` covers the resolved strategy with configuration and environment. SQLite needs foreign keys enabled per connection. The SQL does not enforce valid JSON, which is the task of the contract layer.
+
+An importer validates the schema first, then foreign keys and invariants across domains.
+
+## Findings from the extraction
+
+Two details in the source material do not fit together yet. They are assigned to features so that nobody copies them unnoticed.
+
+1. The metric pattern `^[a-z_]+@[1-9][0-9]*$` rejects digits in names. A metric such as `ndcg10@1` would be invalid. RK-01-06 decides this.
+2. The reference experiment writes rows without a reason code, while the SQL requires `reason_code` for each abstention and failure. RK-02-06 adds the codes before it stores any rows.
+
+## Operations
+
+| Operation | Interface | Meaning |
+|---|---|---|
+| Check a study | `POST /v1/studies/validate` | Refers to known resources, no training |
+| Start a run | `POST /v1/runs` | Idempotency key per user and content, returns 202 and the run ID |
+| Progress | `GET /v1/runs/{id}/events` | Server-sent events with monotonic sequence number and resume |
+| Cancel | `POST /v1/runs/{id}/cancel` | Cooperative stop, no publication of partial artifacts |
+| Compare | `POST /v1/comparisons` | 409 with a list of differences when protocols do not match |
+| Approve | `POST /v1/reviews` | Digest, role check, rationale and expected revision |
+| Report | `GET /v1/reports/{id}` | Authorised and redacted view only, no free file paths |
+
+The command line calls the same use cases locally. The proposed commands are `research validate study.json`, `research run study.json --offline` and `research compare A B`. MCP starts with `list_protocols`, `get_run_summary` and `compare_runs`. It offers no shell commands, no database queries and no free server URLs.
+
+## States of a run
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Validated
+    Validated --> Queued
+    Queued --> Running
+    Running --> Scored
+    Running --> Failed
+    Running --> Cancelled
+    Scored --> Reviewed
+    Reviewed --> Published
+    Reviewed --> Rejected
+    Failed --> [*]
+    Cancelled --> [*]
+    Published --> [*]
+    Rejected --> [*]
+```
+
+A retry is a new attempt with `parent_run_id` and its own artifact paths. Resuming requires matching inputs, checkpoint version and random generator states. Expensive jobs use a lease with expiry and heartbeat.

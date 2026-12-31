@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "study_id": "lex-time-001",
+  "protocol": "lex.temporal@1",
+  "dataset": "fictional-sales@1",
+  "split": "paired-families@1",
+  "variants": [
+    {"id": "hybrid", "retriever": "rrf@1", "temporal": false},
+    {"id": "temporal", "retriever": "rrf@1", "temporal": true}
+  ],
+  "fixed": {"top_k": 5, "language": "de", "max_questions": 6},
+  "seeds": [17, 29, 43],
+  "primary": "applicable_version_accuracy@1",
+  "resampling_unit": "case_family",
+  "failure_policy": "keep_in_denominator",
+  "network": "disabled"
+}

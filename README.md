@@ -1,0 +1,61 @@
+# ResearchKit
+
+**Shared contracts, offline benchmarks and test tools for five applied AI research projects.**
+
+ResearchKit is the common foundation of five separate labs. It provides versioned data contracts, a deterministic benchmark runner, paired statistics and consumer tests. The labs install it as published packages. No central service runs, and no lab needs a checkout of another repository.
+
+> **Status.** This repository contains the plan, the first schema and the reference experiment. The packages do not exist yet. Names, versions, commands and thresholds are proposals until a release confirms them.
+
+## Try the reference experiment
+
+The experiment needs Python 3.12 and nothing else.
+
+```sh
+python examples/reference_experiment/demo.py
+```
+
+It compares two retrievers on four constructed questions about the version of a rule that applies on a given date. The retriever that always takes the latest version solves two of four cases, the temporal one solves all four. The mean difference over the three case families is 0.5. Three groups are far too few for a claim about effectiveness, so the example demonstrates the mechanics only.
+
+## Labs
+
+| Repository | First question | Primary comparison |
+|---|---|---|
+| LexReason | When does the historical state of the law decide the case? | Hybrid search with and without validity and transitional rules |
+| SyntheticDataLab | Does additional synthesis pay off when real training data is scarce? | Equal training budget with and without synthesis |
+| DigitalTwinRL | When does a learned strategy save cost compared with MPC? | Rule, MPC and SAC with the same information |
+| ClinicalReasoningLab | Which follow-up question avoids the most omissions? | Fixed questionnaire and adaptive selection |
+| MediaForensicsLab | Does a detector remain reliable with unknown generators? | Single signals and calibrated fusion |
+
+```mermaid
+flowchart TD
+    RK["ResearchKit, published packages"] --> A["Contracts and benchmarks"]
+    RK --> B["Optional adapters"]
+    A --> L["LexReason"]
+    A --> C["ClinicalReasoningLab"]
+    A --> D["DigitalTwinRL"]
+    A --> M["MediaForensicsLab"]
+    A --> S["SyntheticDataLab"]
+    B --> L
+    B --> C
+    B --> M
+    S -->|"approved dataset version"| D
+```
+
+The arrows show the delivery of packages and artifacts. ResearchKit imports no lab, and the labs exchange versioned data products instead of Python classes.
+
+## Goal of the first joint release
+
+A visitor can compare a baseline with a candidate after a fresh clone, trace an error back to its input data and add a third method without rewriting the evaluation.
+
+## Documentation
+
+- [Architecture](docs/architecture/overview.md)
+- [Data contracts](docs/architecture/data-contracts.md), [benchmarks](docs/architecture/benchmarking.md) and [operations](docs/architecture/operations-and-security.md)
+- [Research register](docs/research/register.md)
+- [Backlog](docs/planning/backlog.md) with 6 epics and 27 features
+- [Decisions](docs/adr/README.md)
+- [All documents](docs/README.md)
+
+## Licence
+
+The code is available under the [MIT licence](LICENSE). Datasets, models and papers keep their own terms.

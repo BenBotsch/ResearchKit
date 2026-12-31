@@ -1,0 +1,44 @@
+# Packaging and release
+
+[uv workspaces](https://docs.astral.sh/uv/concepts/workspaces/) allow several packages with one lockfile. The lockfile of the workspace applies inside ResearchKit. Each lab resolves its own lockfile with published wheels. Incompatible GPU stacks belong in separate environments.
+
+The root project contains the workspace.
+
+```toml
+[tool.uv.workspace]
+members = ["packages/*"]
+```
+
+A consumer declares its dependencies and registers its strategies.
+
+```toml
+[project]
+name = "lexreason"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["bb-research-contracts>=1.0,<2", "bb-research-bench>=1.0,<2"]
+
+[project.entry-points."bb_research.strategies.v1"]
+lex_temporal = "lexreason.adapters.temporal:TemporalRetriever"
+```
+
+The consumer example assumes a future stable 1.x release. Before 1.0, only minor lines that are explicitly compatible are allowed. [Entry points](https://packaging.python.org/en/latest/specifications/entry-points/) provide discovery only. Before the import, distribution, version, name and expected target are checked against an approved catalogue. Nothing is imported from user text, and unknown or duplicate entries stop the run. The availability of the package names must be checked before the first publication.
+
+## Versioning
+
+| Change | Package version | Consequence for benchmarks |
+|---|---|---|
+| Correct additional optional output | Minor | Keep testing older readers through version adapters |
+| Incompatible required fields | Major | Migration with a copy of the original and a read-back test |
+| Error in a metric denominator | Patch possible | New MetricSpec version, old values marked as superseded, both models evaluated again |
+| Renamed prompt or different model weights | Possibly unchanged | New component revision with digest |
+| Different data split or case set | No code change needed | New benchmark cohort and a bridging run with the old baseline |
+
+## Release sequence
+
+1. Test pre-release wheels against the mini suites of all consumers.
+2. Approve the release.
+3. Update the lockfile of each consumer in its own pull request.
+4. After a regression, restore the previous lockfile together with its artifact manifest.
+
+Nothing updates `main` automatically.

@@ -1,0 +1,62 @@
+---
+id: RK-01-05
+title: "Prediction, Evidence, Score, Artifact and Review"
+epic: RK-01
+status: planned
+priority: p0
+owner: unassigned
+depends_on: [RK-01-04]
+created_at: 2026-12-31
+updated_at: 2026-12-31
+---
+
+# RK-01-05 Prediction, Evidence, Score, Artifact and Review
+
+Epic [RK-01](../epics/RK-01-contracts.md) Contracts and schema export
+
+## Goal
+
+Represent results so that abstention, failure and wrong answers never look the same.
+
+## Scope
+
+- Prediction with the states ok, abstain and failed plus a reason code
+- Evidence with source snapshot, locator and validity interval
+- Score with stratum, n, estimate, bounds and method
+- Artifact that inherits the access class of its input
+- Review bound to an artifact digest
+
+## Not in scope
+
+The limits of the epic apply.
+
+## Acceptance
+
+- [ ] An abstention carries no value and always a reason
+- [ ] A missing score carries a reason and is never stored as zero
+- [ ] Changing a reviewed artifact invalidates the review
+- [ ] `undefined` and `failed` remain distinct in metric results
+
+The [definition of done](../definition-of-done.md) applies as well.
+
+## Tests
+
+- `abstain_requires_reason`
+- `undefined_has_null_estimate`
+- `review_bound_to_digest`
+
+## Expected artifacts
+
+- `schemas/v1/metric_result.schema.json`
+
+## Depends on
+
+- [RK-01-04](RK-01-04-protocol-component-run.md) Protocol, ComponentSpec, MetricSpec and RunSpec
+
+## Source
+
+[Chapter 3](../../source/03-data-contracts.md) of the guide.
+
+## History
+
+- 2026-12-31: Created from the guide. No implementation and no measurement yet.

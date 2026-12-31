@@ -1,0 +1,12 @@
+# Decisions
+
+A decision is `proposed` until the maintainer accepts it. An accepted decision is replaced by a new record and never rewritten.
+
+| Record | Title | Status |
+|---|---|---|
+| [ADR-001](ADR-001-published-wheels.md) | Published packages instead of a shared service or checkout | proposed |
+| [ADR-002](ADR-002-extraction-rule.md) | Shared code needs two real users | proposed |
+| [ADR-003](ADR-003-modular-monoliths.md) | Modular monoliths with ports and adapters | proposed |
+| [ADR-004](ADR-004-versioned-contracts.md) | Versioned JSON Schema contracts and an approved strategy catalogue | proposed |
+| [ADR-005](ADR-005-paired-group-statistics.md) | Paired comparison of independent groups | proposed |
+| [ADR-006](ADR-006-clinical-fixtures-first.md) | Clinical fixtures before the interview engine | proposed |
