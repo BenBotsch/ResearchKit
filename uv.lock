@@ -94,11 +94,15 @@ name = "bb-research-testkit"
 version = "0.1.0.dev0"
 source = { editable = "packages/testkit" }
 dependencies = [
+    { name = "bb-research-bench" },
     { name = "bb-research-contracts" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "bb-research-contracts", editable = "packages/contracts" }]
+requires-dist = [
+    { name = "bb-research-bench", editable = "packages/bench" },
+    { name = "bb-research-contracts", editable = "packages/contracts" },
+]
 
 [[package]]
 name = "colorama"

@@ -155,7 +155,7 @@ def score(  # noqa: PLR0913
     """
     claim_process(Role.SCORER)
     rules = known_aggregations(aggregations)
-    _check_graders(protocol, graders, rules)
+    check_graders(protocol, graders, rules)
     record = RunRecord.read(folder)
     groups = _check_record(record, folder, protocol, split)
     predictions = read_predictions(folder, record, predictions_digest)
@@ -192,11 +192,16 @@ def aggregate(rule: Aggregation, grades: Sequence[Grade]) -> float | None:
     return None if value is None else _finite(value)
 
 
-def _check_graders(
+def check_graders(
     protocol: Protocol,
     graders: Mapping[Reference, Grader],
     aggregations: Mapping[str, Aggregation],
 ) -> None:
+    """Compare the graders with the metrics of the protocol.
+
+    Raises:
+        ValueError: If a grader has no metric or contradicts its definition.
+    """
     metrics = {metric.ref: metric for metric in protocol.metric_specs}
     if COVERAGE in graders:
         raise ValueError(f"{COVERAGE} is computed by the scorer and needs no grader")

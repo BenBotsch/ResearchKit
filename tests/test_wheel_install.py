@@ -3,6 +3,7 @@
 import os
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -74,3 +75,11 @@ def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -
         lab = "examples.reference_experiment.lab:LAB"
         run(command, "run", study, "--lab", lab, "--offline", "--runs", tmp_path / "runs", cwd=ROOT)
         assert (tmp_path / "runs/research.sqlite3").is_file()
+
+
+def test_testkit_contains_only_code(wheels: Path) -> None:
+    """Test cases in a data file could be protected, and nobody would see them in a review."""
+    (wheel,) = wheels.glob("bb_research_testkit-*.whl")
+    names = zipfile.ZipFile(wheel).namelist()
+    data = [name for name in names if ".dist-info/" not in name and not name.endswith(".py")]
+    assert data == ["bb_testkit/py.typed"]

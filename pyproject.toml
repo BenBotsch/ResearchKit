@@ -41,3 +41,5 @@ files = ["packages/contracts/src", "packages/bench/src", "packages/testkit/src",
 [tool.pytest.ini_options]
 testpaths = ["tests", "packages"]
 addopts = ["--import-mode=importlib"]
+# The tests import the reference lab from `examples`.
+pythonpath = ["."]

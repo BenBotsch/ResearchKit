@@ -12,7 +12,7 @@ PACKAGES = Path(__file__).resolve().parent.parent / "packages"
 ALLOWED = {
     "contracts": set(),
     "bench": {"bb_contracts"},
-    "testkit": {"bb_contracts"},
+    "testkit": {"bb_contracts", "bb_bench"},
 }
 
 

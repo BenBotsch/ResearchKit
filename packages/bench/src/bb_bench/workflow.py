@@ -116,7 +116,7 @@ def run_study(
     lab = load_lab(lab_name)
     study = check_study(plan, lab, offline=offline)
     protocol, split = lab.catalogue.protocols[plan.protocol], lab.catalogue.splits[plan.split]
-    evaluated = _groups(split, lab.partition)
+    evaluated = evaluated_groups(split, lab.partition)
     cases = [case for case in lab.cases() if case.group in evaluated]
     runs = [_latest(spec, lab.partition, root, retry=retry) for spec in study.runs]
 
@@ -125,7 +125,7 @@ def run_study(
         environment = current_environment(lab.environment, lab.lockfile)
         training = list(lab.training())
         variants = [variant for variant in plan.variants for _ in plan.seeds]
-        factories = {variant.id: _factory(plan, variant, lab) for variant in plan.variants}
+        factories = {variant.id: strategy_factory(plan, variant, lab) for variant in plan.variants}
         for place, (record, variant) in enumerate(zip(runs, variants, strict=True)):
             if record.state is RunState.DRAFT:
                 runs[place] = execute(
@@ -190,7 +190,7 @@ def _score(lab_name: str, runs: Sequence[tuple[Path, Digest]], plan: StudyPlan) 
     """Score runs in the process of the scorer."""
     lab = load_lab(lab_name)
     protocol, split = lab.catalogue.protocols[plan.protocol], lab.catalogue.splits[plan.split]
-    evaluated = _groups(split, lab.partition)
+    evaluated = evaluated_groups(split, lab.partition)
     measured = {metric.ref for metric in protocol.metric_specs}
     for folder, digest in runs:
         score(
@@ -240,10 +240,12 @@ def _components(plan: StudyPlan) -> Iterable[Reference]:
     return dict.fromkeys(ref for variant in plan.variants for _, ref in variant.components)
 
 
-def _groups(split: SplitManifest, partition: str) -> frozenset[GroupId]:
+def evaluated_groups(split: SplitManifest, partition: str) -> frozenset[GroupId]:
+    """Return the groups of the evaluated partition."""
     return next(item.groups for item in split.partitions if item.name == partition)
 
 
-def _factory(plan: StudyPlan, variant: Variant, lab: Lab) -> Callable[[], Strategy]:
+def strategy_factory(plan: StudyPlan, variant: Variant, lab: Lab) -> Callable[[], Strategy]:
+    """Return the factory of the strategy behind a variant."""
     components = {role: lab.catalogue.components[ref] for role, ref in variant.components}
     return lab.strategy(components, dict((*plan.fixed, *variant.settings)))
