@@ -56,3 +56,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created after the survey of the existing repositories. No implementation and no measurement yet.
+- 2026-12-31: The change was rehearsed in a separate clone of VoiceDesk at commit 952fb15 with locally built wheels. The summaries of all nine stored runs and both report tables stayed identical, and the 60 tests, ruff and mypy passed. This needs `z=1.96`, because the exact quantile changes one limit from 0.6443 to 0.6442. The repository itself was not changed.
+- 2026-12-31: The new comparison on the 49 test cases shows rules minus model. The difference is 36.7 percentage points for typed requests (22.4 to 51.0), 40.8 for clean speech (26.5 to 55.1) and 16.3 for noisy speech (2.0 to 32.7). The table of VoiceDesk did not contain these differences before.

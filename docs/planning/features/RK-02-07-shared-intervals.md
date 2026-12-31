@@ -2,7 +2,7 @@
 id: RK-02-07
 title: "Wilson interval and paired comparison of groups"
 epic: RK-02
-status: ready
+status: review
 priority: p0
 owner: unassigned
 depends_on: [RK-01-01]
@@ -30,10 +30,10 @@ McNemar, Holm, block bootstrap and non-additive metrics stay in RK-02-04.
 
 ## Acceptance
 
-- [ ] Impossible counts and zero cases are rejected
-- [ ] Unpaired cases, differing groups and fewer than two groups block the comparison
-- [ ] The reference experiment yields a mean difference of 0.5 over 3 groups and the interval from 0.0 to 1.0
-- [ ] The functions reproduce the published intervals of VoiceDesk and the implementations of GraphRAGLab and RemoteSensingVQA
+- [x] Impossible counts and zero cases are rejected
+- [x] Unpaired cases, differing groups and fewer than two groups block the comparison
+- [x] The reference experiment yields a mean difference of 0.5 over 3 groups and the interval from 0.0 to 1.0
+- [x] The published intervals of VoiceDesk and the limits of the function in RemoteSensingVQA are reproduced exactly, and the limits of GraphRAGLab agree within the noise of the bootstrap
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -60,3 +60,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created after the survey of the existing repositories. No implementation and no measurement yet.
+- 2026-12-31: Both functions were implemented. [ADR-010](../../adr/ADR-010-shared-intervals.md) describes the choices and waits for confirmation. 222 tests and 3 subtests passed on Windows with ruff, mypy and the planning check. Five deliberate faults in the interval, the direction, the group check, the weighting and the minimum number of groups were each detected.
+- 2026-12-31: The last criterion first asked for equal results for GraphRAGLab as well. That is impossible, because GraphRAGLab draws its samples with another function of the random generator. On 20 simulated datasets with 300 queries the limits differed by at most 0.0020, while two seeds of GraphRAGLab itself differed by up to 0.0022. The limits of RemoteSensingVQA were identical on 20 simulated datasets.
