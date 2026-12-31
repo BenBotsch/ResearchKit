@@ -1,6 +1,6 @@
 # ADR-023 Interview log and projection
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -35,4 +35,4 @@ The format `interview-log@1` belongs to this package and is not part of the sche
 
 ## Origin
 
-The choices were made during RK-04-01. The maintainer has not confirmed them yet.
+The choices were made during RK-04-01. The maintainer accepted them on 2026-12-31.
