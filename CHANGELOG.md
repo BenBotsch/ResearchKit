@@ -23,6 +23,7 @@
 - `bb-research-artifacts` adds `ArtifactStore`, `NewArtifact` and `CacheKey`. It has its own version and is not part of the release yet.
 - `bb-research-interview` adds `InterviewLog`, `Entry`, `State` and `project`. A contradiction keeps the older statement, and the version of the projection is fixed. It has its own version and is not part of the release yet.
 - `bb-research-interview` adds the port `Policy` and `next_step`. The rules of a lab about stop, escalation and mandatory questions are applied before any ranking, and no question is asked twice.
+- `bb-research-interview` adds `rank`, `Forecast` and `Preferences`. Permitted questions are ordered by information gain, relevance, effort and sensitivity, or by a priority list if a forecast is missing.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
 ## 0.1.0 (2026-12-31)

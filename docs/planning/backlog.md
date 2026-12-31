@@ -50,7 +50,7 @@ Share the mechanics of adaptive questioning between LexReason and ClinicalReason
 |---|---|---|---|---|
 | [RK-04-01](features/RK-04-01-interview-log.md) | Immutable interview log and versioned projection | done | p1 | RK-01-06, LX-01-05, CL-01-01 |
 | [RK-04-02](features/RK-04-02-policy-port.md) | Policy port for mandatory questions, stop and escalation | done | p1 | RK-04-01 |
-| [RK-04-03](features/RK-04-03-question-selection.md) | Question selection by information gain and cost | planned | p1 | RK-04-02 |
+| [RK-04-03](features/RK-04-03-question-selection.md) | Question selection by information gain and cost | review | p1 | RK-04-02 |
 | [RK-04-04](features/RK-04-04-answer-simulator.md) | Answer simulator for fair comparison | planned | p1 | RK-04-03 |
 
 ## [RK-05](epics/RK-05-artifacts-and-tracking.md) Local artifacts and MLflow adapter

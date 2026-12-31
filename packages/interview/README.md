@@ -1,6 +1,6 @@
 # bb-research-interview
 
-Interview log of ResearchKit with a versioned projection of its state and a port for the rules of a lab. The package has not been published.
+Interview log of ResearchKit with a versioned projection of its state, a port for the rules of a lab and a ranking of the permitted questions. The package has not been published.
 
 ```python
 from datetime import UTC, datetime
@@ -84,4 +84,48 @@ The order is fixed: stop and escalation, budget, mandatory questions, other ques
 
 An exception in a rule ends the call. The lab must treat it as a failure and must not continue the interview.
 
-A log contains the answers themselves. It is therefore as confidential as the interview, and `origin` must not reveal a person. [ADR-023](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-023-interview-log.md) explains the log and its limits, and [ADR-024](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-024-interview-policy.md) the rules.
+## Order of the permitted questions
+
+`rank` orders what `next_step` permits. The numbers in this example are invented.
+
+```python
+from bb_contracts import GroupId
+from bb_interview import Ask, Forecast, Preferences, Rating, Simulator, Weights, rank
+
+PRICE, DATE = QUESTIONS
+preferences = Preferences(
+    priority=(PRICE.ref, DATE.ref),
+    ratings={
+        PRICE.ref: Rating(relevance=0.5, effort=0.8, sensitivity=0.2),
+        DATE.ref: Rating(relevance=0.5, effort=0.1, sensitivity=0.2),
+    },
+    weights=Weights(gain=1, relevance=0, effort=0.2, sensitivity=0),
+)
+simulator = Simulator(Reference("sale-simulator", 1))
+targets = ("old-rule", "new-rule")
+forecasts = {
+    # One row per answer and one number per target.
+    PRICE.ref: Forecast(simulator, targets, ((9, 1), (1, 9))),
+    DATE.ref: Forecast(simulator, targets, ((8, 1), (1, 8), (1, 1))),
+}
+ask = Ask((PRICE, DATE), mandatory=False)
+
+ranking = rank(ask, group=GroupId("sale-1"), preferences=preferences, forecasts=forecasts)
+for item in ranking.questions:
+    print(item.question.topic, round(item.gain, 2), round(item.utility, 2))
+# delivery_date 0.45 0.43
+# price 0.53 0.37
+
+ranking = rank(ask, group=GroupId("sale-1"), preferences=preferences, forecasts={})
+print(ranking.basis, ranking.questions[0].question.topic)  # priority price
+```
+
+The utility adds the weighted information gain and relevance and subtracts the weighted effort and sensitivity. A forecast is the joint distribution of answer and target for the existing evidence, given as counts or probabilities. The lab estimates it.
+
+- The utility is used only if every permitted question has a forecast. Otherwise the priority list decides about all of them.
+- A forecast names its origin. `TrainingCases` accepts only groups of the partition `train`, and `rank` refuses a forecast that was estimated from the group of the interviewed case. `Simulator` names a documented simulator.
+- A mandatory question is returned unchanged.
+
+The package checks the named origin. It cannot check whether the numbers were really calculated from these cases.
+
+A log contains the answers themselves. It is therefore as confidential as the interview, and `origin` must not reveal a person. [ADR-023](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-023-interview-log.md) explains the log and its limits, and [ADR-024](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-024-interview-policy.md) the rules. [ADR-025](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-025-question-selection.md) describes the ranking.
