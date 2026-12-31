@@ -58,6 +58,26 @@ Every release then follows the same steps.
 
 A published version cannot be replaced. A faulty version is yanked on PyPI, which keeps it available for lockfiles that already name it. The correction gets a new version, and consumers return to their previous lockfile until then.
 
+## Files that are copied and not packaged
+
+Some files are copied from a template, because a package would not fit them. `scripts/template_drift.toml` lists them with their template and their consumers. The report shows which copies differ.
+
+```sh
+uv run python scripts/template_drift.py
+```
+
+The report reads the commit `origin/develop` of the clones that lie next to this repository. It does not fetch and it ignores uncommitted changes, so `git fetch` in each clone comes first. `--root` and `--ref` select another folder or commit. The report writes no file, and it does not run in CI, because the clones are missing there.
+
+| Status | Meaning |
+|---|---|
+| `identical` | The shared part equals the template |
+| `changed` | The shared part differs, and the report names the parts and a fingerprint |
+| `missing` | The consumer has no such file |
+| `recorded` | The difference is intended, and the report shows its reason |
+| `unavailable` | There is no local clone with this commit |
+
+An intended deviation is recorded in the list with its fingerprint and its reason. When the template or the copy changes later, the fingerprint no longer fits and the report shows the difference again. A repository takes over a change through a pull request.
+
 ## Release sequence
 
 1. Test pre-release wheels against the mini suites of all consumers.

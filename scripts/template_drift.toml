@@ -1,0 +1,96 @@
+# Shared files, their template and their consumers, read by scripts/template_drift.py.
+#
+# An entry compares the whole file, only the top-level `definitions` of a Python file, or only the
+# matches of its `patterns`. Only public repositories are listed, because this file is public.
+#
+# An intended deviation is recorded below its entry with the fingerprint from the report:
+#
+#   [shared.deviations.NameOfTheRepository]
+#   fingerprint = "0123456789ab"
+#   reason = "Why the repository differs on purpose."
+
+[[shared]]
+name = "guard hook"
+template = "AgenticEngineeringTemplate"
+path = ".agents/hooks/guard.py"
+
+[shared.consumers]
+SurfaceDefectInspection = ".agents/hooks/guard.py"
+
+[[shared]]
+name = "planning check"
+template = "ResearchKit"
+path = "scripts/validate_planning.py"
+
+[shared.consumers]
+ClinicalReasoningLab = "scripts/validate_planning.py"
+DigitalTwinRL = "scripts/validate_planning.py"
+LexReason = "scripts/validate_planning.py"
+MediaForensicsLab = "scripts/validate_planning.py"
+SyntheticDataLab = "scripts/validate_planning.py"
+
+# The texts of a banner belong to its repository, only the drawing is shared.
+[[shared]]
+name = "banner"
+template = "MLOpsTemplate"
+path = "docs/readme/banner.py"
+definitions = ["banner"]
+
+[shared.consumers]
+AgenticEngineeringTemplate = "docs/readme/banner.py"
+MathLab = "docs/readme/banner.py"
+ReviewGate = "docs/readme/banner.py"
+UniversalProjectTemplate = "template-dev/readme/banner.py"
+VoiceDesk = "docs/readme/banner.py"
+
+[[shared]]
+name = "body limit"
+template = "MLOpsTemplate"
+path = "src/mlops_template/api.py"
+definitions = ["BodyLimit"]
+
+[shared.consumers]
+PredictiveMaintenanceMLOps = "src/pmm/api.py"
+
+[[shared]]
+name = "drift index"
+template = "MLOpsTemplate"
+path = "src/mlops_template/drift.py"
+definitions = ["psi"]
+
+[shared.consumers]
+PredictiveMaintenanceMLOps = "src/pmm/drift.py"
+
+[[shared]]
+name = "atomic write"
+template = "MLOpsTemplate"
+path = "src/mlops_template/bundle.py"
+definitions = ["write_atomic"]
+
+[shared.consumers]
+PredictiveMaintenanceMLOps = "src/pmm/bundle.py"
+
+# The pinned actions and the presence of each check are shared, their options are not.
+[[shared]]
+name = "CI steps"
+template = "MLOpsTemplate"
+path = ".github/workflows/ci.yml"
+patterns = [
+    '(?:actions/checkout|astral-sh/setup-uv)@[0-9a-f]{40}',
+    'ruff check',
+    'ruff format --check',
+    'mypy',
+    'pytest',
+    'pip-audit',
+]
+
+[shared.consumers]
+AgenticEngineeringTemplate = ".github/workflows/ci.yml"
+GraphRAGLab = ".github/workflows/ci.yml"
+MathLab = ".github/workflows/ci.yml"
+PredictiveMaintenanceMLOps = ".github/workflows/ci.yml"
+RemoteSensingVQA = ".github/workflows/ci.yml"
+ResearchKit = ".github/workflows/ci.yml"
+ReviewGate = ".github/workflows/ci.yml"
+SurfaceDefectInspection = ".github/workflows/ci.yml"
+VoiceDesk = ".github/workflows/ci.yml"

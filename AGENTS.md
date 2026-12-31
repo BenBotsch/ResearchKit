@@ -30,6 +30,7 @@ A folder is created by the feature that fills it.
 | Shared contracts and packages | `packages/<name>/`, import rules in `tests/test_import_boundaries.py` |
 | Schemas and examples | `schemas/` |
 | Reference experiment | `examples/reference_experiment/` |
+| Files shared by several repositories | `scripts/template_drift.toml` |
 | Planning | `docs/planning/` |
 | Decisions | `docs/adr/` |
 | Findings of all repositories | `docs/research/findings.md` |
