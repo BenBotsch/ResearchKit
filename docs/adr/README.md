@@ -21,4 +21,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-015](ADR-015-offline-runner.md) | Offline runner | accepted |
 | [ADR-016](ADR-016-isolated-scorer.md) | Isolated scorer | accepted |
 | [ADR-017](ADR-017-comparison-of-runs.md) | Comparison of stored runs | accepted |
-| [ADR-018](ADR-018-resource-protocol.md) | Resource protocol and time limit | proposed |
+| [ADR-018](ADR-018-resource-protocol.md) | Resource protocol and time limit | accepted |

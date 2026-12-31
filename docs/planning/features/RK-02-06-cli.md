@@ -2,7 +2,7 @@
 id: RK-02-06
 title: "Command line for validate, run and compare"
 epic: RK-02
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-02-04, RK-02-05]

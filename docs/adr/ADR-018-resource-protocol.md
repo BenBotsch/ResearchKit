@@ -1,6 +1,6 @@
 # ADR-018 Resource protocol and time limit
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -42,4 +42,4 @@ With fewer than 20 cases, p95 is the slowest case. The file has no interval for 
 
 ## Origin
 
-The choices were made during RK-02-05. They need the confirmation of the maintainer.
+The choices were made during RK-02-05. The maintainer accepted them on 2026-12-31.
