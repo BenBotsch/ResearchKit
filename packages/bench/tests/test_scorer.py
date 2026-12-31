@@ -211,7 +211,8 @@ def test_result_does_not_depend_on_the_order_of_the_labels(tmp_path: Path) -> No
     first, second = run(tmp_path / "a"), run(tmp_path / "b")
     scored(first)
     scored(second, reversed(LABELS))
-    assert (first / "scores.jsonl").read_bytes() == (second / "scores.jsonl").read_bytes()
+    for name in ("scores.jsonl", "grades.jsonl"):
+        assert (first / name).read_bytes() == (second / name).read_bytes()
 
 
 @pytest.mark.parametrize(
@@ -293,11 +294,78 @@ def test_wrong_input_refused(tmp_path: Path, changes: dict[str, Any], message: s
 
 
 def test_other_aggregation_refused(tmp_path: Path) -> None:
-    protocol = replace(PROTOCOL, metric_specs=(metric("auc", aggregation="pr-auc"),))
+    protocol = replace(PROTOCOL, metric_specs=(metric("auc", aggregation="roc-auc"),))
     folder = run(tmp_path, protocol=protocol)
-    refused(
-        folder, "aggregation", protocol=protocol, graders={Reference("auc", 1): Grader(HIT.grade)}
+    graders = {Reference("auc", 1): Grader(HIT.grade)}
+    refused(folder, "aggregation", protocol=protocol, graders=graders)
+    for name in ("mean", "pr-auc"):
+        rules = {name: lambda _: 0.5}
+        refused(folder, "built in", protocol=protocol, graders=graders, aggregations=rules)
+
+
+def confident(data: Any) -> Answer | Abstention:
+    """Confidence that the answer is new. The case c2 has none."""
+    return Abstention("no_source") if data == "c2" else Answer({"b1": 0.9, "b2": 0.8}.get(data, 0))
+
+
+def test_area_is_computed_from_all_cases(tmp_path: Path) -> None:
+    keep = MissingPolicy.KEEP_IN_DENOMINATOR
+    protocol = replace(
+        PROTOCOL,
+        metric_specs=(
+            metric("range", aggregation="range", missing_policy=keep),
+            metric("auc", aggregation="pr-auc", missing_policy=keep),
+        ),
     )
+
+    def truth(label: object) -> float:
+        return float(label == "new")
+
+    pair = Grader(
+        lambda answer, label: (answer, truth(label)), missing=lambda label: (0.0, truth(label))
+    )
+    options: dict[str, Any] = {
+        "protocol": protocol,
+        "graders": {Reference("auc", 1): pair, Reference("range", 1): pair},
+        "aggregations": {"range": lambda grades: max(grades)[0] - min(grades)[0]},
+    }
+    scores = scored(run(tmp_path, confident, protocol=protocol), **options)
+    # One of two cases is right at 0.8, and three of four are right at 0.
+    assert [item.estimate for item in scores] == pytest.approx(
+        [0.75, 1 / 3 * 1 / 2 + 2 / 3 * 3 / 4, 1 / 2 * 1 / 2 + 1 / 2 * 2 / 3, 0.9, 0.9]
+    )
+
+    isolation._guard.role = None
+    folder = run(tmp_path / "none", confident, protocol=protocol)
+    negative = Grader(lambda answer, _: (answer, 0.0), missing=lambda _: (0.0, 0.0))
+    options["graders"] = {Reference("auc", 1): negative}
+    assert summary(scored(folder, **options))[1:3] == [
+        ("auc@1", None, 4, None, "undefined_aggregation"),
+        ("auc@1", "answered", 3, None, "undefined_aggregation"),
+    ]
+
+
+def test_wrong_grade_for_the_aggregation_is_no_score(tmp_path: Path) -> None:
+    folder = run(tmp_path)
+    with pytest.raises(ValueError, match="could not be aggregated"):
+        scored(folder, graders={ACCURACY: Grader(lambda *_: (0.0, 1.0), missing=0)})
+    assert not (folder / "scores.jsonl").exists()
+
+
+def test_grades_of_every_case_are_stored(tmp_path: Path) -> None:
+    folder = run(tmp_path)
+    scored(folder)
+    content = (folder / "grades.jsonl").read_bytes()
+    assert RunRecord.read(folder).grades_digest == Digest(sha256(content).hexdigest())
+    assert [json.loads(line) for line in content.splitlines()] == [
+        {"case_id": case, "group_id": group, "answered": answered, "grades": {str(ACCURACY): grade}}
+        for case, group, answered, grade in (
+            ("b1", "family-b", True, [1.0]),
+            ("b2", "family-b", True, [0.0]),
+            ("c1", "family-c", False, [0.0]),
+            ("c2", "family-c", False, [0.0]),
+        )
+    ]
 
 
 @pytest.mark.parametrize("grade", [lambda *_: 1 / 0, lambda *_: float("inf"), lambda *_: "1"])

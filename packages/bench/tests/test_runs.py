@@ -42,7 +42,8 @@ def step(record: RunRecord, state: str) -> RunRecord:
     if state == "scored" and record.state is RunState.RUNNING:
         record = replace(record, predictions_digest=DIGEST)
     reason = "strategy_error" if state == "failed" else None
-    return record.advance(RunState(state), AT, reason_code=reason)
+    grades = DIGEST if state == "scored" else None
+    return record.advance(RunState(state), AT, reason_code=reason, grades_digest=grades)
 
 
 def reach(state: str) -> RunRecord:
@@ -96,6 +97,8 @@ def test_retry_counts_the_attempts() -> None:
         lambda: replace(reach("draft"), predictions_digest=DIGEST),
         lambda: replace(reach("cancelled"), predictions_digest=DIGEST),
         lambda: replace(reach("scored"), predictions_digest=None),
+        lambda: replace(reach("scored"), grades_digest=None),
+        lambda: replace(reach("running"), grades_digest=DIGEST),
         lambda: replace(reach("running"), reason_code="strategy_error"),
         lambda: replace(reach("failed"), reason_code=None),
         lambda: replace(reach("failed"), reason_code="Text of a case"),
@@ -116,6 +119,7 @@ def test_contradictions(change: Callable[[], RunRecord]) -> None:
         {"partition": None},
         {"reason_code": 1},
         {"parent_run_id": 1},
+        {"grades_digest": "a"},
         {"extra": 1},
     ],
 )

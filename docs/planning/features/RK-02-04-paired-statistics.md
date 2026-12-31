@@ -2,7 +2,7 @@
 id: RK-02-04
 title: "Paired group statistics"
 epic: RK-02
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [RK-02-03, RK-02-07]
@@ -31,10 +31,10 @@ The limits of the epic apply.
 
 ## Acceptance
 
-- [ ] Unpaired cases or differing groups block the comparison
-- [ ] The reference experiment yields 2 and 4 hits out of 4 and a macro difference of 0.5 over 3 groups
-- [ ] Fewer than two groups yield no interval
-- [ ] Cost metrics state their direction
+- [x] Unpaired cases or differing groups block the comparison
+- [x] The reference experiment yields 2 and 4 hits out of 4 and a macro difference of 0.5 over 3 groups
+- [x] Fewer than two groups yield no interval
+- [x] Cost metrics state their direction
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -62,3 +62,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The group bootstrap moved to RK-02-07, so that existing repositories can use it before the runner exists. All acceptance criteria stay here, because they concern stored runs. The reason is described in [ADR-009](../../adr/ADR-009-reuse-across-the-portfolio.md).
+- 2026-12-31: The comparison was added with [ADR-017](../../adr/ADR-017-comparison-of-runs.md), which needs the confirmation of the maintainer. The scorer stores the grades of the single cases for it. The bootstrap gives no p-value, so the Holm correction only covers tests such as McNemar.

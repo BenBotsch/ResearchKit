@@ -3,7 +3,17 @@ import random
 from collections.abc import Sequence
 
 import pytest
-from bb_bench import Score, Weighting, paired_difference, wilson_interval
+from bb_bench import (
+    McNemar,
+    Score,
+    Weighting,
+    average_precision,
+    holm,
+    mcnemar,
+    paired_difference,
+    wilson_interval,
+)
+from bb_bench.statistics import bootstrap_interval
 
 # Stored in results/test of VoiceDesk at commit 952fb15, as (hits, low, high) of 49 cases.
 VOICEDESK = [
@@ -159,3 +169,79 @@ def test_agrees_with_remote_sensing_vqa() -> None:
     differences = [b - a for a, b in zip(old, new, strict=True)]
     assert (result.low, result.high) == case_weighted_reference(differences, groups, 2000, 5)
     assert result.difference == pytest.approx(sum(differences) / 300)
+
+
+def test_average_precision_treats_ties_as_one_step() -> None:
+    assert average_precision([(0.9, 1), (0.8, 0), (0.7, 1), (0.1, 0)]) == pytest.approx(5 / 6)
+    for tied in ([(0.5, 1), (0.5, 0)], [(0.5, 0), (0.5, 1)]):
+        assert average_precision(tied) == 0.5
+    assert average_precision([(0.5, 1)]) == 1
+    assert average_precision([(0.5, 0)]) is None
+    for wrong in ((0.5,), (0.5, 0.5), (0.5, 1, 0)):
+        with pytest.raises(ValueError, match="pair"):
+            average_precision([wrong])
+
+
+def test_mcnemar() -> None:
+    # Ten discordant cases, one against nine: 2 * (1 + 10) / 1024.
+    old, new = [1] + [0] * 9 + [1, 0], [0] + [1] * 9 + [1, 0]
+    assert mcnemar(old, new) == McNemar(1, 9, 22 / 1024)
+    assert mcnemar(new, old) == McNemar(9, 1, 22 / 1024)
+    assert mcnemar([1, 0], [0, 1]).p_value == 1
+    assert mcnemar([1, 0], [1, 0]) == McNemar(0, 0, 1)
+    # Five against one, compared with the sum over the binomial distribution.
+    expected = 2 * sum(math.comb(6, k) for k in range(2)) / 2**6
+    assert mcnemar([1] + [0] * 5, [0] + [1] * 5).p_value == expected
+    assert 0 <= mcnemar([1] * 6000 + [0] * 5800, [0] * 6000 + [1] * 5800).p_value < 0.1
+
+
+@pytest.mark.parametrize(("old", "new"), [([], []), ([1], [1, 0]), ([1], [0.5])])
+def test_mcnemar_rejects_other_results(old: list[float], new: list[float]) -> None:
+    with pytest.raises(ValueError):
+        mcnemar(old, new)
+
+
+def test_holm() -> None:
+    # The value of c is raised to the one of b, because the order has to stay the same.
+    adjusted = holm({"d": 0.5, "a": 0.01, "b": 0.02, "c": 0.025})
+    assert adjusted == pytest.approx({"a": 0.04, "b": 0.06, "c": 0.06, "d": 0.5})
+    assert list(adjusted) == ["d", "a", "b", "c"]
+    assert holm({"a": 0.6, "b": 0.7}) == {"a": 1, "b": 1}
+    assert holm({}) == {}
+    for wrong in (-0.1, 1.1, math.nan):
+        with pytest.raises(ValueError, match="between 0 and 1"):
+            holm({"a": wrong})
+
+
+def test_blocks_keep_neighbours_together() -> None:
+    drawn: list[list[int]] = []
+
+    def statistic(groups: Sequence[int]) -> float:
+        drawn.append(list(groups))
+        return 0.0
+
+    bootstrap_interval(7, statistic, seed=1, draws=700, block_length=3)
+    for groups in drawn:
+        assert len(groups) == 7
+        for start in (0, 3):
+            first = groups[start]
+            assert groups[start : start + 3] == [first, (first + 1) % 7, (first + 2) % 7]
+    counts = [sum(groups.count(group) for groups in drawn) for group in range(7)]
+    assert min(counts) > 600 and max(counts) < 800
+    for length in (0, -1, 4):
+        with pytest.raises(ValueError, match="does not fit"):
+            bootstrap_interval(7, statistic, seed=1, draws=100, block_length=length)
+    with pytest.raises(ValueError, match="two groups"):
+        bootstrap_interval(1, statistic, seed=1, draws=100)
+
+
+@pytest.mark.parametrize("undefined", [0, 2, 5, 6])
+def test_undefined_draws_count_at_both_ends(undefined: int) -> None:
+    # Of 200 draws, five are left out at each end. An undefined draw takes one of these places.
+    defined = [float(value) for value in range(200 - undefined)]
+    draws = iter([None] * undefined + defined)
+    interval, count = bootstrap_interval(2, lambda _: next(draws), seed=0, draws=200)
+    assert count == undefined
+    left_out = 5 - undefined
+    expected = (defined[left_out], defined[-1 - left_out]) if left_out >= 0 else None
+    assert interval == expected

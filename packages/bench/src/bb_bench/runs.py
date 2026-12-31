@@ -47,7 +47,7 @@ _NEXT: Mapping[RunState, frozenset[RunState]] = {
     RunState.REJECTED: frozenset(),
 }
 _BEFORE_PREDICTIONS = {RunState.DRAFT, RunState.VALIDATED, RunState.QUEUED, RunState.CANCELLED}
-_AFTER_PREDICTIONS = {RunState.SCORED, RunState.REVIEWED, RunState.PUBLISHED, RunState.REJECTED}
+SCORED_STATES = {RunState.SCORED, RunState.REVIEWED, RunState.PUBLISHED, RunState.REJECTED}
 
 
 def replace_file(path: Path, content: bytes) -> None:
@@ -70,6 +70,7 @@ class RunRecord:
         history: States with their times, starting with `draft`.
         parent_run_id: Previous attempt, or `None` for the first one.
         predictions_digest: Digest of the predictions file once it is final.
+        grades_digest: Digest of the grades file of a scored run.
         reason_code: Reason of a failed run.
     """
 
@@ -78,6 +79,7 @@ class RunRecord:
     history: tuple[tuple[RunState, Timestamp], ...]
     parent_run_id: RunId | None = None
     predictions_digest: Digest | None = None
+    grades_digest: Digest | None = None
     reason_code: str | None = None
 
     def __post_init__(self) -> None:
@@ -95,10 +97,12 @@ class RunRecord:
             raise ValueError("exactly a failed run has a reason code")
         if self.reason_code is not None and not _NAME.fullmatch(self.reason_code):
             raise ValueError(f"invalid reason code: {self.reason_code!r}")
-        if self.predictions_digest is None and self.state in _AFTER_PREDICTIONS:
+        if self.predictions_digest is None and self.state in SCORED_STATES:
             raise ValueError(f"the state {self.state} needs final predictions")
         if self.predictions_digest is not None and self.state in _BEFORE_PREDICTIONS:
             raise ValueError(f"the state {self.state} permits no predictions")
+        if (self.grades_digest is not None) != (self.state in SCORED_STATES):
+            raise ValueError("exactly a scored run has a digest of its grades")
 
     @classmethod
     def draft(cls, run: RunSpec, partition: str, at: Timestamp) -> Self:
@@ -110,14 +114,26 @@ class RunRecord:
         """Current state."""
         return self.history[-1][0]
 
-    def advance(self, state: RunState, at: Timestamp, *, reason_code: str | None = None) -> Self:
-        """Return the record in the next state.
+    def advance(
+        self,
+        state: RunState,
+        at: Timestamp,
+        *,
+        reason_code: str | None = None,
+        grades_digest: Digest | None = None,
+    ) -> Self:
+        """Return the record in the next state. A digest of the grades is kept from then on.
 
         Raises:
             ValueError: If the transition is not allowed or a required field is missing.
         """
         history = (*self.history, (state, at))
-        return replace(self, history=history, reason_code=reason_code)
+        return replace(
+            self,
+            history=history,
+            reason_code=reason_code,
+            grades_digest=grades_digest or self.grades_digest,
+        )
 
     def retry(self, at: Timestamp) -> Self:
         """Return the draft of the next attempt with the same content.
@@ -149,6 +165,7 @@ class RunRecord:
             "history",
             "parent_run_id",
             "predictions_digest",
+            "grades_digest",
             "reason_code",
         }
         if not isinstance(data, dict) or data.keys() != fields:
@@ -164,6 +181,7 @@ class RunRecord:
             if not isinstance(data[name], str) and (name == "partition" or data[name] is not None):
                 raise ValueError(f"{name} is not a text")
         parent, digest = data["parent_run_id"], data["predictions_digest"]
+        grades = data["grades_digest"]
         record = cls(
             run=RunSpec.from_json(data["run"]),
             partition=data["partition"],
@@ -172,6 +190,7 @@ class RunRecord:
             ),
             parent_run_id=None if parent is None else RunId(parent),
             predictions_digest=None if digest is None else Digest(digest),
+            grades_digest=None if grades is None else Digest(grades),
             reason_code=data["reason_code"],
         )
         if data["state"] != record.state:
@@ -190,6 +209,7 @@ class RunRecord:
             "predictions_digest": (
                 None if self.predictions_digest is None else str(self.predictions_digest)
             ),
+            "grades_digest": None if self.grades_digest is None else str(self.grades_digest),
             "reason_code": self.reason_code,
         }
 

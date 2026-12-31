@@ -9,8 +9,9 @@ import logging
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from hashlib import sha256
-from math import fsum, isfinite
+from math import isfinite
 from pathlib import Path
+from typing import Any, Self
 
 from bb_contracts import (
     CaseId,
@@ -33,13 +34,15 @@ from bb_contracts import (
 from bb_bench.isolation import Role, claim_process
 from bb_bench.runner import PREDICTIONS_FILE, now
 from bb_bench.runs import RunRecord, RunState, replace_file
+from bb_bench.statistics import Aggregation, Grade, average_precision, mean
 
 SCORES_FILE = "scores.jsonl"
+GRADES_FILE = "grades.jsonl"
 COVERAGE = Reference("coverage", 1)
 ANSWERED = "answered"
 
 _LOG = logging.getLogger(__name__)
-_MEAN = "mean"
+_AGGREGATIONS: Mapping[str, Aggregation] = {"mean": mean, "pr-auc": average_precision}
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,14 +59,59 @@ class Grader:
     """Rule of a lab that turns one answer into a number.
 
     Attributes:
-        grade: Gets the answer and the label of a case and returns a finite number.
+        grade: Gets the answer and the label of a case and returns a finite number. For an
+            aggregation such as `pr-auc` it returns a tuple of finite numbers.
         missing: Number of an abstained or failed case, for example 0 for a hit rate and 1
-            for an error rate. It is required if the metric keeps such cases in the
-            denominator, and not allowed otherwise.
+            for an error rate, or a function that gets the label and returns the grade. It is
+            required if the metric keeps such cases in the denominator, and not allowed
+            otherwise.
     """
 
-    grade: Callable[[object, object], float]
-    missing: float | None = None
+    grade: Callable[[object, object], float | Grade]
+    missing: float | Callable[[object], float | Grade] | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class CaseGrades:
+    """Stored grades of one case.
+
+    Attributes:
+        case: Case.
+        group: Group of the case.
+        answered: Whether the strategy gave an answer.
+        grades: Grade per measured metric. None means that the policy of the metric leaves a
+            missing case undefined.
+    """
+
+    case: CaseId
+    group: GroupId
+    answered: bool
+    grades: Mapping[Reference, Grade | None]
+
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Self:
+        """Read one line of `grades.jsonl`. The caller has checked the digest of the file."""
+        return cls(
+            CaseId(data["case_id"]),
+            GroupId(data["group_id"]),
+            data["answered"],
+            {
+                Reference.parse(name): None if grade is None else tuple(grade)
+                for name, grade in data["grades"].items()
+            },
+        )
+
+    def to_json(self) -> dict[str, object]:
+        """Return the JSON form."""
+        return {
+            "case_id": self.case.value,
+            "group_id": self.group.value,
+            "answered": self.answered,
+            "grades": {
+                str(reference): None if grade is None else list(grade)
+                for reference, grade in self.grades.items()
+            },
+        }
 
 
 def score(  # noqa: PLR0913
@@ -73,14 +121,16 @@ def score(  # noqa: PLR0913
     protocol: Protocol,
     split: SplitManifest,
     graders: Mapping[Reference, Grader],
+    aggregations: Mapping[str, Aggregation] | None = None,
     predictions_digest: Digest | None = None,
     clock: Callable[[], Timestamp] = now,
 ) -> tuple[Score, ...]:
-    """Score a run and store the result as `scores.jsonl` in its folder.
+    """Score a run and store `scores.jsonl` and `grades.jsonl` in its folder.
 
     The coverage comes first. Every metric of the protocol follows with two values, one for
     all planned cases and one for the stratum `answered`. A metric without a grader is stored
-    as `undefined` with the reason `not_measured`.
+    as `undefined` with the reason `not_measured`. The grades of the single cases are the
+    input of `compare` and as confidential as the labels.
 
     Args:
         folder: Folder of the run.
@@ -89,6 +139,7 @@ def score(  # noqa: PLR0913
         protocol: Protocol of the run.
         split: Split of the run.
         graders: Rules for the metrics of the protocol.
+        aggregations: Rules for aggregations other than `mean` and `pr-auc`.
         predictions_digest: Digest that `execute` returned. It also detects a change of both
             the predictions and `run.json`.
         clock: Source of the time in the record.
@@ -103,22 +154,49 @@ def score(  # noqa: PLR0913
         OSError: If a file cannot be read or written.
     """
     claim_process(Role.SCORER)
-    _check_graders(protocol, graders)
+    rules = known_aggregations(aggregations)
+    _check_graders(protocol, graders, rules)
     record = RunRecord.read(folder)
     groups = _check_record(record, folder, protocol, split)
     predictions = _read_predictions(folder, record, predictions_digest)
     pairs = _pair(predictions, labels(), groups)
 
-    scores = _scores(record.run.id, protocol, graders, pairs)
+    cases = _grade_cases(protocol, graders, pairs)
+    scores = _scores(record.run.id, protocol, rules, cases)
+    grades = b"".join(canonical_json(case.to_json()) + b"\n" for case in cases)
     content = b"".join(canonical_json(item.to_json()) + b"\n" for item in scores)
-    # Scores without the state `scored` come from an interrupted attempt and are replaced.
+    # Files without the state `scored` come from an interrupted attempt and are replaced.
+    replace_file(folder / GRADES_FILE, grades)
     replace_file(folder / SCORES_FILE, content)
-    record.advance(RunState.SCORED, clock()).write(folder)
+    digest = Digest(sha256(grades).hexdigest())
+    record.advance(RunState.SCORED, clock(), grades_digest=digest).write(folder)
     _LOG.info("%s was scored on %d cases", record.run.id, len(pairs))
     return scores
 
 
-def _check_graders(protocol: Protocol, graders: Mapping[Reference, Grader]) -> None:
+def known_aggregations(added: Mapping[str, Aggregation] | None) -> dict[str, Aggregation]:
+    """Return the built-in aggregations together with the ones of a lab.
+
+    Raises:
+        ValueError: If a built-in aggregation would be replaced.
+    """
+    added = added or {}
+    if repeated := sorted(_AGGREGATIONS.keys() & added.keys()):
+        raise ValueError(f"the aggregations {repeated} are built in and cannot be replaced")
+    return {**_AGGREGATIONS, **added}
+
+
+def aggregate(rule: Aggregation, grades: Sequence[Grade]) -> float | None:
+    """Apply an aggregation and check that its result is a finite number or None."""
+    value = rule(grades)
+    return None if value is None else _finite(value)
+
+
+def _check_graders(
+    protocol: Protocol,
+    graders: Mapping[Reference, Grader],
+    aggregations: Mapping[str, Aggregation],
+) -> None:
     metrics = {metric.ref: metric for metric in protocol.metric_specs}
     if COVERAGE in graders:
         raise ValueError(f"{COVERAGE} is computed by the scorer and needs no grader")
@@ -127,12 +205,12 @@ def _check_graders(protocol: Protocol, graders: Mapping[Reference, Grader]) -> N
         raise ValueError(f"the protocol does not contain the metrics {unknown}")
     for reference, grader in graders.items():
         metric = metrics[reference]
-        if metric.aggregation != _MEAN:
+        if metric.aggregation not in aggregations:
             raise ValueError(f"{reference} needs the aggregation {metric.aggregation!r}")
         keeps = metric.missing_policy is MissingPolicy.KEEP_IN_DENOMINATOR
         if keeps != (grader.missing is not None):
             raise ValueError(f"the number for missing cases of {reference} contradicts its policy")
-        if grader.missing is not None:
+        if grader.missing is not None and not callable(grader.missing):
             _finite(grader.missing)
 
 
@@ -193,42 +271,89 @@ def _pair(
     return [(predictions[label.case], label) for label in expected]
 
 
-def _scores(
-    run_id: RunId,
+def _grade_cases(
     protocol: Protocol,
     graders: Mapping[Reference, Grader],
     pairs: Sequence[tuple[Prediction, Label]],
+) -> list[CaseGrades]:
+    """Grade every case. The order follows the names of the cases."""
+    metrics = [metric for metric in protocol.metric_specs if metric.ref in graders]
+    return [
+        CaseGrades(
+            label.case,
+            label.group,
+            prediction.status is PredictionStatus.OK,
+            {
+                metric.ref: _grade(metric, graders[metric.ref], prediction, label)
+                for metric in metrics
+            },
+        )
+        for prediction, label in sorted(pairs, key=lambda pair: pair[1].case.value)
+    ]
+
+
+def _scores(
+    run_id: RunId,
+    protocol: Protocol,
+    aggregations: Mapping[str, Aggregation],
+    cases: Sequence[CaseGrades],
 ) -> tuple[Score, ...]:
-    answered = [pair for pair in pairs if pair[0].status is PredictionStatus.OK]
-    share = len(answered) / len(pairs)
-    scores = [Score(run_id, COVERAGE, None, ScoreStatus.OK, len(pairs), share)]
+    answered = [case for case in cases if case.answered]
+    share = len(answered) / len(cases)
+    scores = [Score(run_id, COVERAGE, None, ScoreStatus.OK, len(cases), share)]
     for metric in protocol.metric_specs:
         if metric.ref == COVERAGE:
             continue
-        grader = graders.get(metric.ref)
-        if grader is None:
-            scores += [
-                _undefined(run_id, metric, stratum, len(cases), "not_measured")
-                for stratum, cases in ((None, pairs), (ANSWERED, answered))
-            ]
-            continue
-        values = [_grade(metric, grader, *pair) for pair in answered]
-        missing = len(pairs) - len(answered)
-        if missing and grader.missing is None:
-            scores.append(_undefined(run_id, metric, None, len(pairs), "missing_case"))
-        else:
-            all_values = values + [grader.missing or 0.0] * missing
-            scores.append(_mean(run_id, metric, None, all_values))
-        if values:
-            scores.append(_mean(run_id, metric, ANSWERED, values))
-        else:
-            scores.append(_undefined(run_id, metric, ANSWERED, 0, "no_answered_case"))
+        for stratum, chosen in ((None, cases), (ANSWERED, answered)):
+            if not all(metric.ref in case.grades for case in cases):
+                value, reason = None, "not_measured"
+            elif not chosen:
+                value, reason = None, "no_answered_case"
+            else:
+                grades = [case.grades[metric.ref] for case in chosen]
+                present = [grade for grade in grades if grade is not None]
+                if len(present) < len(grades):
+                    value, reason = None, "missing_case"
+                else:
+                    value = _aggregate(metric, aggregations, present)
+                    reason = "undefined_aggregation"
+            status = ScoreStatus.UNDEFINED if value is None else ScoreStatus.OK
+            scores.append(
+                Score(
+                    run_id,
+                    metric.ref,
+                    stratum,
+                    status,
+                    len(chosen),
+                    value,
+                    reason_code=reason if value is None else None,
+                )
+            )
     return tuple(scores)
 
 
-def _grade(metric: MetricSpec, grader: Grader, prediction: Prediction, label: Label) -> float:
+def _aggregate(
+    metric: MetricSpec, aggregations: Mapping[str, Aggregation], grades: Sequence[Grade]
+) -> float | None:
     try:
-        return _finite(grader.grade(prediction.value, label.value))
+        return aggregate(aggregations[metric.aggregation], grades)
+    except Exception as error:
+        raise ValueError(f"{metric.ref} could not be aggregated") from error
+
+
+def _grade(
+    metric: MetricSpec, grader: Grader, prediction: Prediction, label: Label
+) -> Grade | None:
+    try:
+        if prediction.status is PredictionStatus.OK:
+            grade = grader.grade(prediction.value, label.value)
+        elif grader.missing is None:
+            return None
+        else:
+            missing = grader.missing
+            grade = missing(label.value) if callable(missing) else missing
+        numbers = grade if isinstance(grade, tuple) else (grade,)
+        return tuple(_finite(number) for number in numbers)
     except Exception as error:
         # An error of the rule is no result of the strategy, so the run stays unscored.
         raise ValueError(f"{metric.ref} could not grade the case {label.case}") from error
@@ -238,14 +363,3 @@ def _finite(value: object) -> float:
     if not isinstance(value, int | float) or not isfinite(value):
         raise ValueError("a grade has to be a finite number")
     return float(value)
-
-
-def _mean(run_id: RunId, metric: MetricSpec, stratum: str | None, values: list[float]) -> Score:
-    estimate = fsum(values) / len(values)
-    return Score(run_id, metric.ref, stratum, ScoreStatus.OK, len(values), estimate)
-
-
-def _undefined(
-    run_id: RunId, metric: MetricSpec, stratum: str | None, n: int, reason: str
-) -> Score:
-    return Score(run_id, metric.ref, stratum, ScoreStatus.UNDEFINED, n, reason_code=reason)

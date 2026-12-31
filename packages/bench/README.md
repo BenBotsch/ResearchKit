@@ -2,7 +2,7 @@
 
 Intervals and paired comparisons for AI benchmarks.
 
-The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. A separate scorer compares the answers with the labels. The resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
+The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. A separate scorer compares the answers with the labels, and two scored runs can be compared with each other. The resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
 
 ```python
 from bb_bench import Score, paired_difference, wilson_interval
@@ -77,5 +77,25 @@ scores = score(
 ```
 
 `scores.jsonl` contains the coverage and two values for each metric, one for all planned cases and one for the answered cases. For a real holdout, the strategy runs as a user who cannot read the labels. `execute(..., unreadable=[path])` refuses to start if it can.
+
+The scorer also stores `grades.jsonl` with the grade of every case. This file is as confidential as the labels of a holdout.
+
+`compare` reads the files of two scored runs. The bootstrap draws the same groups for both.
+
+```python
+from bb_bench import compare
+
+result = compare(
+    Path("runs/lex-time-001.latest.s17.a1"),
+    Path("runs/lex-time-001.temporal.s17.a1"),
+    protocol=protocol,
+    metric=accuracy.ref,
+    seed=17,
+)
+print(result.difference, result.interval, result.groups, result.better)
+result.write(Path("reports/lex-time-001"))
+```
+
+Runs with a different protocol, split, partition, case or group raise a `ComparisonBlockedError` that lists every difference. With fewer than two groups, the result has no interval and names the reason. A metric with the aggregation `pr-auc` is computed again on each draw from pairs of confidence and truth. `Blocks` keeps neighbouring groups together if they depend on each other in time. `mcnemar` and `holm` cover independent binary results and several planned comparisons.
 
 Versions below 1.0 may change an interface with each minor version.
