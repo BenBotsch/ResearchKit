@@ -19,4 +19,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-013](ADR-013-schema-export-and-import.md) | Schema export and import of bundles | accepted |
 | [ADR-014](ADR-014-approved-strategies.md) | Approved strategies | accepted |
 | [ADR-015](ADR-015-offline-runner.md) | Offline runner | accepted |
-| [ADR-016](ADR-016-isolated-scorer.md) | Isolated scorer | proposed |
+| [ADR-016](ADR-016-isolated-scorer.md) | Isolated scorer | accepted |

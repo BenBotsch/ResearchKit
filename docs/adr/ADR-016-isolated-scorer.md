@@ -1,6 +1,6 @@
 # ADR-016 Isolated scorer
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -38,4 +38,4 @@ ADR-015 announced a separate process and a hard time limit for this feature. The
 
 ## Origin
 
-The choices were made during RK-02-03 and need the confirmation of the maintainer.
+The choices were made during RK-02-03. The maintainer accepted them on 2026-12-31.

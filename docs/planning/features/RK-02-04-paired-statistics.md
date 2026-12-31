@@ -2,7 +2,7 @@
 id: RK-02-04
 title: "Paired group statistics"
 epic: RK-02
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-02-03, RK-02-07]
