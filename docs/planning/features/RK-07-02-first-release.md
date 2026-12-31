@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Commit `bc0343d` was pushed to `develop`, and pull request 1 to `main` was opened. CI succeeded for it on Ubuntu and Windows. The push to `develop` started CI without a manual run.
 - 2026-12-31: Pull request 1 was merged as `fefd33e`. The content of `main` equals commit `bc0343d`, so version 0.1.0 can be tagged there.
 - 2026-12-31: The GitHub environments `pypi-contracts` and `pypi-bench` were created with the maintainer as required reviewer. The PyPI JSON and simple interfaces returned 404 for both names. The pending publishers, the tag and the upload are still open.
+- 2026-12-31: The maintainer approved the release, and the tag `v0.1.0` was pushed on `fefd33e`. The workflow built and tested both packages. The upload waits for the approval of the environments, so the installation from PyPI is still open.
