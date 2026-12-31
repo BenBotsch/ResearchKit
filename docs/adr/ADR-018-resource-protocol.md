@@ -34,7 +34,7 @@ The factory of a strategy, its training cases and the factory of the device have
 
 A time limit makes a result depend on the machine. A repeated run on a slower machine can lose cases that passed before. A strategy that keeps a state between cases loses it after a stopped case, and the warm-up may change it.
 
-The runner ends only the process of the strategy and not the processes that the strategy has started. Their memory is not counted either. On Linux and Windows the peak memory is that of the operating system for the whole process, including the training. Other systems report `not_measured`.
+The runner ends only the process of the strategy and not the processes that the strategy has started. Their memory is not counted either. If the runner itself is ended by force, no limit applies any more. The process of the strategy then ends only after its current case, and a case that never returns keeps it alive. On Linux and Windows the peak memory is that of the operating system for the whole process, including the training. Other systems report `not_measured`.
 
 The runner cannot notice an accelerator that the caller did not declare. The cold start does not clear the file cache of the operating system. Modules that the calling script imports at its top are loaded before the clock starts.
 
