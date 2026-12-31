@@ -1,0 +1,11 @@
+{
+  "run_id": "lex-time-001.hybrid.s17.a1",
+  "case_id": "case-1",
+  "status": "abstain",
+  "value": null,
+  "confidence": null,
+  "evidence_ids": [
+    "evidence-1"
+  ],
+  "reason_code": "missing-date"
+}

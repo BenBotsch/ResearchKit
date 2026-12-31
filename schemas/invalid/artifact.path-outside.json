@@ -1,0 +1,9 @@
+{
+  "id": "report",
+  "uri": "../secret.json",
+  "media_type": "application/json",
+  "size_bytes": 2,
+  "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "access_class": "synthetic-reviewed",
+  "retention": "keep-with-study"
+}

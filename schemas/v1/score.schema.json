@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Value of one metric for one run. A missing value has a reason. The contract layer also checks the order of the bounds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "metric_ref",
+    "stratum",
+    "status",
+    "n",
+    "estimate",
+    "lower",
+    "upper",
+    "method",
+    "reason_code"
+  ],
+  "properties": {
+    "run_id": {
+      "$ref": "#/$defs/name"
+    },
+    "metric_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "stratum": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/name"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "undefined",
+        "failed"
+      ]
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "estimate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lower": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "upper": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "method": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/name"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ok"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "estimate": {
+        "type": "number"
+      },
+      "n": {
+        "minimum": 1
+      },
+      "reason_code": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "estimate": {
+        "type": "null"
+      },
+      "lower": {
+        "type": "null"
+      },
+      "upper": {
+        "type": "null"
+      },
+      "method": {
+        "type": "null"
+      },
+      "reason_code": {
+        "not": {
+          "type": "null"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "lower": {
+          "type": "null"
+        },
+        "upper": {
+          "type": "null"
+        },
+        "method": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "lower": {
+          "not": {
+            "type": "null"
+          }
+        },
+        "upper": {
+          "not": {
+            "type": "null"
+          }
+        },
+        "method": {
+          "not": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(?=[^@]{1,128}@)[a-z0-9]+(?:[._-][a-z0-9]+)*@[1-9][0-9]*$"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Versioned data contracts for reproducible AI experiments.
 
-The package contains typed identifiers, versioned references, canonical JSON with SHA-256 digests, UTC timestamps, calendar days with a jurisdiction, quantities with a unit, amounts of money, the manifests of datasets and splits, and the specifications of components, protocols, metrics and runs. Result records will follow. It depends on the standard library only and imports no other package of ResearchKit.
+The package contains typed identifiers, versioned references, canonical JSON with SHA-256 digests, UTC timestamps, calendar days with a jurisdiction, quantities with a unit, amounts of money, the manifests of datasets and splits, the specifications of components, protocols, metrics and runs, and the records of predictions, evidence, scores, artifacts and reviews. It depends on the standard library only and imports no other package of ResearchKit.
 
 ```python
 from bb_contracts import Quantity, Timestamp, digest_of
@@ -19,5 +19,7 @@ Equal content yields the same digest on Windows and Linux.
 `DatasetManifest.from_json` and `SplitManifest.from_json` raise a `ValueError` when the origin, the permitted use or the data class is unclear, or when a group is assigned to two partitions.
 
 `resolve` turns a `StudyPlan` into one `RunSpec` per variant and seed. It raises a `ValueError` before the first run when a reference is unresolved, when the data may not be used in the intended way or when the plan contradicts its protocol. The ID of a run names the execution, and its `fingerprint` names the content.
+
+`Prediction` and `Score` keep an abstention, an undefined value and a technical failure apart, and each of them needs a reason. A `Review` approves an artifact only while its digest is unchanged.
 
 Versions below 1.0 may change an interface with each minor version.

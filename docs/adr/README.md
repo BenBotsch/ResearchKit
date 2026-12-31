@@ -15,3 +15,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-009](ADR-009-reuse-across-the-portfolio.md) | Reuse across the portfolio | accepted |
 | [ADR-010](ADR-010-shared-intervals.md) | Shared intervals and paired comparison | accepted |
 | [ADR-011](ADR-011-protocols-components-and-runs.md) | Protocols, components and runs | accepted |
+| [ADR-012](ADR-012-results-and-reviews.md) | Results and reviews | proposed |

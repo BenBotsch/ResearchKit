@@ -1,0 +1,15 @@
+{
+  "id": "evidence-1",
+  "source_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "locator": "section 2, sentence 1",
+  "extracted_at": "2024-01-01T00:00:00Z",
+  "valid_from": {
+    "day": "2022-01-01",
+    "jurisdiction": "DE"
+  },
+  "valid_to": {
+    "day": "2021-01-01",
+    "jurisdiction": "DE"
+  },
+  "relation": "supports"
+}

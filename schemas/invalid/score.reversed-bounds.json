@@ -1,0 +1,12 @@
+{
+  "run_id": "lex-time-001.hybrid.s17.a1",
+  "metric_ref": "applicable_version_accuracy@1",
+  "stratum": "boundary-date",
+  "status": "ok",
+  "n": 4,
+  "estimate": 0.5,
+  "lower": 0.9,
+  "upper": 0.1,
+  "method": "wilson@1",
+  "reason_code": null
+}

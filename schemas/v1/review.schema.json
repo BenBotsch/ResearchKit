@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Decision about exactly one content. A changed artifact has another digest and needs a new review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_digest",
+    "reviewer_role",
+    "decision",
+    "rationale",
+    "reviewed_at"
+  ],
+  "properties": {
+    "artifact_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "reviewer_role": {
+      "$ref": "#/$defs/name",
+      "description": "Role, never the name of a person."
+    },
+    "decision": {
+      "enum": [
+        "approved",
+        "rejected"
+      ]
+    },
+    "rationale": {
+      "$ref": "#/$defs/line"
+    },
+    "reviewed_at": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "line": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    }
+  }
+}

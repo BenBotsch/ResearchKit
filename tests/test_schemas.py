@@ -2,16 +2,21 @@
 
 import copy
 import json
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Set
 from pathlib import Path
 from typing import Any
 
 import pytest
 from bb_contracts import (
+    Artifact,
     ComponentSpec,
     DatasetManifest,
+    Evidence,
+    Prediction,
     Protocol,
+    Review,
     RunSpec,
+    Score,
     SplitManifest,
     StudyPlan,
 )
@@ -19,33 +24,47 @@ from jsonschema import Draft202012Validator
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "schemas"
 READERS: dict[str, Callable[[object], object]] = {
+    "artifact": Artifact.from_json,
     "component_spec": ComponentSpec.from_json,
     "dataset_manifest": DatasetManifest.from_json,
+    "evidence": Evidence.from_json,
+    "prediction": Prediction.from_json,
     "protocol": Protocol.from_json,
+    "review": Review.from_json,
     "run_spec": RunSpec.from_json,
+    "score": Score.from_json,
     "split_manifest": SplitManifest.from_json,
     "study_plan": StudyPlan.from_json,
 }
 FILES = {"study_plan": "study-plan"}  # The guide uses a hyphen in this name.
 # JSON Schema cannot compare two parts of a document or compute a digest.
 ONLY_IN_PYTHON = {
+    "evidence.reversed-validity.json",
     "protocol.repeated-metric.json",
     "run_spec.repeated-role.json",
+    "score.reversed-bounds.json",
     "split_manifest.changed-content.json",
     "split_manifest.group-overlap.json",
     "study_plan.overridden-setting.json",
 }
 ERRORS = {
+    "artifact.path-outside.json": "invalid uri",
     "component_spec.missing-digest.json": "not a text",
     "component_spec.unknown-licence.json": "license_ref",
     "dataset_manifest.missing-use.json": "names no permitted use",
     "dataset_manifest.unknown-origin.json": "source_uri",
     "dataset_manifest.unknown-sensitivity.json": "not a valid Sensitivity",
+    "evidence.reversed-validity.json": "not after valid_from",
+    "prediction.abstention-without-reason.json": "reason_code",
+    "prediction.failure-with-value.json": "neither a value",
     "protocol.dropped-cases.json": "not a valid MissingPolicy",
     "protocol.missing-budget.json": "names no limit",
     "protocol.repeated-metric.json": "names a metric twice",
+    "review.without-digest.json": "invalid Digest",
     "run_spec.repeated-role.json": "role appears twice",
     "run_spec.unpinned-split.json": "ref, digest",
+    "score.missing-as-zero.json": "neither an estimate",
+    "score.reversed-bounds.json": "lower bound is above",
     "split_manifest.changed-content.json": "digest does not match",
     "split_manifest.group-overlap.json": "more than once",
     "study_plan.overridden-setting.json": "overrides fixed",
@@ -117,6 +136,9 @@ VALUES: tuple[object, ...] = (
     {"id": "a", "b": "c@1"}, {"id": "a.b", "b": "c@1"}, {"id": "a", "B": "c@1"}, [1, 1], [1, 2],
     {"a": {"value": 1, "unit": "s"}}, {"a": {"value": -1, "unit": "s"}},
     {"ref": "a@1", "digest": "0" * 64}, {"ref": "a", "digest": "0" * 64}, {"ref": "a@1"},
+    0.5, "ok", "abstain", "failed", "approved", "supports", "../a", "a/../b", "/a", "C:/a", "a/b.c",
+    "2024-01-01T00:00:00Z", "2024-01-01T00:00:00", "2024-01-01", "DE", {"day": "2023-01-01"},
+    {"day": "2023-01-01", "jurisdiction": "DE"}, {"day": "2023-01-01", "jurisdiction": "de"},
 )  # fmt: skip
 
 
@@ -130,15 +152,47 @@ def test_schema_and_python_accept_the_same_values(
         "bb_contracts.manifests.SplitManifest.digest",
         property(lambda self: AnyDigest()),
     )
-    data = example(kind)
+    check_all_fields(kind, example(kind))
+
+
+ANSWER = {"status": "ok", "value": "x", "confidence": 0.5, "reason_code": None}
+VALUE = {"status": "ok", "n": 4, "estimate": 0.5, "reason_code": None}
+BOUNDS = {"lower": 0.25, "upper": 0.75, "method": "wilson@1"}
+
+
+@pytest.mark.parametrize(
+    ("kind", "changes"),
+    [("prediction", ANSWER), ("score", VALUE), ("score", {**VALUE, **BOUNDS})],
+)
+def test_successful_results_agree_as_well(kind: str, changes: dict[str, object]) -> None:
+    """The example files show missing values, so the other branch is checked here."""
+    data = {**example(kind), **changes}
+    validator(kind).validate(data)
+    assert accepted_by_python(kind, data)
+    # Python alone compares the bounds, so values for one bound stay on its valid side.
+    check_all_fields(kind, data, skip={"lower", "upper"} & changes.keys())
+
+
+@pytest.mark.parametrize("status", ["undefined", "failed"])
+def test_minimal_metric_result_keeps_the_two_states(status: str) -> None:
+    data = {"run_id": "a", "metric": "recall@1", "n": 0, "estimate": None, "status": status}
+    schema = validator("metric_result")
+    schema.validate(data)
+    assert not schema.is_valid({**data, "estimate": 0})
+    assert not schema.is_valid({**data, "status": "ok"})
+
+
+def check_all_fields(kind: str, data: Any, skip: Set[str] = frozenset()) -> None:
     schema = validator(kind)
     checked = 0
     for path in paths(data):
+        if path[0] in skip:
+            continue
         for value in VALUES:
             changed = replaced(data, path, value)
             assert schema.is_valid(changed) == accepted_by_python(kind, changed), (path, value)
             checked += 1
-    assert checked >= len(data) * len(VALUES)
+    assert checked >= (len(data) - len(skip)) * len(VALUES)
 
 
 def paths(data: object, prefix: tuple[Any, ...] = ()) -> Iterator[tuple[Any, ...]]:

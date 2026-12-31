@@ -5,6 +5,7 @@
 ## Unreleased
 
 - `bb-research-contracts` adds `ComponentSpec`, `MetricSpec`, `Protocol`, `RunSpec` and `StudyPlan`. `resolve` pins every input of a study before the first run.
+- `bb-research-contracts` adds `Prediction`, `Evidence`, `Score`, `Artifact` and `Review`.
 
 ## 0.1.0 (2026-12-31)
 

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Outcome of one run for one case. An abstention and a failure have no value and always a reason.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "case_id",
+    "status",
+    "value",
+    "confidence",
+    "evidence_ids",
+    "reason_code"
+  ],
+  "properties": {
+    "run_id": {
+      "$ref": "#/$defs/name"
+    },
+    "case_id": {
+      "$ref": "#/$defs/name"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "abstain",
+        "failed"
+      ]
+    },
+    "value": true,
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/name"
+      }
+    },
+    "reason_code": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/name"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ok"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "value": {
+        "not": {
+          "type": "null"
+        }
+      },
+      "reason_code": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "value": {
+        "type": "null"
+      },
+      "confidence": {
+        "type": "null"
+      },
+      "reason_code": {
+        "not": {
+          "type": "null"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    }
+  }
+}

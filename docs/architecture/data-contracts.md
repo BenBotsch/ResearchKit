@@ -26,7 +26,7 @@ The diagram shows the primary component of a run. Further models, prompt version
 | Prediction | run_id, case_id, status, value, confidence, evidence_ids[], reason_code | Abstention has an empty value and a reason, success has a well-defined value |
 | Evidence | id, source_snapshot, locator, extracted_at, valid_from, valid_to, relation | The locator points to a concrete passage, region or time span |
 | MetricSpec | name, version, unit, direction, population, aggregation, missing_policy | Edge cases and denominator are documented |
-| Score | run_id, metric_ref, stratum, estimate, n, lower, upper, method | A missing value has a reason and is never a silent zero |
+| Score | run_id, metric_ref, stratum, status, estimate, n, lower, upper, method, reason_code | A missing value has a reason and is never a silent zero |
 | Artifact | id, uri, media_type, size_bytes, digest, access_class, retention | The confidentiality of the source material is inherited |
 | Review | artifact_digest, reviewer_role, decision, rationale, reviewed_at | A change to the document cancels the approval |
 
@@ -72,10 +72,24 @@ A study plan is resolved before the first run. `resolve` pins the protocol, the 
 
 The component and the environment in the examples are fictional, and no run was executed with them.
 
+## Implemented results
+
+An abstention, a technical failure and a wrong answer remain distinct. The details are described in [ADR-012](../adr/ADR-012-results-and-reviews.md). This is the first version of these formats, so there is nothing to migrate.
+
+| Contract | Schema | Valid example | Rejected examples |
+|---|---|---|---|
+| `Prediction` | [prediction.schema.json](../../schemas/v1/prediction.schema.json) | [prediction.json](../../schemas/examples/prediction.json) | Abstention without a reason, failure with a value |
+| `Evidence` | [evidence.schema.json](../../schemas/v1/evidence.schema.json) | [evidence.json](../../schemas/examples/evidence.json) | End of the validity before its start |
+| `Score` | [score.schema.json](../../schemas/v1/score.schema.json) | [score.json](../../schemas/examples/score.json) | Missing value stored as zero, reversed bounds |
+| `Artifact` | [artifact.schema.json](../../schemas/v1/artifact.schema.json) | [artifact.json](../../schemas/examples/artifact.json) | Path outside the artifact folder |
+| `Review` | [review.schema.json](../../schemas/v1/review.schema.json) | [review.json](../../schemas/examples/review.json) | Missing digest |
+
+The examples are constructed and contain no measured result.
+
 ## Files
 
 - [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.
-- [metric_result.schema.json](../../schemas/v1/metric_result.schema.json) is the minimal format for metrics. The full family also needs value ranges per metric, strata, interval method and error reasons. `undefined` means that a value has no definition, for example without positive cases, and `failed` means a technical error.
+- [metric_result.schema.json](../../schemas/v1/metric_result.schema.json) is the minimal format for metrics. The full format is [score.schema.json](../../schemas/v1/score.schema.json) with strata, interval method and reasons. Value ranges per metric are still missing. `undefined` means that a value has no definition, for example without positive cases, and `failed` means a technical error.
 - [local-store.sql](local-store.sql) is the database core for a local experiment. `component_digest` covers the resolved strategy with configuration and environment. SQLite needs foreign keys enabled per connection. The SQL does not enforce valid JSON, which is the task of the contract layer.
 
 An importer validates the schema first, then foreign keys and invariants across domains.
