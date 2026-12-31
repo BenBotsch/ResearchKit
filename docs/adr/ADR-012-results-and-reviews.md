@@ -1,6 +1,6 @@
 # ADR-012 Results and reviews
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ The locator is a line of text, so the contract cannot check whether the place ex
 
 ## Origin
 
-The choices were made during RK-01-05 and need the confirmation of the maintainer.
+The choices were made during RK-01-05. The maintainer accepted them on 2026-12-31.

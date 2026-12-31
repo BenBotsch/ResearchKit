@@ -2,7 +2,7 @@
 id: RK-01-05
 title: "Prediction, Evidence, Score, Artifact and Review"
 epic: RK-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-04]
@@ -60,5 +60,6 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
-- 2026-12-31: The five result records and their schemas were added. The open choices are recorded in [ADR-012](../../adr/ADR-012-results-and-reviews.md), which still needs the confirmation of the maintainer.
+- 2026-12-31: The five result records and their schemas were added. The open choices are recorded in [ADR-012](../../adr/ADR-012-results-and-reviews.md).
 - 2026-12-31: Fresh exports of the change were checked on Windows with Python 3.12.7 and 3.13.14 and in the container `python:3.12-slim` on Linux with Python 3.12.16. The locked installation, ruff, mypy, the planning check and pytest with 395 passed tests succeeded in all three. Seven deliberate faults in the result records were each detected. The dependencies are unchanged since the last audit. CI on GitHub has not run for this state.
+- 2026-12-31: The maintainer accepted ADR-012 and the feature was closed.
