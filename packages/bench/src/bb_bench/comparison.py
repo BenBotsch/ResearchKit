@@ -27,10 +27,10 @@ from bb_bench.runs import ComparisonBlockedError, RunRecord, replace_file
 from bb_bench.scorer import (
     COVERAGE,
     GRADES_FILE,
-    SCORES_FILE,
     CaseGrades,
     aggregate,
     known_aggregations,
+    read_scores,
 )
 from bb_bench.statistics import (
     Aggregation,
@@ -354,13 +354,11 @@ def _read(folder: Path) -> _Scored:
     if Digest(sha256(content).hexdigest()) != record.grades_digest:
         raise ValueError(f"the grades of {run_id} were changed")
     cases = [CaseGrades.from_json(json.loads(line)) for line in content.splitlines()]
-    lines = (folder / SCORES_FILE).read_bytes().splitlines()
-    scores = [Score.from_json(json.loads(line)) for line in lines]
     return _Scored(
         record,
         record.grades_digest,
         {case.case: case for case in cases},
-        {score.metric_ref: score for score in scores if score.stratum is None},
+        {score.metric_ref: score for score in read_scores(folder) if score.stratum is None},
     )
 
 

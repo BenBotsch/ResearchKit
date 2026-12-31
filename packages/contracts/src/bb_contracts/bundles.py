@@ -6,12 +6,12 @@ has rejected.
 """
 
 import copy
-import json
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import Self
 
+from bb_contracts.canonical import parse_json
 from bb_contracts.identity import Digest, Reference
 from bb_contracts.manifests import DatasetManifest, SplitManifest
 from bb_contracts.results import Artifact, Evidence, Prediction, Review, Score
@@ -235,10 +235,7 @@ def import_bundle(text: str | bytes, *, adapters: Mapping[str, Adapter] | None =
         ValueError: If the text is no strict JSON, if the version is unknown, if a record
             is malformed or if a link is open.
     """
-    try:
-        data = json.loads(text, object_pairs_hook=_distinct, parse_constant=_no_constant)
-    except RecursionError as error:
-        raise ValueError("the bundle is nested too deeply") from error
+    data = parse_json(text)
     remaining = dict(adapters or {})
     while (version := _version_of(data)) != BUNDLE_VERSION and version in remaining:
         data = remaining.pop(version)(copy.deepcopy(data))
@@ -255,17 +252,6 @@ def _version_of(data: object) -> str:
     if not isinstance(version, str):
         raise ValueError("a bundle needs a schema_version")
     return version
-
-
-def _distinct(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    data = dict(pairs)
-    if len(data) != len(pairs):
-        raise ValueError("an object contains a name twice")
-    return data
-
-
-def _no_constant(name: str) -> object:
-    raise ValueError(f"{name} is not a JSON number")
 
 
 def _records[T](data: object, read: Callable[[object], T], name: str) -> tuple[T, ...]:

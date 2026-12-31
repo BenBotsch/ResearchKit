@@ -48,10 +48,12 @@ def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -
     run(uv, "venv", "--no-project", "--python", "3.12", venv, cwd=tmp_path)
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     # Without an index, a dependency that is missing among the wheels fails the installation.
+    # The cache of uv may still hold an older wheel with the same version and path.
     run(
         uv,
         "pip",
         "install",
+        "--no-cache",
         "--no-index",
         "--find-links",
         wheels,
@@ -65,3 +67,10 @@ def test_wheel_install_smoke(name: str, uv: str, wheels: Path, tmp_path: Path) -
     location = run(python, "-c", f"import bb_{name}; print(bb_{name}.__file__)", cwd=tmp_path)
     assert Path(location).resolve().is_relative_to(venv.resolve())
     assert (Path(location).parent / "py.typed").is_file()
+    if name == "bench":
+        # The command and its database schema belong to the wheel.
+        command = python.with_name("research.exe" if os.name == "nt" else "research")
+        study = ROOT / "examples/reference_experiment/study.json"
+        lab = "examples.reference_experiment.lab:LAB"
+        run(command, "run", study, "--lab", lab, "--offline", "--runs", tmp_path / "runs", cwd=ROOT)
+        assert (tmp_path / "runs/research.sqlite3").is_file()

@@ -4,7 +4,7 @@
 
 ResearchKit is the common foundation of five separate labs. It provides versioned data contracts, a deterministic benchmark runner, paired statistics and consumer tests. The labs install it as published packages. No central service runs, and no lab needs a checkout of another repository.
 
-> **Status.** This repository contains the plan, the first schemas and the reference experiment. The package `bb-research-contracts` contains identifiers, digests, basic values and the manifests of datasets and splits. The package `bb-research-bench` contains the runner with time limits and resource measurement, the scorer, the Wilson interval and the paired comparison of groups and stored runs. The package `bb-research-testkit` is still an empty scaffold. None of them has been published. Names, versions, commands and thresholds are proposals until a release confirms them.
+> **Status.** This repository contains the plan, the first schemas and the reference experiment. The package `bb-research-contracts` contains identifiers, digests, basic values and the manifests of datasets and splits. The package `bb-research-bench` contains the runner with time limits and resource measurement, the scorer, the Wilson interval, the paired comparison of groups and stored runs and the command `research`. The package `bb-research-testkit` is still an empty scaffold. None of them has been published. Names, versions, commands and thresholds are proposals until a release confirms them.
 
 ## Try the reference experiment
 
@@ -15,6 +15,15 @@ python examples/reference_experiment/demo.py
 ```
 
 It compares two retrievers on four constructed questions about the version of a rule that applies on a given date. The retriever that always takes the latest version solves two of four cases, the temporal one solves all four. The mean difference over the three case families is 0.5. Three groups are far too few for a claim about effectiveness, so the example demonstrates the mechanics only.
+
+The same experiment also runs through the whole workflow with stored runs. This needs [uv](https://docs.astral.sh/uv/) and still no model, GPU, Docker or API key. Only the installation uses the network.
+
+```sh
+uv run research run examples/reference_experiment/study.json --lab examples.reference_experiment.lab:LAB --offline
+uv run research compare reference-experiment.latest.s17.a1 reference-experiment.temporal.s17.a1 --seed 17
+```
+
+The first command stores predictions, scores and a SQLite index in `runs/`. The second one writes `comparison.json` and `report.md` to `comparisons/`. The bootstrap interval of the difference reaches from 0 to 1, so the report favours neither method.
 
 ## Labs
 

@@ -158,7 +158,7 @@ def score(  # noqa: PLR0913
     _check_graders(protocol, graders, rules)
     record = RunRecord.read(folder)
     groups = _check_record(record, folder, protocol, split)
-    predictions = _read_predictions(folder, record, predictions_digest)
+    predictions = read_predictions(folder, record, predictions_digest)
     pairs = _pair(predictions, labels(), groups)
 
     cases = _grade_cases(protocol, graders, pairs)
@@ -233,9 +233,15 @@ def _check_record(
     raise ValueError(f"the split has no partition {record.partition!r}")
 
 
-def _read_predictions(
-    folder: Path, record: RunRecord, expected: Digest | None
+def read_predictions(
+    folder: Path, record: RunRecord, expected: Digest | None = None
 ) -> dict[CaseId, Prediction]:
+    """Return the final predictions of a run by case.
+
+    Raises:
+        ValueError: If the predictions are missing, changed or belong to another run.
+        OSError: If the file cannot be read.
+    """
     if record.predictions_digest is None:
         raise ValueError(f"the predictions of {record.run.id} are not final")
     content = (folder / PREDICTIONS_FILE).read_bytes()
@@ -249,6 +255,17 @@ def _read_predictions(
     if len(by_case) != len(predictions):
         raise ValueError("a case has two predictions")
     return by_case
+
+
+def read_scores(folder: Path) -> list[Score]:
+    """Return the stored scores of a run.
+
+    Raises:
+        ValueError: If a line is malformed.
+        OSError: If the file cannot be read.
+    """
+    lines = (folder / SCORES_FILE).read_bytes().splitlines()
+    return [Score.from_json(json.loads(line)) for line in lines]
 
 
 def _pair(

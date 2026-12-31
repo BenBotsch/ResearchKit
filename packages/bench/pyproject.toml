@@ -8,6 +8,9 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
 dependencies = ["bb-research-contracts>=0.2.0.dev0,<0.3"]
 
+[project.scripts]
+research = "bb_bench.cli:main"
+
 [project.urls]
 Repository = "https://github.com/BenBotsch/ResearchKit"
 

@@ -34,5 +34,6 @@ jobs:
       - run: uv run --frozen pytest
       - run: uv run --frozen python scripts/validate_planning.py
       - run: uv run --frozen python examples/reference_experiment/demo.py
+      - run: uv run --frozen research run examples/reference_experiment/study.json --lab examples.reference_experiment.lab:LAB --offline
       - run: uv export --frozen --no-emit-workspace -o requirements.txt
       - run: uvx pip-audit -r requirements.txt --disable-pip

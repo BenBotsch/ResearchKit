@@ -28,7 +28,7 @@ Run a baseline and a candidate on identical cases without network access and com
 | [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | done | p0 | RK-02-02 |
 | [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | done | p0 | RK-02-03, RK-02-07 |
 | [RK-02-05](features/RK-02-05-resource-protocol.md) | Resource and latency protocol | done | p0 | RK-02-02 |
-| [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | in_progress | p0 | RK-02-04, RK-02-05 |
+| [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | review | p0 | RK-02-04, RK-02-05 |
 | [RK-02-07](features/RK-02-07-shared-intervals.md) | Wilson interval and paired comparison of groups | done | p0 | RK-01-01 |
 
 ## [RK-03](epics/RK-03-consumer-matrix.md) Wheels and consumer matrix

@@ -4,6 +4,7 @@ from bb_bench.catalogue import STRATEGY_GROUP, ApprovedStrategy, load_strategies
 from bb_bench.comparison import Blocks, Comparison, Side, compare
 from bb_bench.environment import current_environment, digest_files
 from bb_bench.isolation import NetworkBlockedError
+from bb_bench.lab import Lab
 from bb_bench.resources import (
     Change,
     Device,
@@ -31,6 +32,7 @@ from bb_bench.statistics import (
     paired_difference,
     wilson_interval,
 )
+from bb_bench.store import add_run, open_store
 from bb_bench.strategy import (
     Abstention,
     Answer,
@@ -58,6 +60,7 @@ __all__ = [
     "Example",
     "FailureReason",
     "Grader",
+    "Lab",
     "Label",
     "Machine",
     "McNemar",
@@ -77,6 +80,7 @@ __all__ = [
     "Trainable",
     "Usage",
     "Weighting",
+    "add_run",
     "average_precision",
     "compare",
     "compare_resources",
@@ -87,6 +91,7 @@ __all__ = [
     "holm",
     "load_strategies",
     "mcnemar",
+    "open_store",
     "paired_difference",
     "score",
     "wilson_interval",

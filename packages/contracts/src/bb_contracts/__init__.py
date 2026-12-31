@@ -1,7 +1,7 @@
 """Versioned data contracts for reproducible AI experiments."""
 
 from bb_contracts.bundles import Bundle, import_bundle
-from bb_contracts.canonical import canonical_json, digest_of
+from bb_contracts.canonical import canonical_json, digest_of, parse_json
 from bb_contracts.identity import (
     ArtifactId,
     CaseId,
@@ -110,5 +110,6 @@ __all__ = [
     "import_bundle",
     "inherited_class",
     "json_schemas",
+    "parse_json",
     "resolve",
 ]

@@ -126,6 +126,21 @@ class RunRecord:
         """Current state."""
         return self.history[-1][0]
 
+    @property
+    def attempt(self) -> int:
+        """Number of the attempt at the end of the run ID.
+
+        Raises:
+            ValueError: If the ID does not end with an attempt.
+        """
+        return self._attempt()[1]
+
+    def _attempt(self) -> tuple[str, int]:
+        match = _ATTEMPT.fullmatch(self.run.id.value)
+        if match is None:
+            raise ValueError(f"{self.run.id} does not end with an attempt such as .a1")
+        return match[1], int(match[2])
+
     def advance(
         self,
         state: RunState,
@@ -156,10 +171,8 @@ class RunRecord:
         """
         if self.state not in {RunState.FAILED, RunState.CANCELLED}:
             raise ValueError(f"a run in the state {self.state} is not repeated")
-        match = _ATTEMPT.fullmatch(self.run.id.value)
-        if match is None:
-            raise ValueError(f"{self.run.id} does not end with an attempt such as .a1")
-        run = replace(self.run, id=RunId(f"{match[1]}.a{int(match[2]) + 1}"))
+        name, attempt = self._attempt()
+        run = replace(self.run, id=RunId(f"{name}.a{attempt + 1}"))
         return replace(type(self).draft(run, self.partition, at), parent_run_id=self.run.id)
 
     @classmethod

@@ -90,7 +90,7 @@ The examples are constructed and contain no measured result.
 
 - [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.
 - [metric_result.schema.json](../../schemas/v1/metric_result.schema.json) is the minimal format for metrics. The full format is [score.schema.json](../../schemas/v1/score.schema.json) with strata, interval method and reasons. Value ranges per metric are still missing. `undefined` means that a value has no definition, for example without positive cases, and `failed` means a technical error.
-- [local-store.sql](local-store.sql) is the database core for a local experiment. `component_digest` covers the resolved strategy with configuration and environment. SQLite needs foreign keys enabled per connection. The SQL does not enforce valid JSON, which is the task of the contract layer.
+- [local-store.sql](local-store.sql) is the database core for a local experiment. `component_digest` covers the resolved strategy with configuration and environment. SQLite needs foreign keys enabled per connection, which `open_store` in `bb_bench` does. The package ships an identical copy of the file. The SQL does not enforce valid JSON, which is the task of the contract layer.
 
 ## Export and import
 
@@ -106,9 +106,9 @@ A change within version 1.0 must keep every valid example valid. An incompatible
 
 ## Findings from the extraction
 
-One detail in the source material does not fit together yet. The reference experiment writes rows without a reason code, while the SQL requires `reason_code` for each abstention and failure. RK-02-06 adds the codes before it stores any rows.
+Two details in the source material did not fit together. The reference experiment writes rows without a reason code, while the SQL requires `reason_code` for each abstention and failure. The adapter in `examples/reference_experiment/lab.py` adds the code `no_single_version` for an abstention, and the runner adds one for each failure. `demo.py` is unchanged.
 
-A second detail has been decided. The metric pattern `^[a-z_]+@[1-9][0-9]*$` of the guide rejected digits, so a metric such as `ndcg10@1` was invalid. Metric names now follow the general pattern for references, as described in [ADR-013](../adr/ADR-013-schema-export-and-import.md).
+The metric pattern `^[a-z_]+@[1-9][0-9]*$` of the guide rejected digits, so a metric such as `ndcg10@1` was invalid. Metric names now follow the general pattern for references, as described in [ADR-013](../adr/ADR-013-schema-export-and-import.md).
 
 ## Operations
 
@@ -122,7 +122,7 @@ A second detail has been decided. The metric pattern `^[a-z_]+@[1-9][0-9]*$` of 
 | Approve | `POST /v1/reviews` | Digest, role check, rationale and expected revision |
 | Report | `GET /v1/reports/{id}` | Authorised and redacted view only, no free file paths |
 
-The command line calls the same use cases locally. The proposed commands are `research validate study.json`, `research run study.json --offline` and `research compare A B`. MCP starts with `list_protocols`, `get_run_summary` and `compare_runs`. It offers no shell commands, no database queries and no free server URLs.
+The command line covers the check, the start and the comparison locally with `research validate study.json`, `research run study.json --lab module:NAME --offline` and `research compare A B`. It is described in [ADR-019](../adr/ADR-019-local-command-line.md). MCP starts with `list_protocols`, `get_run_summary` and `compare_runs`. It offers no shell commands, no database queries and no free server URLs.
 
 ## States of a run
 

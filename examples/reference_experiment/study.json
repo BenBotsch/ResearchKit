@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "study_id": "reference-experiment",
+  "protocol": "reference.temporal@1",
+  "dataset": "constructed-versions@1",
+  "split": "all-families@1",
+  "variants": [
+    {"id": "latest", "retriever": "latest@1"},
+    {"id": "temporal", "retriever": "temporal@1"}
+  ],
+  "fixed": {},
+  "seeds": [17],
+  "primary": "hit_rate@1",
+  "resampling_unit": "family",
+  "failure_policy": "keep_in_denominator",
+  "network": "disabled"
+}

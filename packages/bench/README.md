@@ -115,4 +115,18 @@ result.write(Path("reports/lex-time-001"))
 
 Runs with a different protocol, split, partition, case or group raise a `ComparisonBlockedError` that lists every difference. With fewer than two groups, the result has no interval and names the reason. A metric with the aggregation `pr-auc` is computed again on each draw from pairs of confidence and truth. `Blocks` keeps neighbouring groups together if they depend on each other in time. `mcnemar` and `holm` cover independent binary results and several planned comparisons.
 
+## Command line
+
+`research` connects these steps for a local study.
+
+```sh
+research validate study.json --lab my_lab.bootstrap:LAB
+research run study.json --lab my_lab.bootstrap:LAB --offline
+research compare lex-time-001.latest.s17.a1 lex-time-001.temporal.s17.a1
+```
+
+A `Lab` names everything that a study only refers to, such as the catalogue, the functions for cases and labels and the graders. It is code, so the operator names it and a study cannot choose it. The [reference experiment](https://github.com/BenBotsch/ResearchKit/tree/develop/examples/reference_experiment) contains a complete example.
+
+`run` can be repeated. It keeps scored runs, and `--retry` starts a new attempt for failed ones. All finished runs are also listed in `runs/research.sqlite3`. Strategies and scorer use two processes of the same user, so the command does not protect a real holdout. `compare` ends with the exit code 3 and a list of differences if the runs do not fit together.
+
 Versions below 1.0 may change an interface with each minor version.

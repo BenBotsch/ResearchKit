@@ -3,6 +3,7 @@
 import json
 import math
 from hashlib import sha256
+from typing import Any
 
 from bb_contracts.identity import Digest
 
@@ -51,3 +52,27 @@ def _checked(value: object) -> object:
                 raise ValueError(f"object key {key!r} is not a string")
         return {key: _checked(item) for key, item in value.items()}
     raise ValueError(f"{type(value).__name__} is not a JSON type")
+
+
+def parse_json(text: str | bytes) -> Any:
+    """Read strict JSON.
+
+    Raises:
+        ValueError: If the text is no JSON, contains a name twice in one object or a constant
+            such as NaN, or is nested too deeply.
+    """
+    try:
+        return json.loads(text, object_pairs_hook=_distinct, parse_constant=_no_constant)
+    except RecursionError as error:
+        raise ValueError("the JSON is nested too deeply") from error
+
+
+def _distinct(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("an object contains a name twice")
+    return data
+
+
+def _no_constant(name: str) -> object:
+    raise ValueError(f"{name} is not a JSON number")

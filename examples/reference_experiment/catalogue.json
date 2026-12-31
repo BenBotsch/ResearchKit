@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "protocols": [
+    {
+      "id": "reference.temporal",
+      "version": 1,
+      "task": "Find the version of a rule that applies on a given day.",
+      "input_schema": "version-question@1",
+      "label_schema": "version-key@1",
+      "metric_specs": [
+        {
+          "name": "hit_rate",
+          "version": 1,
+          "unit": "1",
+          "direction": "higher",
+          "population": "All planned questions, including failed and abstained ones.",
+          "aggregation": "mean",
+          "missing_policy": "keep_in_denominator"
+        }
+      ],
+      "budget": {
+        "wall_time": {
+          "value": 120.0,
+          "unit": "s"
+        }
+      },
+      "stop_rules": [
+        "Stop when a question reads its label."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "latest",
+      "version": 1,
+      "kind": "retriever",
+      "entrypoint": "examples.reference_experiment.demo:Latest",
+      "digest": "dcb8b4b842911b8b34d4b5797051344845882f4abe6646935377cd22273d0783",
+      "params": {},
+      "capabilities": [
+        "offline"
+      ],
+      "license_ref": "MIT"
+    },
+    {
+      "id": "temporal",
+      "version": 1,
+      "kind": "retriever",
+      "entrypoint": "examples.reference_experiment.demo:Temporal",
+      "digest": "dcb8b4b842911b8b34d4b5797051344845882f4abe6646935377cd22273d0783",
+      "params": {},
+      "capabilities": [
+        "offline"
+      ],
+      "license_ref": "MIT"
+    }
+  ],
+  "datasets": {
+    "constructed-versions@1": {
+      "id": "constructed-versions",
+      "revision": "1",
+      "sha256": "edde05e0ce581e3a87e23eca993b046094e2d2396778946c69feabb1d22e2aa2",
+      "source_uri": "https://github.com/BenBotsch/ResearchKit",
+      "license_ref": "MIT",
+      "allowed_uses": [
+        "evaluation"
+      ],
+      "sensitivity": "synthetic-reviewed",
+      "group_key": "family",
+      "schema_rev": "version-question@1"
+    }
+  },
+  "splits": {
+    "all-families@1": {
+      "id": "all-families",
+      "dataset_digest": "edde05e0ce581e3a87e23eca993b046094e2d2396778946c69feabb1d22e2aa2",
+      "method": "all-groups@1",
+      "seed": 0,
+      "partitions": {
+        "test": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "exclusions": [],
+      "digest": "babc54fd764d72becdac1e2648d6d6f2878964452c20231b29072ded48db1ed5"
+    }
+  },
+  "studies": [],
+  "runs": [],
+  "predictions": [],
+  "evidence": [],
+  "scores": [],
+  "artifacts": [],
+  "reviews": []
+}

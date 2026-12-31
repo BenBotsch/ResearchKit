@@ -17,6 +17,8 @@
 - `execute` runs a strategy in its own process if it gets the protocol, and it enforces `wall_time` and `case_time` of the budget.
 - `bb-research-bench` adds `Measurement`, `Resources`, `Timed` and `compare_resources`. A measured run stores time, memory, tokens and cost in `resources.json`.
 - `bb-research-bench` adds `current_environment` and `digest_files`.
+- `bb-research-bench` adds the command `research` with `validate`, `run` and `compare`, the class `Lab` and the SQLite index `open_store` and `add_run`.
+- `bb-research-contracts` adds `parse_json`, which refuses duplicate names and numbers outside JSON.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
 ## 0.1.0 (2026-12-31)
