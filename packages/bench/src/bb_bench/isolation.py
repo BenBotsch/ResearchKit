@@ -1,10 +1,12 @@
-"""Block of network access and control of the random generator within the process."""
+"""Separation of strategies from labels, network access and the shared random generator."""
 
 import random
 import socket
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
+from enum import StrEnum
+from pathlib import Path
 from types import SimpleNamespace
 
 _EVENTS = {
@@ -18,7 +20,42 @@ _EVENTS = {
     "socket.sendto",
 }
 _LOCAL_FAMILY = getattr(socket, "AF_UNIX", None)
-_guard = SimpleNamespace(active=0, installed=False)
+_guard = SimpleNamespace(active=0, installed=False, role=None)
+
+
+class Role(StrEnum):
+    """Task of a process. One process never has both."""
+
+    STRATEGY = "strategy"
+    SCORER = "scorer"
+
+
+def claim_process(role: Role) -> None:
+    """Fix the role of this process until it ends.
+
+    Raises:
+        RuntimeError: If the process already has the other role.
+    """
+    if _guard.role not in {None, role}:
+        raise RuntimeError(f"this process is a {_guard.role}, so the {role} needs its own process")
+    _guard.role = role
+
+
+def check_unreadable(files: Iterable[Path]) -> None:
+    """Check that the permissions of the operating system keep this process from the files.
+
+    Raises:
+        ValueError: If a file can be read or is a folder.
+        FileNotFoundError: If a file does not exist, because its path may be wrong.
+    """
+    for path in files:
+        try:
+            # Windows reports a folder as a missing permission, which would look like a success.
+            if not path.is_dir():
+                path.open("rb").close()
+        except PermissionError:
+            continue
+        raise ValueError(f"the process of the strategy can read {path}, or it is a folder")
 
 
 class NetworkBlockedError(PermissionError):

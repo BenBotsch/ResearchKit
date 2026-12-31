@@ -32,7 +32,14 @@ from bb_contracts import (
     canonical_json,
 )
 
-from bb_bench.isolation import NetworkBlockedError, network_blocked, random_state_restored
+from bb_bench.isolation import (
+    NetworkBlockedError,
+    Role,
+    check_unreadable,
+    claim_process,
+    network_blocked,
+    random_state_restored,
+)
 from bb_bench.runs import RunRecord, RunState
 
 CONFIGURATION_FILE = "configuration.json"
@@ -158,6 +165,7 @@ def execute(  # noqa: PLR0913
     environment: Environment,
     root: Path,
     training: Iterable[Example] = (),
+    unreadable: Iterable[Path] = (),
     clock: Callable[[], Timestamp] = now,
 ) -> RunRecord:
     """Execute a run and store its configuration, its predictions and its record.
@@ -175,19 +183,25 @@ def execute(  # noqa: PLR0913
         environment: Software that is running now.
         root: Folder for all runs.
         training: Labelled cases of other partitions. If there are any, the strategy is trained.
+        unreadable: Files such as the reference labels. The run only starts if the operating
+            system denies this process the access to them.
         clock: Source of the times in the record.
 
     Returns:
         The record after the last prediction.
 
     Raises:
-        ValueError: If an input does not match the run. No file was written in this case.
+        RuntimeError: If this process has already scored a run.
+        ValueError: If an input does not match the run or a file of `unreadable` can be read.
+            No file was written in this case.
         FileExistsError: If this attempt already has a folder.
         KeyboardInterrupt: If the user stops the run. Its state is `cancelled` then.
     """
     planned = sorted(cases, key=lambda case: case.id.value)
     examples = sorted(training, key=lambda example: example.case.id.value)
     network = _validate(record, planned, examples, configuration, split, environment)
+    check_unreadable(unreadable)
+    claim_process(Role.STRATEGY)
 
     folder = root / record.run.id.value
     root.mkdir(parents=True, exist_ok=True)

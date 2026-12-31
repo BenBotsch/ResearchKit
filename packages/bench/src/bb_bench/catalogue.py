@@ -13,6 +13,7 @@ from importlib.metadata import EntryPoint
 from bb_contracts import ComponentSpec, Reference
 
 from bb_bench._packages import installed_packages, normalized
+from bb_bench.isolation import Role, claim_process
 
 STRATEGY_GROUP = "bb_research.strategies.v1"
 
@@ -78,6 +79,7 @@ def load_strategies(
         ValueError: If an installed entry is unknown or appears twice, or if a component is
             not approved in this form or not installed. Nothing was imported in this case.
         TypeError: If an imported target cannot be called.
+        RuntimeError: If this process has already scored a run.
     """
     permitted: dict[Reference, ApprovedStrategy] = {}
     for strategy in approved:
@@ -111,6 +113,7 @@ def load_strategies(
     if problems:
         raise ValueError(f"strategies were not loaded: {'; '.join(problems)}")
 
+    claim_process(Role.STRATEGY)
     loaded = {reference: entry_point.load() for reference, entry_point in selected.items()}
     for reference, target in loaded.items():
         if not callable(target):

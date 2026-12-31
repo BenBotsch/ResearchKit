@@ -9,6 +9,8 @@
 - `bb-research-contracts` adds `json_schemas`, `Bundle` and `import_bundle`. An import checks the version, the form of every record and the links between them.
 - `bb-research-bench` adds `ApprovedStrategy` and `load_strategies`. Installed strategies are checked against an approved catalogue before the import.
 - `bb-research-bench` adds `execute`, `RunRecord` and the ports `Strategy` and `Trainable`. A run keeps every planned case, blocks the network by default and stores its files per attempt.
+- `bb-research-bench` adds `score`, `Label` and `Grader`. The scorer needs its own process, refuses changed or incomplete predictions and reports every quality next to the coverage.
+- `execute` can check with `unreadable` that the process of a strategy cannot read the labels.
 - `bb-research-bench` adds `current_environment` and `digest_files`.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 

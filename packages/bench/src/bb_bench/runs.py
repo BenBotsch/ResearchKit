@@ -50,6 +50,16 @@ _BEFORE_PREDICTIONS = {RunState.DRAFT, RunState.VALIDATED, RunState.QUEUED, RunS
 _AFTER_PREDICTIONS = {RunState.SCORED, RunState.REVIEWED, RunState.PUBLISHED, RunState.REJECTED}
 
 
+def replace_file(path: Path, content: bytes) -> None:
+    """Write a file in one step, so that a reader never sees half of it."""
+    temporary = path.with_name(f"{path.name}.tmp")
+    with temporary.open("wb") as file:
+        file.write(content)
+        file.flush()
+        os.fsync(file.fileno())
+    temporary.replace(path)
+
+
 @dataclass(frozen=True, slots=True)
 class RunRecord:
     """Course of one run.
@@ -184,14 +194,8 @@ class RunRecord:
         }
 
     def write(self, folder: Path) -> None:
-        """Replace `run.json` in one step, so that a reader never sees half a file."""
-        temporary = folder / f"{RUN_FILE}.tmp"
-        with temporary.open("w", encoding="utf-8", newline="\n") as file:
-            json.dump(self.to_json(), file, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-        temporary.replace(folder / RUN_FILE)
+        """Replace `run.json` in one step."""
+        replace_file(folder / RUN_FILE, f"{json.dumps(self.to_json(), indent=2)}\n".encode())
 
     @classmethod
     def read(cls, folder: Path) -> Self:

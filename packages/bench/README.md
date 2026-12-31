@@ -2,7 +2,7 @@
 
 Intervals and paired comparisons for AI benchmarks.
 
-The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. The isolated scorer and the resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
+The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. A separate scorer compares the answers with the labels. The resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
 
 ```python
 from bb_bench import Score, paired_difference, wilson_interval
@@ -56,5 +56,26 @@ record = execute(
 ```
 
 A failed case stays in `predictions.jsonl` with a reason code. The network is blocked for Python sockets unless the study enables it. Native libraries and child processes are not covered, so untrusted methods need a container.
+
+`score` compares the stored predictions with the labels. It needs its own process and reads the labels only after the predictions turned out to be final and unchanged.
+
+```python
+from bb_bench import Grader, Label, score
+
+
+def labels():
+    return [Label(CaseId(r["key"]), GroupId(r["family"]), r["label"]) for r in read_labels()]
+
+
+scores = score(
+    Path("runs/lex-time-001.hybrid.s17.a1"),
+    labels,
+    protocol=protocol,
+    split=split,
+    graders={accuracy.ref: Grader(lambda answer, label: answer == label, missing=0)},
+)
+```
+
+`scores.jsonl` contains the coverage and two values for each metric, one for all planned cases and one for the answered cases. For a real holdout, the strategy runs as a user who cannot read the labels. `execute(..., unreadable=[path])` refuses to start if it can.
 
 Versions below 1.0 may change an interface with each minor version.

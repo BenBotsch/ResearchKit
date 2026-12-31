@@ -14,6 +14,7 @@ from bb_bench.runner import (
     execute,
 )
 from bb_bench.runs import RunRecord, RunState
+from bb_bench.scorer import ANSWERED, COVERAGE, Grader, Label, score
 from bb_bench.statistics import (
     PairedDifference,
     Score,
@@ -23,6 +24,8 @@ from bb_bench.statistics import (
 )
 
 __all__ = [
+    "ANSWERED",
+    "COVERAGE",
     "STRATEGY_GROUP",
     "Abstention",
     "Answer",
@@ -30,6 +33,8 @@ __all__ = [
     "Case",
     "Example",
     "FailureReason",
+    "Grader",
+    "Label",
     "NetworkBlockedError",
     "PairedDifference",
     "RunRecord",
@@ -43,5 +48,6 @@ __all__ = [
     "execute",
     "load_strategies",
     "paired_difference",
+    "score",
     "wilson_interval",
 ]
