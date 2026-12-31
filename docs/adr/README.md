@@ -13,4 +13,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-007](ADR-007-canonical-json-and-values.md) | Canonical JSON, identifiers and values | accepted |
 | [ADR-008](ADR-008-dataset-and-split-manifests.md) | Form of the dataset and split manifests | accepted |
 | [ADR-009](ADR-009-reuse-across-the-portfolio.md) | Reuse across the portfolio | accepted |
-| [ADR-010](ADR-010-shared-intervals.md) | Shared intervals and paired comparison | proposed |
+| [ADR-010](ADR-010-shared-intervals.md) | Shared intervals and paired comparison | accepted |

@@ -1,6 +1,6 @@
 # ADR-010 Shared intervals and paired comparison
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -27,4 +27,4 @@ With few groups the percentile interval is too narrow. The function therefore re
 
 ## Origin
 
-The choices were made during RK-02-07. The maintainer has not confirmed them yet.
+The choices were made during RK-02-07. The maintainer accepted them on 2026-12-31.

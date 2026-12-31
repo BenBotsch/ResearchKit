@@ -2,7 +2,7 @@
 id: RK-02-07
 title: "Wilson interval and paired comparison of groups"
 epic: RK-02
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-01]
@@ -60,5 +60,6 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created after the survey of the existing repositories. No implementation and no measurement yet.
-- 2026-12-31: Both functions were implemented. [ADR-010](../../adr/ADR-010-shared-intervals.md) describes the choices and waits for confirmation. 222 tests and 3 subtests passed on Windows with ruff, mypy and the planning check. Five deliberate faults in the interval, the direction, the group check, the weighting and the minimum number of groups were each detected.
+- 2026-12-31: Both functions were implemented. [ADR-010](../../adr/ADR-010-shared-intervals.md) describes the choices and waited for confirmation. 222 tests and 3 subtests passed on Windows with ruff, mypy and the planning check. Five deliberate faults in the interval, the direction, the group check, the weighting and the minimum number of groups were each detected.
 - 2026-12-31: The last criterion first asked for equal results for GraphRAGLab as well. That is impossible, because GraphRAGLab draws its samples with another function of the random generator. On 20 simulated datasets with 300 queries the limits differed by at most 0.0020, while two seeds of GraphRAGLab itself differed by up to 0.0022. The limits of RemoteSensingVQA were identical on 20 simulated datasets.
+- 2026-12-31: Fresh clones of commit 591ea08 passed all checks on Windows with Python 3.12 and 3.13 and on Linux with Python 3.12. The maintainer accepted ADR-010, and the feature was closed.

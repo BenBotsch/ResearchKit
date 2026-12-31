@@ -2,7 +2,7 @@
 id: RK-07-01
 title: "Findings register of the portfolio"
 epic: RK-07
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: []
@@ -29,9 +29,9 @@ The entries repeat published results and do not replicate them.
 
 ## Acceptance
 
-- [ ] Each entry links to its evidence at a fixed commit
-- [ ] Negative and unresolved findings are included
-- [ ] A rule says when a repository adds an entry
+- [x] Each entry links to its evidence at a fixed commit
+- [x] Negative and unresolved findings are included
+- [x] A rule says when a repository adds an entry
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -54,3 +54,4 @@ No other feature.
 ## History
 
 - 2026-12-31: The register was created with entries from seven repositories. All numbers were taken from the README files at the linked commits and were not measured again.
+- 2026-12-31: The maintainer approved the register, and the feature was closed.

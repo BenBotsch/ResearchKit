@@ -2,7 +2,7 @@
 id: RK-07-02
 title: "First release of contracts and bench"
 epic: RK-07
-status: planned
+status: ready
 priority: p1
 owner: unassigned
 depends_on: [RK-01-03, RK-02-07]

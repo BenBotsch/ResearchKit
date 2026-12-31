@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-02-07](features/RK-02-07-shared-intervals.md) and [RK-01-04](features/RK-01-04-protocol-component-run.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-01-04](features/RK-01-04-protocol-component-run.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -29,7 +29,7 @@ Run a baseline and a candidate on identical cases without network access and com
 | [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | planned | p0 | RK-02-03, RK-02-07 |
 | [RK-02-05](features/RK-02-05-resource-protocol.md) | Resource and latency protocol | planned | p0 | RK-02-02 |
 | [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | planned | p0 | RK-02-04, RK-02-05 |
-| [RK-02-07](features/RK-02-07-shared-intervals.md) | Wilson interval and paired comparison of groups | review | p0 | RK-01-01 |
+| [RK-02-07](features/RK-02-07-shared-intervals.md) | Wilson interval and paired comparison of groups | done | p0 | RK-01-01 |
 
 ## [RK-03](epics/RK-03-consumer-matrix.md) Wheels and consumer matrix
 
@@ -80,8 +80,8 @@ Let the existing repositories and the new labs share code, rules and findings wi
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-07-01](features/RK-07-01-findings-register.md) | Findings register of the portfolio | review | p1 | none |
-| [RK-07-02](features/RK-07-02-first-release.md) | First release of contracts and bench | planned | p1 | RK-01-03, RK-02-07 |
+| [RK-07-01](features/RK-07-01-findings-register.md) | Findings register of the portfolio | done | p1 | none |
+| [RK-07-02](features/RK-07-02-first-release.md) | First release of contracts and bench | ready | p1 | RK-01-03, RK-02-07 |
 | [RK-07-03](features/RK-07-03-voicedesk-pilot.md) | VoiceDesk as the first consumer | planned | p1 | RK-07-02 |
 | [RK-07-04](features/RK-07-04-further-consumers.md) | Further consumers of the shared statistics | planned | p2 | RK-07-03 |
 | [RK-07-05](features/RK-07-05-template-drift.md) | Drift report for template files | planned | p2 | none |
