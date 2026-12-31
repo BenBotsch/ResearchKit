@@ -58,6 +58,24 @@ def commit_of(repository: Path, ref: str) -> str | None:
     return commit.strip() if commit else None
 
 
+def structure(value: object) -> str:
+    """Return a syntax tree as text that is the same in every supported Python version.
+
+    `ast.dump` writes empty fields in Python 3.12 and omits them from 3.13 on, which would
+    change the fingerprint of an unchanged deviation.
+    """
+    if isinstance(value, ast.AST):
+        fields = (
+            f"{name}={structure(item)}"
+            for name, item in ast.iter_fields(value)
+            if item is not None and item != []
+        )
+        return f"{type(value).__name__}({', '.join(fields)})"
+    if isinstance(value, list):
+        return f"[{', '.join(structure(item) for item in value)}]"
+    return repr(value)
+
+
 def definitions(text: str, names: list[str]) -> dict[str, str]:
     """Return the named top-level functions and classes without comments and formatting.
 
@@ -72,7 +90,7 @@ def definitions(text: str, names: list[str]) -> dict[str, str]:
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
             node.name = node.name.lstrip("_")
             if node.name in names:
-                found[node.name] = ast.dump(node)
+                found[node.name] = structure(node)
     return found
 
 

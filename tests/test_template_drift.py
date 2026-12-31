@@ -1,5 +1,6 @@
 """The drift report must name every deviation and must not change a repository."""
 
+import ast
 import subprocess
 import sys
 import tomllib
@@ -10,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from template_drift import CONFIG, ConfigError, Row, main, report
+from template_drift import CONFIG, ConfigError, Row, main, report, structure
 
 TEMPLATE = "def draw(x):\n    return x\n"
 
@@ -97,6 +98,13 @@ def test_change_of_the_template_reopens_a_deviation(root: Path) -> None:
     commit(root, "Template", TEMPLATE + "# fixed\n")
     deviations = {"Consumer": {"fingerprint": mark, "reason": "needs more"}}
     assert rows(root, deviations=deviations)[0].status == "changed"
+
+
+def test_structure_does_not_depend_on_the_python_version() -> None:
+    assert structure(ast.parse("def draw(x):\n    return None\n").body[0]) == (
+        "FunctionDef(name='draw', args=arguments(args=[arg(arg='x')]), "
+        "body=[Return(value=Constant())])"
+    )
 
 
 def test_definitions_ignore_formatting_and_the_rest_of_the_file(root: Path) -> None:
