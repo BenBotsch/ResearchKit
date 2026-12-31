@@ -1,0 +1,42 @@
+# The root is a workspace without a package of its own. Each distribution lives in packages/.
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+bb-research-bench = { workspace = true }
+bb-research-contracts = { workspace = true }
+bb-research-testkit = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "bb-research-bench",
+    "bb-research-contracts",
+    "bb-research-testkit",
+    "mypy",
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# The reference experiment and the code blocks in docs/source are unchanged excerpts of the guide.
+extend-exclude = ["docs", "examples/reference_experiment/demo.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "RUF", "D"]
+ignore = ["D100", "D104", "D105", "D107", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+strict = true
+files = ["packages/contracts/src", "packages/bench/src", "packages/testkit/src", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages"]
+addopts = ["--import-mode=importlib"]

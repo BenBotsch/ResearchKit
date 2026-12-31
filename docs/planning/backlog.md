@@ -10,7 +10,7 @@ Every lab describes data, splits, runs, predictions and scores with the same ver
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-01-01](features/RK-01-01-workspace-scaffold.md) | uv workspace with the first three packages | ready | p0 | none |
+| [RK-01-01](features/RK-01-01-workspace-scaffold.md) | uv workspace with the first three packages | in_progress | p0 | none |
 | [RK-01-02](features/RK-01-02-identity-and-digest.md) | Identifiers, time values and canonical digests | planned | p0 | RK-01-01 |
 | [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | planned | p0 | RK-01-02 |
 | [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | planned | p0 | RK-01-03 |

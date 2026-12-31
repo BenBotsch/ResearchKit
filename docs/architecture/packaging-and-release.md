@@ -24,6 +24,8 @@ lex_temporal = "lexreason.adapters.temporal:TemporalRetriever"
 
 The consumer example assumes a future stable 1.x release. Before 1.0, only minor lines that are explicitly compatible are allowed. [Entry points](https://packaging.python.org/en/latest/specifications/entry-points/) provide discovery only. Before the import, distribution, version, name and expected target are checked against an approved catalogue. Nothing is imported from user text, and unknown or duplicate entries stop the run. The availability of the package names must be checked before the first publication.
 
+On 2026-12-31 the PyPI JSON interface returned 404 for `bb-research-contracts`, `bb-research-bench`, `bb-research-testkit`, `bb-research-artifacts`, `bb-research-evidence`, `bb-research-interview`, `bb-research-retrieval`, `bb-research-uncertainty` and `bb-research-integrations`. The npm registry returned 404 for `@benbotsch/research-ui`. No project was visible under these names on that day. The result reserves nothing and does not prove that a registration would be accepted, so the check is repeated directly before the first publication.
+
 ## Versioning
 
 | Change | Package version | Consequence for benchmarks |

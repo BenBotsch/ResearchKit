@@ -2,7 +2,7 @@
 id: RK-01-01
 title: "uv workspace with the first three packages"
 epic: RK-01
-status: ready
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: []

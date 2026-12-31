@@ -46,7 +46,9 @@ class LocalStoreTest(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
         self.db.execute("PRAGMA foreign_keys = ON")
-        self.db.executescript((ROOT / "docs/architecture/local-store.sql").read_text(encoding="utf-8"))
+        self.db.executescript(
+            (ROOT / "docs/architecture/local-store.sql").read_text(encoding="utf-8")
+        )
         self.db.execute("INSERT INTO runs VALUES ('r1','s','p','d','c',17,1,'Running')")
 
     def insert(self, *values: object) -> None:

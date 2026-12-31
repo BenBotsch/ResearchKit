@@ -27,7 +27,7 @@ A folder is created by the feature that fills it.
 
 | Content | Place |
 |---|---|
-| Shared contracts and packages | `packages/`, created by RK-01-01 |
+| Shared contracts and packages | `packages/<name>/`, import rules in `tests/test_import_boundaries.py` |
 | Schemas and examples | `schemas/` |
 | Reference experiment | `examples/reference_experiment/` |
 | Planning | `docs/planning/` |
@@ -41,9 +41,13 @@ Code, documentation and commit messages are in English. Prose uses complete sent
 ## Checks before each commit
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
-python examples/reference_experiment/demo.py
+uv sync --frozen
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+uv run python scripts/validate_planning.py
+uv run python examples/reference_experiment/demo.py
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.

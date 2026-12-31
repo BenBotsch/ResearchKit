@@ -8,9 +8,15 @@
 4. Run the checks.
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
-python examples/reference_experiment/demo.py
+uv sync --frozen
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+uv run python scripts/validate_planning.py
+uv run python examples/reference_experiment/demo.py
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The checks need [uv](https://docs.astral.sh/uv/), which installs Python 3.12 if it is missing. The wheel test downloads the build backend, so it needs network access or a filled uv cache. The CI workflow runs the checks on Ubuntu and Windows and also audits the locked dependencies.
+
+A new package gets its own folder in `packages/`, an entry in the root `pyproject.toml` and a boundary in `tests/test_import_boundaries.py`. A new third-party import has to be added to that boundary as well.
