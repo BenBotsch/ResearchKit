@@ -2,7 +2,7 @@
 id: RK-02-02
 title: "Deterministic offline runner"
 epic: RK-02
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-02-01]
@@ -63,3 +63,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The runner, the states and the record of a run were added with [ADR-015](../../adr/ADR-015-offline-runner.md), which needs the confirmation of the maintainer. The fit port receives the labels of training cases from other partitions, because supervised methods need them. A hard time limit and a separate process are not part of this feature.
+- 2026-12-31: The maintainer accepted ADR-015.

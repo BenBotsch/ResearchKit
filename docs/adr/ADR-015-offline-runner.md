@@ -1,6 +1,6 @@
 # ADR-015 Offline runner
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -36,4 +36,4 @@ The runner cannot check whether the created strategy is the component that the r
 
 ## Origin
 
-The choices were made during RK-02-02 and need the confirmation of the maintainer.
+The choices were made during RK-02-02 and accepted by the maintainer on 2026-12-31.

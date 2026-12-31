@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-02-02](features/RK-02-02-deterministic-runner.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-02-03](features/RK-02-03-isolated-scorer.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -24,8 +24,8 @@ Run a baseline and a candidate on identical cases without network access and com
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [RK-02-01](features/RK-02-01-strategy-catalogue.md) | Strategy discovery against an approved catalogue | done | p0 | RK-01-06 |
-| [RK-02-02](features/RK-02-02-deterministic-runner.md) | Deterministic offline runner | review | p0 | RK-02-01 |
-| [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | planned | p0 | RK-02-02 |
+| [RK-02-02](features/RK-02-02-deterministic-runner.md) | Deterministic offline runner | done | p0 | RK-02-01 |
+| [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | in_progress | p0 | RK-02-02 |
 | [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | planned | p0 | RK-02-03, RK-02-07 |
 | [RK-02-05](features/RK-02-05-resource-protocol.md) | Resource and latency protocol | planned | p0 | RK-02-02 |
 | [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | planned | p0 | RK-02-04, RK-02-05 |
