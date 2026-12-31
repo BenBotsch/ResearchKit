@@ -2,7 +2,7 @@
 
 Intervals and paired comparisons for AI benchmarks.
 
-The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. A separate scorer compares the answers with the labels, and two scored runs can be compared with each other. The resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
+The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. It also loads approved strategies and runs them on all cases of a partition. A separate scorer compares the answers with the labels, and two scored runs can be compared with each other. A run can have time limits, and its time, memory and cost can be measured. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
 
 ```python
 from bb_bench import Score, paired_difference, wilson_interval
@@ -56,6 +56,23 @@ record = execute(
 ```
 
 A failed case stays in `predictions.jsonl` with a reason code. The network is blocked for Python sockets unless the study enables it. Native libraries and child processes are not covered, so untrusted methods need a container.
+
+With `protocol`, the strategy runs in its own process. `execute` stops this process when the budget `wall_time` of the run or `case_time` of a case is used up. `measurement` also stores `resources.json`.
+
+```python
+from bb_bench import Measurement, compare_resources, current_machine
+
+if __name__ == "__main__":
+    measurement = Measurement(current_machine("workstation-cpu"), warmup=training_cases[:3])
+    execute(..., protocol=protocol, measurement=measurement)
+
+    result = compare_resources(Path("runs/first.s17.a1"), Path("runs/second.s17.a1"))
+    print(result.changes["latency_p95"].ratio)
+```
+
+The factory of the strategy has to be importable, so a lambda is refused. The warm-up needs cases of another partition. The file contains cold start, p50, p95, throughput, peak memory, tokens, model size and cost. A missing value has a reason, for example `not_applicable` for the video memory of a run without a GPU. A stopped case counts as slower than all others. `compare_resources` refuses runs from different machine classes.
+
+A GPU needs a small class with `synchronize` and `peak_memory`, because the package has no GPU library. For PyTorch, they call `torch.cuda.synchronize` and `torch.cuda.max_memory_reserved`. An answer can report its tokens through `usage`.
 
 `score` compares the stored predictions with the labels. It needs its own process and reads the labels only after the predictions turned out to be final and unchanged.
 

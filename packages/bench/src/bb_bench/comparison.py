@@ -23,7 +23,7 @@ from bb_contracts import (
 )
 
 from bb_bench.isolation import Role, claim_process
-from bb_bench.runs import RunRecord, replace_file
+from bb_bench.runs import ComparisonBlockedError, RunRecord, replace_file
 from bb_bench.scorer import (
     COVERAGE,
     GRADES_FILE,
@@ -58,18 +58,6 @@ _COVERAGE = MetricSpec(
 )
 # A difference in one of these fields does not block, but it limits what the result can explain.
 _CONTEXT = ("study_id", "components", "seed", "environment_ref", "config_digest")
-
-
-class ComparisonBlockedError(ValueError):
-    """Two runs do not fit together.
-
-    Attributes:
-        differences: Every reason, so that all of them can be shown at once.
-    """
-
-    def __init__(self, differences: Sequence[str]) -> None:
-        super().__init__(f"the runs cannot be compared: {'; '.join(differences)}")
-        self.differences = tuple(differences)
 
 
 @dataclass(frozen=True, slots=True)

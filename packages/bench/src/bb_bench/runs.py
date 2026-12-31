@@ -3,7 +3,7 @@
 import json
 import os
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from enum import StrEnum
 from itertools import pairwise
@@ -48,6 +48,18 @@ _NEXT: Mapping[RunState, frozenset[RunState]] = {
 }
 _BEFORE_PREDICTIONS = {RunState.DRAFT, RunState.VALIDATED, RunState.QUEUED, RunState.CANCELLED}
 SCORED_STATES = {RunState.SCORED, RunState.REVIEWED, RunState.PUBLISHED, RunState.REJECTED}
+
+
+class ComparisonBlockedError(ValueError):
+    """Two runs do not fit together.
+
+    Attributes:
+        differences: Every reason, so that all of them can be shown at once.
+    """
+
+    def __init__(self, differences: Sequence[str]) -> None:
+        super().__init__(f"the runs cannot be compared: {'; '.join(differences)}")
+        self.differences = tuple(differences)
 
 
 def replace_file(path: Path, content: bytes) -> None:

@@ -1,20 +1,24 @@
 """Deterministic benchmark runner and paired statistics."""
 
 from bb_bench.catalogue import STRATEGY_GROUP, ApprovedStrategy, load_strategies
-from bb_bench.comparison import Blocks, Comparison, ComparisonBlockedError, Side, compare
+from bb_bench.comparison import Blocks, Comparison, Side, compare
 from bb_bench.environment import current_environment, digest_files
 from bb_bench.isolation import NetworkBlockedError
-from bb_bench.runner import (
-    Abstention,
-    Answer,
-    Case,
-    Example,
-    FailureReason,
-    Strategy,
-    Trainable,
-    execute,
+from bb_bench.resources import (
+    Change,
+    Device,
+    Machine,
+    Measurement,
+    Price,
+    Reading,
+    ResourceComparison,
+    Resources,
+    Timed,
+    compare_resources,
+    current_machine,
 )
-from bb_bench.runs import RunRecord, RunState
+from bb_bench.runner import execute
+from bb_bench.runs import ComparisonBlockedError, RunRecord, RunState
 from bb_bench.scorer import ANSWERED, COVERAGE, Grader, Label, score
 from bb_bench.statistics import (
     McNemar,
@@ -27,6 +31,16 @@ from bb_bench.statistics import (
     paired_difference,
     wilson_interval,
 )
+from bb_bench.strategy import (
+    Abstention,
+    Answer,
+    Case,
+    Example,
+    FailureReason,
+    Strategy,
+    Trainable,
+    Usage,
+)
 
 __all__ = [
     "ANSWERED",
@@ -37,25 +51,37 @@ __all__ = [
     "ApprovedStrategy",
     "Blocks",
     "Case",
+    "Change",
     "Comparison",
     "ComparisonBlockedError",
+    "Device",
     "Example",
     "FailureReason",
     "Grader",
     "Label",
+    "Machine",
     "McNemar",
+    "Measurement",
     "NetworkBlockedError",
     "PairedDifference",
+    "Price",
+    "Reading",
+    "ResourceComparison",
+    "Resources",
     "RunRecord",
     "RunState",
     "Score",
     "Side",
     "Strategy",
+    "Timed",
     "Trainable",
+    "Usage",
     "Weighting",
     "average_precision",
     "compare",
+    "compare_resources",
     "current_environment",
+    "current_machine",
     "digest_files",
     "execute",
     "holm",

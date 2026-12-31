@@ -14,6 +14,8 @@
 - `bb-research-bench` adds `compare`. It compares two scored runs on whole groups, refuses runs that do not fit together and stores `comparison.json`.
 - `score` also stores the grades of the single cases and supports `pr-auc` and aggregations of a lab.
 - `bb-research-bench` adds `average_precision`, `mcnemar` and `holm`.
+- `execute` runs a strategy in its own process if it gets the protocol, and it enforces `wall_time` and `case_time` of the budget.
+- `bb-research-bench` adds `Measurement`, `Resources`, `Timed` and `compare_resources`. A measured run stores time, memory, tokens and cost in `resources.json`.
 - `bb-research-bench` adds `current_environment` and `digest_files`.
 - Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
