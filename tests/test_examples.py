@@ -1,7 +1,6 @@
 """Checks for the reference experiment, the study plan and the local store."""
 
 import json
-import re
 import sqlite3
 import sys
 import unittest
@@ -37,13 +36,6 @@ class FilesTest(unittest.TestCase):
         plan = json.loads((ROOT / "schemas/examples/study-plan.json").read_text(encoding="utf-8"))
         for key in ("protocol", "dataset", "split", "primary"):
             self.assertEqual(str(Reference.parse(plan[key])), plan[key])
-
-    def test_metric_pattern_still_rejects_digits(self) -> None:
-        """Documents the open point of RK-01-06 until it is decided."""
-        path = ROOT / "schemas/v1/metric_result.schema.json"
-        pattern = json.loads(path.read_text(encoding="utf-8"))["properties"]["metric"]["pattern"]
-        self.assertTrue(re.search(pattern, "recall@1"))
-        self.assertFalse(re.search(pattern, "ndcg10@1"))
 
 
 class LocalStoreTest(unittest.TestCase):

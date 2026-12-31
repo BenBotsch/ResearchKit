@@ -92,14 +92,23 @@ The examples are constructed and contain no measured result.
 - [metric_result.schema.json](../../schemas/v1/metric_result.schema.json) is the minimal format for metrics. The full format is [score.schema.json](../../schemas/v1/score.schema.json) with strata, interval method and reasons. Value ranges per metric are still missing. `undefined` means that a value has no definition, for example without positive cases, and `failed` means a technical error.
 - [local-store.sql](local-store.sql) is the database core for a local experiment. `component_digest` covers the resolved strategy with configuration and environment. SQLite needs foreign keys enabled per connection. The SQL does not enforce valid JSON, which is the task of the contract layer.
 
-An importer validates the schema first, then foreign keys and invariants across domains.
+## Export and import
+
+The files in `schemas/v1/` are written by `python scripts/export_schemas.py` and are not edited by hand. With `--check` the command only reports differences.
+
+Records that belong together are exchanged as a [bundle](../../schemas/examples/bundle.json) with its own [schema](../../schemas/v1/bundle.schema.json). `import_bundle` checks in this order.
+
+1. The text is strict JSON, and the version is known. An older version is converted by an adapter that the caller passes.
+2. Every record satisfies its contract. The message names the place, for example `scores[3]`.
+3. Every link leads to a record of the bundle with the same digest, no record appears twice, and every run is planned by its study.
+
+A change within version 1.0 must keep every valid example valid. An incompatible change gets a new version, a new folder below `schemas/` and an adapter with a read-back test. The limits of the import are described in [ADR-013](../adr/ADR-013-schema-export-and-import.md).
 
 ## Findings from the extraction
 
-Two details in the source material do not fit together yet. They are assigned to features so that nobody copies them unnoticed.
+One detail in the source material does not fit together yet. The reference experiment writes rows without a reason code, while the SQL requires `reason_code` for each abstention and failure. RK-02-06 adds the codes before it stores any rows.
 
-1. The metric pattern `^[a-z_]+@[1-9][0-9]*$` rejects digits in names. A metric such as `ndcg10@1` would be invalid. RK-01-06 decides this.
-2. The reference experiment writes rows without a reason code, while the SQL requires `reason_code` for each abstention and failure. RK-02-06 adds the codes before it stores any rows.
+A second detail has been decided. The metric pattern `^[a-z_]+@[1-9][0-9]*$` of the guide rejected digits, so a metric such as `ndcg10@1` was invalid. Metric names now follow the general pattern for references, as described in [ADR-013](../adr/ADR-013-schema-export-and-import.md).
 
 ## Operations
 

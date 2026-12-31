@@ -1,5 +1,6 @@
 """Versioned data contracts for reproducible AI experiments."""
 
+from bb_contracts.bundles import Bundle, import_bundle
 from bb_contracts.canonical import canonical_json, digest_of
 from bb_contracts.identity import (
     ArtifactId,
@@ -35,6 +36,7 @@ from bb_contracts.results import (
     ScoreStatus,
     inherited_class,
 )
+from bb_contracts.schemas import json_schemas
 from bb_contracts.specs import (
     ComponentSpec,
     Direction,
@@ -59,6 +61,7 @@ from bb_contracts.values import CalendarDay, Money, Quantity, Timestamp
 __all__ = [
     "Artifact",
     "ArtifactId",
+    "Bundle",
     "CalendarDay",
     "CaseId",
     "Catalogue",
@@ -104,6 +107,8 @@ __all__ = [
     "Variant",
     "canonical_json",
     "digest_of",
+    "import_bundle",
     "inherited_class",
+    "json_schemas",
     "resolve",
 ]

@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 from bb_contracts import (
     Artifact,
+    Bundle,
     ComponentSpec,
     DatasetManifest,
     Evidence,
@@ -19,12 +20,15 @@ from bb_contracts import (
     Score,
     SplitManifest,
     StudyPlan,
+    import_bundle,
+    json_schemas,
 )
 from jsonschema import Draft202012Validator
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "schemas"
 READERS: dict[str, Callable[[object], object]] = {
     "artifact": Artifact.from_json,
+    "bundle": lambda data: import_bundle(json.dumps(data)),
     "component_spec": ComponentSpec.from_json,
     "dataset_manifest": DatasetManifest.from_json,
     "evidence": Evidence.from_json,
@@ -39,6 +43,7 @@ READERS: dict[str, Callable[[object], object]] = {
 FILES = {"study_plan": "study-plan"}  # The guide uses a hyphen in this name.
 # JSON Schema cannot compare two parts of a document or compute a digest.
 ONLY_IN_PYTHON = {
+    "bundle.unknown-run.json",
     "evidence.reversed-validity.json",
     "protocol.repeated-metric.json",
     "run_spec.repeated-role.json",
@@ -49,6 +54,8 @@ ONLY_IN_PYTHON = {
 }
 ERRORS = {
     "artifact.path-outside.json": "invalid uri",
+    "bundle.unknown-run.json": "unknown run",
+    "bundle.unknown-version.json": "unknown schema_version",
     "component_spec.missing-digest.json": "not a text",
     "component_spec.unknown-licence.json": "license_ref",
     "dataset_manifest.missing-use.json": "names no permitted use",
@@ -104,6 +111,67 @@ def test_valid_example(kind: str) -> None:
     READERS[kind](data)
 
 
+def test_export_is_current() -> None:
+    """The files are written by `python scripts/export_schemas.py`."""
+    files = {path.name: path.read_text(encoding="utf-8") for path in SCHEMAS.glob("v1/*")}
+    assert files == {
+        f"{name}.schema.json": json.dumps(schema, indent=2) + "\n"
+        for name, schema in json_schemas().items()
+    }
+
+
+def test_bundle_consists_of_the_other_examples() -> None:
+    bundle = example("bundle")
+    lists = {
+        "protocols": "protocol", "components": "component_spec", "studies": "study_plan",
+        "runs": "run_spec", "predictions": "prediction", "evidence": "evidence",
+        "scores": "score", "artifacts": "artifact", "reviews": "review",
+    }  # fmt: skip
+    for field, kind in lists.items():
+        assert bundle[field] == [example(kind)]
+    assert list(bundle["datasets"].values()) == [example("dataset_manifest")]
+    assert list(bundle["splits"].values()) == [example("split_manifest")]
+
+
+def test_bundle_uses_the_schemas_of_the_records() -> None:
+    schemas = json_schemas()
+    for name in READERS.keys() - {"bundle"}:
+        own = {
+            key: value for key, value in schemas[name].items() if key not in {"$schema", "$defs"}
+        }
+        assert schemas["bundle"]["$defs"][name] == own  # type: ignore[index]
+
+
+def test_bundle_schema_and_python_accept_the_same_fields() -> None:
+    """The records are compared on their own, so only the fields of the bundle change here."""
+    schema = validator("bundle")
+    data = example("bundle")
+    for field in data:
+        for value in (*VALUES, [data[field]], {"a@1": data[field]}):
+            changed = {**data, field: value}
+            try:
+                Bundle.from_json(changed)
+            except ValueError:
+                accepted = False
+            else:
+                accepted = True
+            assert schema.is_valid(changed) == accepted, (field, value)
+
+
+@pytest.mark.parametrize("name", ["ndcg10@1", "recall@1", "f1.macro@2"])
+def test_metric_names_may_contain_digits(name: str) -> None:
+    data = {"run_id": "a", "metric": name, "n": 1, "estimate": 0.5, "status": "ok"}
+    validator("metric_result").validate(data)
+    assert accepted_by_python("score", {**example("score"), "metric_ref": name})
+
+
+@pytest.mark.parametrize("name", ["ndcg10", "ndcg10@0", "NDCG@1", "_a@1", "a__b@1"])
+def test_metric_pattern_equals_the_one_of_references(name: str) -> None:
+    data = {"run_id": "a", "metric": name, "n": 1, "estimate": 0.5, "status": "ok"}
+    assert not validator("metric_result").is_valid(data)
+    assert not accepted_by_python("score", {**example("score"), "metric_ref": name})
+
+
 def test_example_split_belongs_to_the_example_dataset() -> None:
     dataset = load(SCHEMAS / "examples/dataset_manifest.json")
     assert load(SCHEMAS / "examples/split_manifest.json")["dataset_digest"] == dataset["sha256"]
@@ -142,7 +210,7 @@ VALUES: tuple[object, ...] = (
 )  # fmt: skip
 
 
-@pytest.mark.parametrize("kind", sorted(READERS))
+@pytest.mark.parametrize("kind", sorted(READERS.keys() - {"bundle"}))
 def test_schema_and_python_accept_the_same_values(
     kind: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -1,0 +1,1040 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Records that are exchanged together. The contract layer also checks that every link leads to a record of the bundle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocols",
+    "components",
+    "datasets",
+    "splits",
+    "studies",
+    "runs",
+    "predictions",
+    "evidence",
+    "scores",
+    "artifacts",
+    "reviews"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/protocol"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component_spec"
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/reference"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/dataset_manifest"
+      }
+    },
+    "splits": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/reference"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/split_manifest"
+      }
+    },
+    "studies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/study_plan"
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/run_spec"
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prediction"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/score"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(?=[^@]{1,128}@)[a-z0-9]+(?:[._-][a-z0-9]+)*@[1-9][0-9]*$"
+    },
+    "line": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "digest"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "missing_policy": {
+      "enum": [
+        "keep_in_denominator",
+        "undefined"
+      ]
+    },
+    "metric_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "unit",
+        "direction",
+        "population",
+        "aggregation",
+        "missing_policy"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "^[!-~]{1,32}$"
+        },
+        "direction": {
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "population": {
+          "$ref": "#/$defs/line"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/name"
+        },
+        "missing_policy": {
+          "$ref": "#/$defs/missing_policy"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "calendar_day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "day",
+        "jurisdiction"
+      ],
+      "properties": {
+        "day": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(?:-[A-Z0-9]{1,3})?$"
+        }
+      }
+    },
+    "component_spec": {
+      "description": "Resolved version of a component. The digest covers its files, not its settings.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "entrypoint",
+        "digest",
+        "params",
+        "capabilities",
+        "license_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "kind": {
+          "$ref": "#/$defs/name"
+        },
+        "entrypoint": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*:[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "number",
+              "string"
+            ]
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "license_ref": {
+          "type": "string",
+          "pattern": "^(?!(?:NONE|NOASSERTION|UNKNOWN|Unknown|unknown)$)[A-Za-z0-9][A-Za-z0-9.+-]{0,127}$"
+        }
+      }
+    },
+    "protocol": {
+      "description": "Rules of a comparison, fixed before the first result. The contract layer also checks that no metric is named twice.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "task",
+        "input_schema",
+        "label_schema",
+        "metric_specs",
+        "budget",
+        "stop_rules"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "task": {
+          "$ref": "#/$defs/line"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/reference"
+        },
+        "label_schema": {
+          "$ref": "#/$defs/reference"
+        },
+        "metric_specs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/metric_spec"
+          }
+        },
+        "budget": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "pattern": "^[!-~]{1,32}$"
+              }
+            }
+          }
+        },
+        "stop_rules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "dataset_manifest": {
+      "description": "Origin, permitted use and content of one dataset revision.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "sha256",
+        "source_uri",
+        "license_ref",
+        "allowed_uses",
+        "sensitivity",
+        "group_key",
+        "schema_rev"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[!-~]{1,128}$"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of the data, not of this manifest."
+        },
+        "source_uri": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^(?:https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][!-~]*)?|doi:10\\.[0-9]{4,9}/[!-~]+|urn:[a-z0-9][a-z0-9-]{1,31}:[!-~]+)$"
+        },
+        "license_ref": {
+          "type": "string",
+          "pattern": "^(?!(?:NONE|NOASSERTION|UNKNOWN|Unknown|unknown)$)[A-Za-z0-9][A-Za-z0-9.+-]{0,127}$"
+        },
+        "allowed_uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "sensitivity": {
+          "enum": [
+            "public",
+            "synthetic-reviewed",
+            "restricted",
+            "sensitive"
+          ]
+        },
+        "group_key": {
+          "$ref": "#/$defs/name"
+        },
+        "schema_rev": {
+          "$ref": "#/$defs/reference"
+        }
+      }
+    },
+    "split_manifest": {
+      "description": "Assignment of whole groups to partitions. The contract layer also checks that no group is assigned twice and that the digest matches.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "dataset_digest",
+        "method",
+        "seed",
+        "partitions",
+        "exclusions",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "dataset_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "method": {
+          "$ref": "#/$defs/reference"
+        },
+        "seed": {
+          "$ref": "#/$defs/seed"
+        },
+        "partitions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "group",
+              "reason"
+            ],
+            "properties": {
+              "group": {
+                "$ref": "#/$defs/name"
+              },
+              "reason": {
+                "$ref": "#/$defs/line"
+              }
+            }
+          }
+        },
+        "digest": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of all fields except id and digest."
+        }
+      }
+    },
+    "study_plan": {
+      "description": "Planned comparison. In a variant a text is a reference to a component, and its key is the role. The contract layer also checks repeated names.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "study_id",
+        "protocol",
+        "dataset",
+        "split",
+        "variants",
+        "fixed",
+        "seeds",
+        "primary",
+        "resampling_unit",
+        "failure_policy",
+        "network"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "study_id": {
+          "$ref": "#/$defs/name"
+        },
+        "protocol": {
+          "$ref": "#/$defs/reference"
+        },
+        "dataset": {
+          "$ref": "#/$defs/reference"
+        },
+        "split": {
+          "$ref": "#/$defs/reference"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "propertyNames": {
+              "$ref": "#/$defs/name"
+            },
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-z0-9]+(?:[_-][a-z0-9]+)*$"
+              }
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": [
+                    "boolean",
+                    "number"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/reference"
+                }
+              ]
+            },
+            "not": {
+              "properties": {
+                "id": true
+              },
+              "additionalProperties": {
+                "type": [
+                  "boolean",
+                  "number"
+                ]
+              }
+            }
+          }
+        },
+        "fixed": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "number",
+              "string"
+            ]
+          }
+        },
+        "seeds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/seed"
+          }
+        },
+        "primary": {
+          "$ref": "#/$defs/reference"
+        },
+        "resampling_unit": {
+          "$ref": "#/$defs/name"
+        },
+        "failure_policy": {
+          "$ref": "#/$defs/missing_policy"
+        },
+        "network": {
+          "enum": [
+            "disabled",
+            "enabled"
+          ]
+        }
+      }
+    },
+    "run_spec": {
+      "description": "One planned execution with all inputs pinned. The contract layer also checks that no role appears twice.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "study_id",
+        "protocol_ref",
+        "components",
+        "seed",
+        "split_ref",
+        "environment_ref",
+        "config_digest"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name",
+          "description": "Names the execution. It is not part of the fingerprint."
+        },
+        "study_id": {
+          "$ref": "#/$defs/name"
+        },
+        "protocol_ref": {
+          "$ref": "#/$defs/pin"
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "component_id",
+              "digest"
+            ],
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/name"
+              },
+              "component_id": {
+                "$ref": "#/$defs/name"
+              },
+              "digest": {
+                "$ref": "#/$defs/digest",
+                "description": "Fingerprint of the ComponentSpec."
+              }
+            }
+          }
+        },
+        "seed": {
+          "$ref": "#/$defs/seed"
+        },
+        "split_ref": {
+          "$ref": "#/$defs/pin"
+        },
+        "environment_ref": {
+          "$ref": "#/$defs/pin"
+        },
+        "config_digest": {
+          "$ref": "#/$defs/digest",
+          "description": "Digest of the archived resolved configuration."
+        }
+      }
+    },
+    "prediction": {
+      "description": "Outcome of one run for one case. An abstention and a failure have no value and always a reason.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "case_id",
+        "status",
+        "value",
+        "confidence",
+        "evidence_ids",
+        "reason_code"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/name"
+        },
+        "case_id": {
+          "$ref": "#/$defs/name"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "abstain",
+            "failed"
+          ]
+        },
+        "value": true,
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "reason_code": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          },
+          "confidence": {
+            "type": "null"
+          },
+          "reason_code": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "description": "Concrete place in a fixed state of a source. The validity ends before valid_to. The contract layer also checks the order of the days.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_snapshot",
+        "locator",
+        "extracted_at",
+        "valid_from",
+        "valid_to",
+        "relation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "source_snapshot": {
+          "$ref": "#/$defs/digest"
+        },
+        "locator": {
+          "$ref": "#/$defs/line"
+        },
+        "extracted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/calendar_day"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/calendar_day"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "context"
+          ]
+        }
+      }
+    },
+    "score": {
+      "description": "Value of one metric for one run. A missing value has a reason. The contract layer also checks the order of the bounds.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "metric_ref",
+        "stratum",
+        "status",
+        "n",
+        "estimate",
+        "lower",
+        "upper",
+        "method",
+        "reason_code"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/name"
+        },
+        "metric_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "stratum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "undefined",
+            "failed"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "estimate": {
+            "type": "number"
+          },
+          "n": {
+            "minimum": 1
+          },
+          "reason_code": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "estimate": {
+            "type": "null"
+          },
+          "lower": {
+            "type": "null"
+          },
+          "upper": {
+            "type": "null"
+          },
+          "method": {
+            "type": "null"
+          },
+          "reason_code": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "lower": {
+              "type": "null"
+            },
+            "upper": {
+              "type": "null"
+            },
+            "method": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "lower": {
+              "not": {
+                "type": "null"
+              }
+            },
+            "upper": {
+              "not": {
+                "type": "null"
+              }
+            },
+            "method": {
+              "not": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artifact": {
+      "description": "File written by a run. The contract layer also compares the access class with the inputs.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "uri",
+        "media_type",
+        "size_bytes",
+        "digest",
+        "access_class",
+        "retention"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/name"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(?:/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
+            },
+            {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "^(?:https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][!-~]*)?|doi:10\\.[0-9]{4,9}/[!-~]+|urn:[a-z0-9][a-z0-9-]{1,31}:[!-~]+)$"
+            }
+          ]
+        },
+        "media_type": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z0-9][a-z0-9.+-]*/[a-z0-9][a-z0-9.+-]*$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "access_class": {
+          "enum": [
+            "public",
+            "synthetic-reviewed",
+            "restricted",
+            "sensitive"
+          ]
+        },
+        "retention": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    },
+    "review": {
+      "description": "Decision about exactly one content. A changed artifact has another digest and needs a new review.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_digest",
+        "reviewer_role",
+        "decision",
+        "rationale",
+        "reviewed_at"
+      ],
+      "properties": {
+        "artifact_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "reviewer_role": {
+          "$ref": "#/$defs/name",
+          "description": "Role, never the name of a person."
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/line"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    }
+  }
+}

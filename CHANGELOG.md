@@ -6,6 +6,8 @@
 
 - `bb-research-contracts` adds `ComponentSpec`, `MetricSpec`, `Protocol`, `RunSpec` and `StudyPlan`. `resolve` pins every input of a study before the first run.
 - `bb-research-contracts` adds `Prediction`, `Evidence`, `Score`, `Artifact` and `Review`.
+- `bb-research-contracts` adds `json_schemas`, `Bundle` and `import_bundle`. An import checks the version, the form of every record and the links between them.
+- Metric names in `metric_result.schema.json` may contain digits, for example `ndcg10@1`.
 
 ## 0.1.0 (2026-12-31)
 

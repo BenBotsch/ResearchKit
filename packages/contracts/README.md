@@ -22,4 +22,6 @@ Equal content yields the same digest on Windows and Linux.
 
 `Prediction` and `Score` keep an abstention, an undefined value and a technical failure apart, and each of them needs a reason. A `Review` approves an artifact only while its digest is unchanged.
 
+`import_bundle` reads records that belong together from JSON text. It rejects an unknown version, a malformed record and every link that leads to no record of the bundle. `json_schemas` returns the JSON Schemas of all formats.
+
 Versions below 1.0 may change an interface with each minor version.

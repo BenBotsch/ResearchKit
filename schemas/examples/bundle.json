@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "protocols": [
+    {
+      "id": "lex.temporal",
+      "version": 1,
+      "task": "Find the version of a rule that applies on a given day.",
+      "input_schema": "temporal-question@1",
+      "label_schema": "temporal-answer@1",
+      "metric_specs": [
+        {
+          "name": "applicable_version_accuracy",
+          "version": 1,
+          "unit": "1",
+          "direction": "higher",
+          "population": "All planned cases of the split, including failed and abstained ones.",
+          "aggregation": "mean",
+          "missing_policy": "keep_in_denominator"
+        }
+      ],
+      "budget": {
+        "wall_time": {
+          "value": 600,
+          "unit": "s"
+        }
+      },
+      "stop_rules": [
+        "Stop when a case reads data outside the split."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "rrf",
+      "version": 1,
+      "kind": "retriever",
+      "entrypoint": "example.retrieval:ReciprocalRankFusion",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "params": {
+        "rank_constant": 60
+      },
+      "capabilities": [
+        "offline"
+      ],
+      "license_ref": "MIT"
+    }
+  ],
+  "datasets": {
+    "fictional-sales@1": {
+      "id": "fictional-sales",
+      "revision": "1",
+      "sha256": "81055afba5228ac3919275b902988f0e9184a8c664c03cec9a5742fec03c7c6c",
+      "source_uri": "urn:example:fictional-sales",
+      "license_ref": "MIT",
+      "allowed_uses": [
+        "evaluation"
+      ],
+      "sensitivity": "synthetic-reviewed",
+      "group_key": "case_family",
+      "schema_rev": "temporal-case@1"
+    }
+  },
+  "splits": {
+    "paired-families@1": {
+      "id": "paired-families",
+      "dataset_digest": "81055afba5228ac3919275b902988f0e9184a8c664c03cec9a5742fec03c7c6c",
+      "method": "grouped-holdout@1",
+      "seed": 17,
+      "partitions": {
+        "development": [
+          "family-a"
+        ],
+        "test": [
+          "family-b",
+          "family-c"
+        ]
+      },
+      "exclusions": [
+        {
+          "group": "family-d",
+          "reason": "The reference answer is disputed."
+        }
+      ],
+      "digest": "4f11f3ad12a1820af61fc770f8fe684400feacde2ac817a988263fb8f2b54d69"
+    }
+  },
+  "studies": [
+    {
+      "schema_version": "1.0",
+      "study_id": "lex-time-001",
+      "protocol": "lex.temporal@1",
+      "dataset": "fictional-sales@1",
+      "split": "paired-families@1",
+      "variants": [
+        {
+          "id": "hybrid",
+          "retriever": "rrf@1",
+          "temporal": false
+        },
+        {
+          "id": "temporal",
+          "retriever": "rrf@1",
+          "temporal": true
+        }
+      ],
+      "fixed": {
+        "top_k": 5,
+        "language": "de",
+        "max_questions": 6
+      },
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "primary": "applicable_version_accuracy@1",
+      "resampling_unit": "case_family",
+      "failure_policy": "keep_in_denominator",
+      "network": "disabled"
+    }
+  ],
+  "runs": [
+    {
+      "id": "lex-time-001.hybrid.s17.a1",
+      "study_id": "lex-time-001",
+      "protocol_ref": {
+        "ref": "lex.temporal@1",
+        "digest": "08192a1ca6513838b041a7123f7f48bed9ec11b94ee18823c026d6388d16e760"
+      },
+      "components": [
+        {
+          "role": "retriever",
+          "component_id": "rrf",
+          "digest": "12f7a9d772d64f913d42d97d5482d8b2a0b9f04550999da74eb2c1ae6f6f7fc2"
+        }
+      ],
+      "seed": 17,
+      "split_ref": {
+        "ref": "paired-families@1",
+        "digest": "4f11f3ad12a1820af61fc770f8fe684400feacde2ac817a988263fb8f2b54d69"
+      },
+      "environment_ref": {
+        "ref": "example-env@1",
+        "digest": "00e9161a6a06e6b1fbea2c65e22354fad1861507a52e5d9a5878a679af9547f3"
+      },
+      "config_digest": "58861e060798bbea0302154c56df185ec5e06ea2e96914efb303da9426c15164"
+    }
+  ],
+  "predictions": [
+    {
+      "run_id": "lex-time-001.hybrid.s17.a1",
+      "case_id": "case-1",
+      "status": "abstain",
+      "value": null,
+      "confidence": null,
+      "evidence_ids": [
+        "evidence-1"
+      ],
+      "reason_code": "missing-date"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence-1",
+      "source_snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator": "section 2, sentence 1",
+      "extracted_at": "2024-01-01T00:00:00Z",
+      "valid_from": {
+        "day": "2022-01-01",
+        "jurisdiction": "DE"
+      },
+      "valid_to": null,
+      "relation": "supports"
+    }
+  ],
+  "scores": [
+    {
+      "run_id": "lex-time-001.hybrid.s17.a1",
+      "metric_ref": "applicable_version_accuracy@1",
+      "stratum": "boundary-date",
+      "status": "undefined",
+      "n": 0,
+      "estimate": null,
+      "lower": null,
+      "upper": null,
+      "method": null,
+      "reason_code": "empty-stratum"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "report",
+      "uri": "reports/lex-time-001.json",
+      "media_type": "application/json",
+      "size_bytes": 2,
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "access_class": "synthetic-reviewed",
+      "retention": "keep-with-study"
+    }
+  ],
+  "reviews": [
+    {
+      "artifact_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "reviewer_role": "domain-expert",
+      "decision": "rejected",
+      "rationale": "The example has no content to approve.",
+      "reviewed_at": "2024-01-02T00:00:00Z"
+    }
+  ]
+}

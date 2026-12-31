@@ -24,7 +24,7 @@ _SOURCE = re.compile(
 _LICENSE = re.compile(
     r"(?!(?:NONE|NOASSERTION|UNKNOWN|Unknown|unknown)$)[A-Za-z0-9][A-Za-z0-9.+-]{0,127}"
 )
-_REASON = re.compile(r"(?=.{1,500}$)[^\s](?:.*[^\s])?")
+_REASON = re.compile(r"(?=.{1,500}$)\S(?:.*\S)?")
 _MAX_SEED = 2**53 - 1  # Larger integers lose precision in many JSON readers.
 
 

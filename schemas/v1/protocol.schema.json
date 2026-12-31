@@ -88,6 +88,12 @@
       "type": "integer",
       "minimum": 1
     },
+    "missing_policy": {
+      "enum": [
+        "keep_in_denominator",
+        "undefined"
+      ]
+    },
     "metric_spec": {
       "type": "object",
       "additionalProperties": false,
@@ -127,12 +133,6 @@
           "$ref": "#/$defs/missing_policy"
         }
       }
-    },
-    "missing_policy": {
-      "enum": [
-        "keep_in_denominator",
-        "undefined"
-      ]
     }
   }
 }

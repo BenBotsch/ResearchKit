@@ -334,13 +334,12 @@ def resolve(
             or if the plan contradicts its protocol, dataset or split.
     """
     _version(attempt)
-    unresolved = _unresolved(plan, catalogue)
-    if unresolved:
-        raise ValueError(f"unresolved references: {', '.join(unresolved)}")
+    _check(plan, catalogue)
     protocol = catalogue.protocols[plan.protocol]
     dataset = catalogue.datasets[plan.dataset]
     split = catalogue.splits[plan.split]
-    _check(plan, protocol, dataset, split, use)
+    if use not in dataset.allowed_uses:
+        raise ValueError(f"{plan.dataset} does not permit the use {use!r}")
 
     runs: list[RunSpec] = []
     configurations: dict[Digest, bytes] = {}
@@ -397,15 +396,14 @@ def _unresolved(plan: StudyPlan, catalogue: Catalogue) -> list[str]:
     return list(missing)
 
 
-def _check(
-    plan: StudyPlan,
-    protocol: Protocol,
-    dataset: DatasetManifest,
-    split: SplitManifest,
-    use: str,
-) -> None:
-    if use not in dataset.allowed_uses:
-        raise ValueError(f"{plan.dataset} does not permit the use {use!r}")
+def _check(plan: StudyPlan, catalogue: Catalogue) -> None:
+    """Raise an error if the plan has an open reference or contradicts its entries."""
+    unresolved = _unresolved(plan, catalogue)
+    if unresolved:
+        raise ValueError(f"unresolved references: {', '.join(unresolved)}")
+    protocol = catalogue.protocols[plan.protocol]
+    dataset = catalogue.datasets[plan.dataset]
+    split = catalogue.splits[plan.split]
     if split.dataset_digest != dataset.sha256:
         raise ValueError(f"{plan.split} belongs to other data than {plan.dataset}")
     if plan.resampling_unit != dataset.group_key:
