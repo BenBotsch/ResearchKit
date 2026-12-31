@@ -1,0 +1,27 @@
+{
+  "id": "lex.temporal",
+  "version": 1,
+  "task": "Find the version of a rule that applies on a given day.",
+  "input_schema": "temporal-question@1",
+  "label_schema": "temporal-answer@1",
+  "metric_specs": [
+    {
+      "name": "applicable_version_accuracy",
+      "version": 1,
+      "unit": "1",
+      "direction": "higher",
+      "population": "All planned cases of the split, including failed and abstained ones.",
+      "aggregation": "mean",
+      "missing_policy": "drop"
+    }
+  ],
+  "budget": {
+    "wall_time": {
+      "value": 600,
+      "unit": "s"
+    }
+  },
+  "stop_rules": [
+    "Stop when a case reads data outside the split."
+  ]
+}

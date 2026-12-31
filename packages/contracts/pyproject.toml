@@ -1,6 +1,6 @@
 [project]
 name = "bb-research-contracts"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "Versioned data contracts for reproducible AI experiments"
 readme = "README.md"
 license = "MIT"

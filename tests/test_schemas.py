@@ -1,32 +1,64 @@
 """The JSON schemas, the example files and the Python contracts must agree."""
 
+import copy
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
 import pytest
-from bb_contracts import DatasetManifest, SplitManifest
+from bb_contracts import (
+    ComponentSpec,
+    DatasetManifest,
+    Protocol,
+    RunSpec,
+    SplitManifest,
+    StudyPlan,
+)
 from jsonschema import Draft202012Validator
 
 SCHEMAS = Path(__file__).resolve().parent.parent / "schemas"
 READERS: dict[str, Callable[[object], object]] = {
+    "component_spec": ComponentSpec.from_json,
     "dataset_manifest": DatasetManifest.from_json,
+    "protocol": Protocol.from_json,
+    "run_spec": RunSpec.from_json,
     "split_manifest": SplitManifest.from_json,
+    "study_plan": StudyPlan.from_json,
 }
-# JSON Schema cannot compare the groups of two partitions or compute a digest.
-ONLY_IN_PYTHON = {"split_manifest.changed-content.json", "split_manifest.group-overlap.json"}
+FILES = {"study_plan": "study-plan"}  # The guide uses a hyphen in this name.
+# JSON Schema cannot compare two parts of a document or compute a digest.
+ONLY_IN_PYTHON = {
+    "protocol.repeated-metric.json",
+    "run_spec.repeated-role.json",
+    "split_manifest.changed-content.json",
+    "split_manifest.group-overlap.json",
+    "study_plan.overridden-setting.json",
+}
 ERRORS = {
+    "component_spec.missing-digest.json": "not a text",
+    "component_spec.unknown-licence.json": "license_ref",
     "dataset_manifest.missing-use.json": "names no permitted use",
     "dataset_manifest.unknown-origin.json": "source_uri",
     "dataset_manifest.unknown-sensitivity.json": "not a valid Sensitivity",
+    "protocol.dropped-cases.json": "not a valid MissingPolicy",
+    "protocol.missing-budget.json": "names no limit",
+    "protocol.repeated-metric.json": "names a metric twice",
+    "run_spec.repeated-role.json": "role appears twice",
+    "run_spec.unpinned-split.json": "ref, digest",
     "split_manifest.changed-content.json": "digest does not match",
     "split_manifest.group-overlap.json": "more than once",
+    "study_plan.overridden-setting.json": "overrides fixed",
+    "study_plan.unversioned-reference.json": "invalid reference",
 }
 
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def example(kind: str) -> Any:
+    return load(SCHEMAS / "examples" / f"{FILES.get(kind, kind)}.json")
 
 
 def validator(kind: str) -> Draft202012Validator:
@@ -48,7 +80,7 @@ def test_schema_is_valid(path: Path) -> None:
 
 @pytest.mark.parametrize("kind", sorted(READERS))
 def test_valid_example(kind: str) -> None:
-    data = load(SCHEMAS / "examples" / f"{kind}.json")
+    data = example(kind)
     validator(kind).validate(data)
     READERS[kind](data)
 
@@ -80,6 +112,11 @@ VALUES: tuple[object, ...] = (
     {"a": ["B"]}, [{"group": "z", "reason": "r"}], [{"group": "z", "reason": ""}],
     [{"group": "z", "reason": " r"}], [{"group": "z", "reason": "r" * 501}],
     [{"group": "z", "reason": "r\nr"}], [{"group": "z"}],
+    "a.b:C", "a:b.C", "a.b", ":C", "1.0", "higher", "undefined", "disabled", {"a": 1}, {"a": True},
+    {"a": "b"}, {"a": None}, {"a": "b@1"}, {"id": "a"}, {"id": "a", "b": 1}, {"id": "a", "b": "c"},
+    {"id": "a", "b": "c@1"}, {"id": "a.b", "b": "c@1"}, {"id": "a", "B": "c@1"}, [1, 1], [1, 2],
+    {"a": {"value": 1, "unit": "s"}}, {"a": {"value": -1, "unit": "s"}},
+    {"ref": "a@1", "digest": "0" * 64}, {"ref": "a", "digest": "0" * 64}, {"ref": "a@1"},
 )  # fmt: skip
 
 
@@ -93,12 +130,36 @@ def test_schema_and_python_accept_the_same_values(
         "bb_contracts.manifests.SplitManifest.digest",
         property(lambda self: AnyDigest()),
     )
-    data = load(SCHEMAS / "examples" / f"{kind}.json")
+    data = example(kind)
     schema = validator(kind)
-    for field in data:
+    checked = 0
+    for path in paths(data):
         for value in VALUES:
-            changed = {**data, field: value}
-            assert schema.is_valid(changed) == accepted_by_python(kind, changed), (field, value)
+            changed = replaced(data, path, value)
+            assert schema.is_valid(changed) == accepted_by_python(kind, changed), (path, value)
+            checked += 1
+    assert checked >= len(data) * len(VALUES)
+
+
+def paths(data: object, prefix: tuple[Any, ...] = ()) -> Iterator[tuple[Any, ...]]:
+    """Return the path of every field and every list item, at every depth."""
+    items: Iterable[tuple[Any, object]] = ()
+    if isinstance(data, dict):
+        items = data.items()
+    elif isinstance(data, list):
+        items = enumerate(data)
+    for key, value in items:
+        yield (*prefix, key)
+        yield from paths(value, (*prefix, key))
+
+
+def replaced(data: Any, path: tuple[Any, ...], value: object) -> Any:
+    changed = copy.deepcopy(data)
+    target = changed
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    return changed
 
 
 class AnyDigest:

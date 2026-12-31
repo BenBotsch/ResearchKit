@@ -59,6 +59,19 @@ Timestamps are in UTC and follow RFC 3339. Local legal data uses calendar days w
 
 The rejected examples are stored in `schemas/invalid/`. The example dataset is fictional, and no data belong to its digest.
 
+## Implemented specifications
+
+A study plan is resolved before the first run. `resolve` pins the protocol, the components, the data and the software, and it returns one `RunSpec` per variant and seed. Every open reference stops the study. The details are described in [ADR-011](../adr/ADR-011-protocols-components-and-runs.md). This is the first version of these formats, so there is nothing to migrate.
+
+| Contract | Schema | Valid example | Rejected examples |
+|---|---|---|---|
+| `ComponentSpec` | [component_spec.schema.json](../../schemas/v1/component_spec.schema.json) | [component_spec.json](../../schemas/examples/component_spec.json) | Missing digest, unknown licence |
+| `Protocol` with `MetricSpec` | [protocol.schema.json](../../schemas/v1/protocol.schema.json) | [protocol.json](../../schemas/examples/protocol.json) | Missing budget, dropped cases, repeated metric |
+| `RunSpec` | [run_spec.schema.json](../../schemas/v1/run_spec.schema.json) | [run_spec.json](../../schemas/examples/run_spec.json) | Split without a digest, repeated role |
+| `StudyPlan` | [study_plan.schema.json](../../schemas/v1/study_plan.schema.json) | [study-plan.json](../../schemas/examples/study-plan.json) | Reference without a version, overridden setting |
+
+The component and the environment in the examples are fictional, and no run was executed with them.
+
 ## Files
 
 - [study-plan.json](../../schemas/examples/study-plan.json) shows a small study plan. The resolver adds the actual hashes, software versions and data rights before the start, and a missing resolution stops the run. Repeating a deterministic rule with other seeds adds no evidence.

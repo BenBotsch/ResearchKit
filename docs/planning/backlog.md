@@ -13,7 +13,7 @@ Every lab describes data, splits, runs, predictions and scores with the same ver
 | [RK-01-01](features/RK-01-01-workspace-scaffold.md) | uv workspace with the first three packages | done | p0 | none |
 | [RK-01-02](features/RK-01-02-identity-and-digest.md) | Identifiers, time values and canonical digests | done | p0 | RK-01-01 |
 | [RK-01-03](features/RK-01-03-dataset-and-split-manifest.md) | DatasetManifest and SplitManifest | done | p0 | RK-01-02 |
-| [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | ready | p0 | RK-01-03 |
+| [RK-01-04](features/RK-01-04-protocol-component-run.md) | Protocol, ComponentSpec, MetricSpec and RunSpec | review | p0 | RK-01-03 |
 | [RK-01-05](features/RK-01-05-prediction-evidence-score-review.md) | Prediction, Evidence, Score, Artifact and Review | planned | p0 | RK-01-04 |
 | [RK-01-06](features/RK-01-06-schema-export-and-compatibility.md) | Schema export with valid, invalid and older examples | planned | p0 | RK-01-05 |
 

@@ -59,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created after the survey of the existing repositories. No implementation and no measurement yet.
 - 2026-12-31: The version, the changelog, the release check and `.github/workflows/release.yml` were prepared. Both packages were built with `uv build --no-sources`, passed `twine check --strict` and were installed together from local files in a fresh environment. actionlint reported no problem in the workflow. The workflow itself has not run yet. The approval, the GitHub environments, the pending publishers and the installation from PyPI are still open.
+- 2026-12-31: Later commits carry the version `0.2.0.dev0`, so version 0.1.0 has to be tagged on the state of commit `bc0343d`.

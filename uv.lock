@@ -75,7 +75,7 @@ wheels = [
 
 [[package]]
 name = "bb-research-bench"
-version = "0.1.0"
+version = "0.2.0.dev0"
 source = { editable = "packages/bench" }
 dependencies = [
     { name = "bb-research-contracts" },
@@ -86,7 +86,7 @@ requires-dist = [{ name = "bb-research-contracts", editable = "packages/contract
 
 [[package]]
 name = "bb-research-contracts"
-version = "0.1.0"
+version = "0.2.0.dev0"
 source = { editable = "packages/contracts" }
 
 [[package]]

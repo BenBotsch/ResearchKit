@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One planned execution with all inputs pinned. The contract layer also checks that no role appears twice.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "study_id",
+    "protocol_ref",
+    "components",
+    "seed",
+    "split_ref",
+    "environment_ref",
+    "config_digest"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/name",
+      "description": "Names the execution. It is not part of the fingerprint."
+    },
+    "study_id": {
+      "$ref": "#/$defs/name"
+    },
+    "protocol_ref": {
+      "$ref": "#/$defs/pin"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "component_id",
+          "digest"
+        ],
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/name"
+          },
+          "component_id": {
+            "$ref": "#/$defs/name"
+          },
+          "digest": {
+            "$ref": "#/$defs/digest",
+            "description": "Fingerprint of the ComponentSpec."
+          }
+        }
+      }
+    },
+    "seed": {
+      "$ref": "#/$defs/seed"
+    },
+    "split_ref": {
+      "$ref": "#/$defs/pin"
+    },
+    "environment_ref": {
+      "$ref": "#/$defs/pin"
+    },
+    "config_digest": {
+      "$ref": "#/$defs/digest",
+      "description": "Digest of the archived resolved configuration."
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(?=[^@]{1,128}@)[a-z0-9]+(?:[._-][a-z0-9]+)*@[1-9][0-9]*$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "digest"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}

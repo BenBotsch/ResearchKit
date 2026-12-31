@@ -1,0 +1,22 @@
+{
+  "id": "lex-time-001.hybrid.s17.a1",
+  "study_id": "lex-time-001",
+  "protocol_ref": {
+    "ref": "lex.temporal@1",
+    "digest": "08192a1ca6513838b041a7123f7f48bed9ec11b94ee18823c026d6388d16e760"
+  },
+  "components": [
+    {
+      "role": "retriever",
+      "component_id": "rrf",
+      "digest": "12f7a9d772d64f913d42d97d5482d8b2a0b9f04550999da74eb2c1ae6f6f7fc2"
+    }
+  ],
+  "seed": 17,
+  "split_ref": "paired-families@1",
+  "environment_ref": {
+    "ref": "example-env@1",
+    "digest": "00e9161a6a06e6b1fbea2c65e22354fad1861507a52e5d9a5878a679af9547f3"
+  },
+  "config_digest": "58861e060798bbea0302154c56df185ec5e06ea2e96914efb303da9426c15164"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rrf",
+  "version": 1,
+  "kind": "retriever",
+  "entrypoint": "example.retrieval:ReciprocalRankFusion",
+  "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "params": {
+    "rank_constant": 60
+  },
+  "capabilities": [
+    "offline"
+  ],
+  "license_ref": "unknown"
+}

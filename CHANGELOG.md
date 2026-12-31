@@ -2,6 +2,10 @@
 
 `bb-research-contracts` and `bb-research-bench` are released together under one version. Below 1.0, a minor version may change an interface.
 
+## Unreleased
+
+- `bb-research-contracts` adds `ComponentSpec`, `MetricSpec`, `Protocol`, `RunSpec` and `StudyPlan`. `resolve` pins every input of a study before the first run.
+
 ## 0.1.0 (2026-12-31)
 
 First release.

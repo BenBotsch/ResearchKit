@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Rules of a comparison, fixed before the first result. The contract layer also checks that no metric is named twice.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "task",
+    "input_schema",
+    "label_schema",
+    "metric_specs",
+    "budget",
+    "stop_rules"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/name"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "task": {
+      "$ref": "#/$defs/line"
+    },
+    "input_schema": {
+      "$ref": "#/$defs/reference"
+    },
+    "label_schema": {
+      "$ref": "#/$defs/reference"
+    },
+    "metric_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/metric_spec"
+      }
+    },
+    "budget": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "pattern": "^[!-~]{1,32}$"
+          }
+        }
+      }
+    },
+    "stop_rules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^(?=[^@]{1,128}@)[a-z0-9]+(?:[._-][a-z0-9]+)*@[1-9][0-9]*$"
+    },
+    "line": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "metric_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "unit",
+        "direction",
+        "population",
+        "aggregation",
+        "missing_policy"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "^[!-~]{1,32}$"
+        },
+        "direction": {
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "population": {
+          "$ref": "#/$defs/line"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/name"
+        },
+        "missing_policy": {
+          "$ref": "#/$defs/missing_policy"
+        }
+      }
+    },
+    "missing_policy": {
+      "enum": [
+        "keep_in_denominator",
+        "undefined"
+      ]
+    }
+  }
+}
