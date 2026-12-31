@@ -2,7 +2,7 @@
 id: RK-02-01
 title: "Strategy discovery against an approved catalogue"
 epic: RK-02
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -30,9 +30,9 @@ The limits of the epic apply.
 
 ## Acceptance
 
-- [ ] Unknown and duplicate entries stop the run
-- [ ] No import path is ever taken from user text
-- [ ] Fake and real adapter pass the same contract test
+- [x] Unknown and duplicate entries stop the run
+- [x] No import path is ever taken from user text
+- [x] Fake and real adapter pass the same contract test
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -57,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: The catalogue was added with [ADR-014](../../adr/ADR-014-approved-strategies.md), which needs the confirmation of the maintainer. ADR-004 is still proposed as well. ResearchKit creates no concrete clients, so the composition root is shown by a small lab in the tests.
