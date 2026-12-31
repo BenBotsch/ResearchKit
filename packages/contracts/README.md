@@ -18,4 +18,4 @@ Equal content yields the same digest on Windows and Linux.
 
 `DatasetManifest.from_json` and `SplitManifest.from_json` raise a `ValueError` when the origin, the permitted use or the data class is unclear, or when a group is assigned to two partitions.
 
-The package has not been published.
+Versions below 1.0 may change an interface with each minor version.

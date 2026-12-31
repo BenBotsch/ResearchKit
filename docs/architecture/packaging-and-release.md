@@ -36,6 +36,28 @@ On 2026-12-31 the PyPI JSON interface returned 404 for `bb-research-contracts`, 
 | Renamed prompt or different model weights | Possibly unchanged | New component revision with digest |
 | Different data split or case set | No code change needed | New benchmark cohort and a bridging run with the old baseline |
 
+## Publishing to PyPI
+
+`bb-research-contracts` and `bb-research-bench` are published together by `.github/workflows/release.yml`. The workflow uses [trusted publishing](https://docs.pypi.org/trusted-publishers/), so no token is stored. A manual run on a branch builds and tests both packages without publishing them.
+
+The maintainer prepares the first release once.
+
+1. Create the GitHub environments `pypi-contracts` and `pypi-bench` with a required reviewer.
+2. Repeat the check of both names on PyPI.
+3. Add a pending publisher on PyPI for each project, with the owner `BenBotsch`, the repository `ResearchKit`, the workflow `release.yml` and the environment of the package. A pending publisher does not reserve the name.
+
+Each package has its own environment, because PyPI does not state whether two pending publishers may share one configuration.
+
+Every release then follows the same steps.
+
+1. Set the version of both packages, date the section in `CHANGELOG.md` and update the lockfile.
+2. Run `python scripts/check_release.py v0.1.0` with the new version.
+3. Bring the commit to `main` with a pull request and create the tag there.
+4. Approve the two environments in the workflow run.
+5. Install both packages from PyPI in a fresh environment.
+
+A published version cannot be replaced. A faulty version is yanked on PyPI, which keeps it available for lockfiles that already name it. The correction gets a new version, and consumers return to their previous lockfile until then.
+
 ## Release sequence
 
 1. Test pre-release wheels against the mini suites of all consumers.

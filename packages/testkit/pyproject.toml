@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.14"
-dependencies = ["bb-research-contracts>=0.1.0.dev0,<0.2"]
+dependencies = ["bb-research-contracts>=0.1.0,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/BenBotsch/ResearchKit"

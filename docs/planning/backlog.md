@@ -81,7 +81,7 @@ Let the existing repositories and the new labs share code, rules and findings wi
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [RK-07-01](features/RK-07-01-findings-register.md) | Findings register of the portfolio | done | p1 | none |
-| [RK-07-02](features/RK-07-02-first-release.md) | First release of contracts and bench | ready | p1 | RK-01-03, RK-02-07 |
+| [RK-07-02](features/RK-07-02-first-release.md) | First release of contracts and bench | in_progress | p1 | RK-01-03, RK-02-07 |
 | [RK-07-03](features/RK-07-03-voicedesk-pilot.md) | VoiceDesk as the first consumer | planned | p1 | RK-07-02 |
 | [RK-07-04](features/RK-07-04-further-consumers.md) | Further consumers of the shared statistics | planned | p2 | RK-07-03 |
 | [RK-07-05](features/RK-07-05-template-drift.md) | Drift report for template files | planned | p2 | none |

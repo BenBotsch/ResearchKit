@@ -2,7 +2,7 @@
 id: RK-07-02
 title: "First release of contracts and bench"
 epic: RK-07
-status: ready
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [RK-01-03, RK-02-07]
@@ -32,7 +32,7 @@ Let repositories outside the workspace install the shared statistics.
 
 - [ ] The maintainer has approved the publication
 - [ ] A fresh environment installs both packages from the index
-- [ ] The way back to the previous state is documented
+- [x] The way back to the previous state is documented
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -58,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created after the survey of the existing repositories. No implementation and no measurement yet.
+- 2026-12-31: The version, the changelog, the release check and `.github/workflows/release.yml` were prepared. Both packages were built with `uv build --no-sources`, passed `twine check --strict` and were installed together from local files in a fresh environment. actionlint reported no problem in the workflow. The workflow itself has not run yet. The approval, the GitHub environments, the pending publishers and the installation from PyPI are still open.

@@ -1,6 +1,6 @@
 # bb-research-bench
 
-Deterministic benchmark runner and paired statistics.
+Intervals and paired comparisons for AI benchmarks.
 
 The package contains the Wilson interval of a proportion and the paired comparison of two methods with a bootstrap over groups. The offline runner, the split check and the resource protocol will follow. The package depends on `bb-research-contracts` and contains no domain labels and no thresholds.
 
@@ -18,4 +18,4 @@ print(result.difference, result.low, result.high, result.groups)
 
 By default every group counts equally. `Weighting.CASES` lets every case count equally, and the result names the choice. A comparison with unpaired cases, differing groups or fewer than two groups raises a `ValueError`.
 
-The package has not been published.
+Versions below 1.0 may change an interface with each minor version.
