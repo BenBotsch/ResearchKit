@@ -7,7 +7,7 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-001](ADR-001-published-wheels.md) | Published packages instead of a shared service or checkout | proposed |
 | [ADR-002](ADR-002-extraction-rule.md) | Shared code needs two real users | accepted |
 | [ADR-003](ADR-003-modular-monoliths.md) | Modular monoliths with ports and adapters | proposed |
-| [ADR-004](ADR-004-versioned-contracts.md) | Versioned JSON Schema contracts and an approved strategy catalogue | proposed |
+| [ADR-004](ADR-004-versioned-contracts.md) | Versioned JSON Schema contracts and an approved strategy catalogue | accepted |
 | [ADR-005](ADR-005-paired-group-statistics.md) | Paired comparison of independent groups | proposed |
 | [ADR-006](ADR-006-clinical-fixtures-first.md) | Clinical fixtures before the interview engine | proposed |
 | [ADR-007](ADR-007-canonical-json-and-values.md) | Canonical JSON, identifiers and values | accepted |
@@ -17,4 +17,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-011](ADR-011-protocols-components-and-runs.md) | Protocols, components and runs | accepted |
 | [ADR-012](ADR-012-results-and-reviews.md) | Results and reviews | accepted |
 | [ADR-013](ADR-013-schema-export-and-import.md) | Schema export and import of bundles | accepted |
-| [ADR-014](ADR-014-approved-strategies.md) | Approved strategies | proposed |
+| [ADR-014](ADR-014-approved-strategies.md) | Approved strategies | accepted |

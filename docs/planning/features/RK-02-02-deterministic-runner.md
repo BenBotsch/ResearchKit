@@ -2,7 +2,7 @@
 id: RK-02-02
 title: "Deterministic offline runner"
 epic: RK-02
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-02-01]

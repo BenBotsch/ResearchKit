@@ -1,6 +1,6 @@
 # ADR-014 Approved strategies
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ The check reads the metadata of the installed packages and trusts it. It does no
 
 ## Origin
 
-The choices were made during RK-02-01 and need the confirmation of the maintainer.
+The choices were made during RK-02-01. The maintainer accepted them on 2026-12-31.

@@ -1,6 +1,6 @@
 # ADR-004 Versioned JSON Schema contracts and an approved strategy catalogue
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ An unknown version, an unknown entry or a duplicate stops the run. A corrected m
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.

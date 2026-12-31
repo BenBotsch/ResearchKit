@@ -2,7 +2,7 @@
 id: RK-02-01
 title: "Strategy discovery against an approved catalogue"
 epic: RK-02
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -58,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The catalogue was added with [ADR-014](../../adr/ADR-014-approved-strategies.md), which needs the confirmation of the maintainer. ADR-004 is still proposed as well. ResearchKit creates no concrete clients, so the composition root is shown by a small lab in the tests.
+- 2026-12-31: The maintainer accepted ADR-004 and ADR-014 and the feature was closed.
