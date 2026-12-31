@@ -2,7 +2,7 @@
 id: RK-01-05
 title: "Prediction, Evidence, Score, Artifact and Review"
 epic: RK-01
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [RK-01-04]

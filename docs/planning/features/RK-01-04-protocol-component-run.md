@@ -2,7 +2,7 @@
 id: RK-01-04
 title: "Protocol, ComponentSpec, MetricSpec and RunSpec"
 epic: RK-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-03]
@@ -60,5 +60,6 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
-- 2026-12-31: The specifications, the study plan, the resolver and four schemas were added. The open choices are recorded in [ADR-011](../../adr/ADR-011-protocols-components-and-runs.md), which still needs the confirmation of the maintainer.
+- 2026-12-31: The specifications, the study plan, the resolver and four schemas were added. The open choices are recorded in [ADR-011](../../adr/ADR-011-protocols-components-and-runs.md).
 - 2026-12-31: Fresh exports of the change were checked on Windows with Python 3.12 and 3.13 and in the container `python:3.12-slim` on Linux. The locked installation, ruff, mypy, the planning check and pytest with 318 passed tests succeeded in all three. pip-audit found no known vulnerability. Seven deliberate faults in the fingerprint, the revision, the resolver and the catalogue were each detected by at least one test. The workflow on GitHub has not run for this state.
+- 2026-12-31: The maintainer accepted ADR-011 and the feature was closed.

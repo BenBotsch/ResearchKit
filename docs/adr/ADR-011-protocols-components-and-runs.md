@@ -1,6 +1,6 @@
 # ADR-011 Protocols, components and runs
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ The caller computes the digest of the files and lists the software versions, bec
 
 ## Origin
 
-The choices were made during RK-01-04 and need the confirmation of the maintainer.
+The choices were made during RK-01-04. The maintainer accepted them on 2026-12-31.
