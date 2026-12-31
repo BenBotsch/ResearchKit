@@ -123,12 +123,14 @@ source = { editable = "packages/testkit" }
 dependencies = [
     { name = "bb-research-bench" },
     { name = "bb-research-contracts" },
+    { name = "bb-research-interview" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "bb-research-bench", editable = "packages/bench" },
     { name = "bb-research-contracts", editable = "packages/contracts" },
+    { name = "bb-research-interview", editable = "packages/interview" },
 ]
 
 [[package]]

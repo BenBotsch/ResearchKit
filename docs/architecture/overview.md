@@ -14,10 +14,10 @@ ResearchKit is a public repository with independently installable packages, vers
 | `bb-research-retrieval` | Ports for BM25, embeddings and reranking, RRF, recall and nDCG | Norm graph, patient cohort |
 | `bb-research-uncertainty` | Calibration, abstention, Brier score, risk-coverage | Domain-specific risk limits |
 | `bb-research-integrations` | Separate extras for MLflow, OpenTelemetry, inference and storage | Mandatory cloud accounts |
-| `bb-research-testkit` | Fake clock, mini datasets, fault injection, consumer contract tests | Protected test cases |
+| `bb-research-testkit` | Fake clock, mini datasets, fault injection, consumer contract tests, simulated interviews | Protected test cases |
 | `@benbotsch/research-ui` | Optional generated TypeScript types, run comparison, source card | Complete interfaces of the five labs |
 
-The first release needs contracts, bench and testkit only. The other rows are target boundaries. A feature moves into ResearchKit when two real users share its meaning and its error cases. Immutable formats are agreed early, and a class with a single user stays in its lab.
+The first release needs contracts, bench and testkit only. The testkit uses the interview package, so both are released together. The other rows are target boundaries. A feature moves into ResearchKit when two real users share its meaning and its error cases. Immutable formats are agreed early, and a class with a single user stays in its lab.
 
 Both interview projects know the states `unknown`, `denied`, `reported` and `verified`. Whether a statement is sufficient for a legal check or whether a clinical question is mandatory is decided by the policy of the lab. A shared method such as `decide_case(domain, ...)` with many case distinctions would break this boundary.
 

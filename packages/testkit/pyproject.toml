@@ -9,6 +9,7 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
     "bb-research-bench>=0.2.0.dev0,<0.3",
     "bb-research-contracts>=0.2.0.dev0,<0.3",
+    "bb-research-interview>=0.1.0.dev0,<0.2",
 ]
 
 [project.urls]

@@ -14,7 +14,7 @@ ALLOWED = {
     "bench": {"bb_contracts"},
     "artifacts": {"bb_contracts"},
     "interview": {"bb_contracts"},
-    "testkit": {"bb_contracts", "bb_bench"},
+    "testkit": {"bb_contracts", "bb_bench", "bb_interview"},
 }
 
 

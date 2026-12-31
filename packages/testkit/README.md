@@ -29,6 +29,57 @@ class TestKeyword(StrategyContract):
 
 `damage_file` changes one byte of a file, and `with_version` gives a document another `schema_version`.
 
+## Simulated interviews
+
+`interview` lets a strategy question a simulated person. All strategies get the same `HiddenFacts`, the same rules and the same budget.
+
+```python
+from bb_contracts import CaseId, Reference
+from bb_interview import PROJECTION, InterviewLog, Question, State
+from bb_testkit import Fact, FakeClock, HiddenFacts, interview
+
+
+class NoRules:
+    def halt(self, state):
+        return None
+
+    def mandatory(self, state):
+        return ["delivery_date"]
+
+    def permits(self, question, state):
+        return True
+
+
+facts = HiddenFacts(
+    (
+        Fact.of("price", State.REPORTED, "buyer", "200 EUR"),
+        Fact.of("delivery_date", State.UNKNOWN, "buyer"),
+    )
+)
+result = interview(
+    InterviewLog(CaseId("sale-1")),
+    facts=facts,
+    questions=[
+        Question(Reference("ask-price", 1), "price"),
+        Question(Reference("ask-delivery-date", 1), "delivery_date"),
+        Question(Reference("ask-defect", 1), "defect"),
+    ],
+    policy=NoRules(),
+    budget=3,
+    projection=PROJECTION,
+    choose=lambda ask, state: ask.questions[0].ref,
+    clock=FakeClock(),
+)
+print([(entry.topic, entry.state.value) for entry in result.log.entries])
+# [('delivery_date', 'unknown'), ('price', 'reported'), ('defect', 'not_collected')]
+print(result.end.kind, [item.topic for item in result.end.open_mandatory])
+# budget ['delivery_date']
+```
+
+The strategy is the function `choose`. It gets the permitted questions and the state after the answers so far, and never the facts. The same question always leads to the same answer. Several facts about one topic are given together, and a topic without a fact is recorded as `not_collected`. An answer to a clarifying question comes from `clarifications`. `facts_digest` of the result shows whether two strategies had the same facts.
+
+A reference label must not be one of the facts, because the package cannot recognise it. [ADR-026](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/adr/ADR-026-answer-simulator.md) explains the choices and limits.
+
 ## Clock and mini datasets
 
 `FakeClock` replaces the argument `clock` of `execute` and `score`. `grouped_questions` and `rare_events` return small datasets with manifest, split, cases, labels and training data. All records are constructed and stand in the source code. They say nothing about the quality of a method.
