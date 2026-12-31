@@ -1,6 +1,6 @@
 # ADR-019 Local command line
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -39,4 +39,4 @@ The digest of the components in the reference experiment covers `demo.py` and no
 
 ## Origin
 
-The choices were made during RK-02-06. They need the confirmation of the maintainer.
+The choices were made during RK-02-06. The maintainer accepted them on 2026-12-31.

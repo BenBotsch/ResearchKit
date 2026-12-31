@@ -2,7 +2,7 @@
 id: RK-03-01
 title: "Test kit for consumers"
 epic: RK-03
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [RK-02-06]

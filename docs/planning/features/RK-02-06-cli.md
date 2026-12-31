@@ -2,7 +2,7 @@
 id: RK-02-06
 title: "Command line for validate, run and compare"
 epic: RK-02
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-02-04, RK-02-05]
@@ -61,3 +61,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The command `research`, the class `Lab` and the SQLite index were added with [ADR-019](../../adr/ADR-019-local-command-line.md), which needs the confirmation of the maintainer. The reference experiment gives the same scores, difference and interval as `demo.py`. All tests passed locally on Windows with Python 3.12 and 3.13 and on Linux with Python 3.12. The wheel test now ignores the cache of uv, because it had installed an older wheel with the same version. No CI run exists yet, because nothing was pushed.
+- 2026-12-31: The maintainer accepted ADR-019.

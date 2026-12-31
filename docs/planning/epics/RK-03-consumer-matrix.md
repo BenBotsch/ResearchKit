@@ -1,7 +1,7 @@
 ---
 id: RK-03
 title: "Wheels and consumer matrix"
-status: planned
+status: in_progress
 priority: p1
 depends_on: [RK-02, LX-01, SY-01]
 created_at: 2026-12-31

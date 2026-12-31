@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-02-06](features/RK-02-06-cli.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-03-01](features/RK-03-01-testkit.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -28,7 +28,7 @@ Run a baseline and a candidate on identical cases without network access and com
 | [RK-02-03](features/RK-02-03-isolated-scorer.md) | Scorer isolated from the model process | done | p0 | RK-02-02 |
 | [RK-02-04](features/RK-02-04-paired-statistics.md) | Paired group statistics | done | p0 | RK-02-03, RK-02-07 |
 | [RK-02-05](features/RK-02-05-resource-protocol.md) | Resource and latency protocol | done | p0 | RK-02-02 |
-| [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | review | p0 | RK-02-04, RK-02-05 |
+| [RK-02-06](features/RK-02-06-cli.md) | Command line for validate, run and compare | done | p0 | RK-02-04, RK-02-05 |
 | [RK-02-07](features/RK-02-07-shared-intervals.md) | Wilson interval and paired comparison of groups | done | p0 | RK-01-01 |
 
 ## [RK-03](epics/RK-03-consumer-matrix.md) Wheels and consumer matrix
@@ -37,7 +37,7 @@ Prove that labs use published packages and not a neighbouring checkout.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-03-01](features/RK-03-01-testkit.md) | Test kit for consumers | planned | p1 | RK-02-06 |
+| [RK-03-01](features/RK-03-01-testkit.md) | Test kit for consumers | in_progress | p1 | RK-02-06 |
 | [RK-03-02](features/RK-03-02-wheel-build-and-archive.md) | Wheel build, verification and archive | planned | p1 | RK-03-01 |
 | [RK-03-03](features/RK-03-03-consumer-suites.md) | Mini suites of LexReason and SyntheticDataLab | planned | p1 | RK-03-02, LX-01-05, SY-01-04 |
 | [RK-03-04](features/RK-03-04-release-and-rollback.md) | Release process with rollback | planned | p1 | RK-03-03 |

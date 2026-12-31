@@ -22,4 +22,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-016](ADR-016-isolated-scorer.md) | Isolated scorer | accepted |
 | [ADR-017](ADR-017-comparison-of-runs.md) | Comparison of stored runs | accepted |
 | [ADR-018](ADR-018-resource-protocol.md) | Resource protocol and time limit | accepted |
-| [ADR-019](ADR-019-local-command-line.md) | Local command line | proposed |
+| [ADR-019](ADR-019-local-command-line.md) | Local command line | accepted |
