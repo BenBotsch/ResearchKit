@@ -1,6 +1,6 @@
 # ADR-022 Local artifact store
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -36,4 +36,4 @@ A killed process leaves its files in `_staging`. They are never visible and have
 
 ## Origin
 
-The choices were made during RK-05-01. They need the confirmation of the maintainer.
+The choices were made during RK-05-01. The maintainer accepted them on 2026-12-31.

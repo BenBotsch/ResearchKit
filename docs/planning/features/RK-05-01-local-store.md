@@ -2,7 +2,7 @@
 id: RK-05-01
 title: "Local artifact store with atomic publication"
 epic: RK-05
-status: review
+status: done
 priority: p2
 owner: unassigned
 depends_on: [RK-02-06]
@@ -60,3 +60,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: The package `bb-research-artifacts` was added with [ADR-022](../../adr/ADR-022-artifact-store.md), which needs the confirmation of the maintainer. A run that is cancelled, fails or is killed publishes nothing. Four processes delivered 300 publications at the same time on Windows and on Linux, and each of them was complete and existed once, without an error. All tests passed locally on Windows with Python 3.12 and 3.13 and on Linux with Python 3.12. Fourteen defects were built into copies of the package, and the tests found all of them. A power failure and a network drive were not tested. The runner does not use the store by itself. No CI run exists yet for this change, because it was not pushed.
+- 2026-12-31: The maintainer accepted ADR-022.

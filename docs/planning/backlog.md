@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next features are [RK-07-02](features/RK-07-02-first-release.md) and [RK-05-01](features/RK-05-01-local-store.md).
+This file lists all features of ResearchKit. The feature files contain scope, acceptance criteria and tests. The next feature is [RK-07-02](features/RK-07-02-first-release.md).
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The order within an epic follows the dependencies. Dependencies between features are binding, those between epics give orientation. The [roadmap](roadmap.md) shows the order across all repositories.
 
@@ -59,7 +59,7 @@ Store results safely on a local disk and make external tracking optional.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [RK-05-01](features/RK-05-01-local-store.md) | Local artifact store with atomic publication | review | p2 | RK-02-06 |
+| [RK-05-01](features/RK-05-01-local-store.md) | Local artifact store with atomic publication | done | p2 | RK-02-06 |
 | [RK-05-02](features/RK-05-02-mlflow-adapter.md) | Optional MLflow adapter | planned | p2 | RK-05-01 |
 | [RK-05-03](features/RK-05-03-tracing-allowlist.md) | Tracing with a field allowlist | planned | p2 | RK-05-01 |
 | [RK-05-04](features/RK-05-04-restore-exercise.md) | Restore exercise with a mini study | planned | p2 | RK-05-01 |
