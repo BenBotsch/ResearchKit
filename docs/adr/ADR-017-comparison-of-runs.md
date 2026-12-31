@@ -1,6 +1,6 @@
 # ADR-017 Comparison of stored runs
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -43,4 +43,4 @@ An aggregation other than `mean` is computed twice per draw, so the time grows w
 
 ## Origin
 
-The choices were made during RK-02-04. They need the confirmation of the maintainer.
+The choices were made during RK-02-04. The maintainer accepted them on 2026-12-31.
