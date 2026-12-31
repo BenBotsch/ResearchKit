@@ -1,6 +1,6 @@
 # ADR-020 Testkit for consumers
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -34,4 +34,4 @@ The check of the factory only covers whether it can be named by its module. It d
 
 ## Origin
 
-The choices were made during RK-03-01. They need the confirmation of the maintainer.
+The choices were made during RK-03-01. The maintainer accepted them on 2026-12-31.

@@ -2,7 +2,7 @@
 id: RK-03-02
 title: "Wheel build, verification and archive"
 epic: RK-03
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [RK-03-01]
